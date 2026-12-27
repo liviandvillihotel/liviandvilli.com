@@ -1,5 +1,6 @@
 ---
 import { hotel, buildWhatsAppUrl } from '../data/hotel';
+import { withBase } from '../utils/paths';
 
 const year = new Date().getFullYear();
 const waUrl = buildWhatsAppUrl();
@@ -7,13 +8,13 @@ const hasSocials = Boolean(hotel.contact.social.instagramUrl || hotel.contact.so
 ---
 
 <footer class="bg-plum text-ivory">
-  <div class="mx-auto max-w-7xl px-6 py-16 sm:px-8 lg:px-10 lg:py-20">
+  <div class="mx-auto max-w-7xl px-6 py-16 sm:px-8 lg:px-10 lg:py-24">
     <div class="grid gap-12 md:grid-cols-12 lg:gap-16">
       <!-- Brand Column -->
       <div class="md:col-span-5">
-        <a href="/" class="inline-block" aria-label={`${hotel.brand.name} — Home`}>
+        <a href={withBase('/')} class="inline-block" aria-label={`${hotel.brand.name} — Home`}>
           <img
-            src={hotel.brand.assets.logoLightWebp}
+            src={withBase(hotel.brand.assets.logoLightWebp)}
             alt={hotel.brand.name}
             width="640"
             height="1002"
@@ -22,7 +23,7 @@ const hasSocials = Boolean(hotel.contact.social.instagramUrl || hotel.contact.so
             class="h-40 w-auto object-contain sm:h-44"
           />
         </a>
-        <p class="mt-6 max-w-sm text-sm leading-relaxed text-ivory/80">
+        <p class="mt-6 max-w-sm text-sm leading-relaxed text-ivory/75">
           {hotel.brand.tagline}. Three quiet guest rooms along New Galle Road in Weligama, shaped around personal, unhurried hospitality.
         </p>
       </div>
@@ -34,7 +35,7 @@ const hasSocials = Boolean(hotel.contact.social.instagramUrl || hotel.contact.so
           {hotel.navigation.map((item) => (
             <li>
               <a
-                href={item.href}
+                href={withBase(item.href)}
                 class="text-ivory/80 transition-colors duration-200 hover:text-ivory"
               >
                 {item.label}
@@ -77,12 +78,12 @@ const hasSocials = Boolean(hotel.contact.social.instagramUrl || hotel.contact.so
               href={hotel.location.googleMapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-1.5 border-b border-ivory/35 pb-0.5 text-ivory transition-colors hover:border-crimson hover:text-ivory"
+              class="inline-flex items-center gap-1.5 border-b border-ivory/35 pb-0.5 text-ivory transition-colors hover:border-crimson"
             >
               Open in Google Maps <span aria-hidden="true">↗</span>
             </a>
           </p>
-          <div class="pt-2 space-y-2">
+          <div class="space-y-2 pt-2">
             <p>
               <span class="text-ivory/60">WhatsApp &amp; Phone: </span>
               <a
@@ -135,7 +136,7 @@ const hasSocials = Boolean(hotel.contact.social.instagramUrl || hotel.contact.so
 
     <div class="editorial-divider-light my-12"></div>
 
-    <div class="flex flex-col items-start justify-between gap-4 text-xs text-ivory/65 sm:flex-row sm:items-center">
+    <div class="flex flex-col items-start justify-between gap-4 text-xs text-ivory/60 sm:flex-row sm:items-center">
       <p>© {year} {hotel.brand.name}. All rights reserved.</p>
       <p>No. 155, New Galle Road, Paranakade, Weligama 81700 · Sri Lanka</p>
     </div>

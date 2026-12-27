@@ -2,10 +2,11 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import GalleryGrid from '../components/GalleryGrid.astro';
 import { hotel, buildWhatsAppUrl } from '../data/hotel';
+import { withBase } from '../utils/paths';
 
 const pageTitle = `Gallery — ${hotel.brand.name}, Weligama`;
 const pageDescription =
-  'Preview the spaces and coastal atmosphere of Livi & Villi Hotel in Weligama, Down South Sri Lanka.';
+  'Preview the tropical facade, lantern-lit evening veranda, bamboo garden, and three guest rooms of Livi & Villi Hotel in Weligama, Sri Lanka.';
 
 const breadcrumbs = [
   { name: 'Home', url: `${hotel.brand.domain}/` },
@@ -24,41 +25,39 @@ const waPhotosUrl = buildWhatsAppUrl(
   canonicalPath="/gallery/"
   breadcrumbs={breadcrumbs}
 >
-  <!-- Page Header -->
-  <section class="bg-plum py-16 text-ivory sm:py-20">
+  <!-- Editorial Page Header -->
+  <section class="bg-plum py-16 text-ivory sm:py-24">
     <div class="mx-auto max-w-7xl px-6 sm:px-8 lg:px-10">
-      <nav aria-label="Breadcrumb" class="text-xs tracking-[0.18em] text-ivory/65 uppercase">
-        <a href="/" class="hover:text-ivory">Home</a>
-        <span class="mx-2">/</span>
+      <nav aria-label="Breadcrumb" class="text-[0.68rem] tracking-[0.22em] text-ivory/60 uppercase">
+        <a href={withBase('/')} class="hover:text-ivory">Home</a>
+        <span class="mx-2.5">/</span>
         <span class="text-ivory">Gallery</span>
       </nav>
-      <p class="micro-label mt-6 text-cerulean">Visual Story</p>
-      <h1 class="mt-3 max-w-3xl font-serif text-4xl font-normal text-ivory sm:text-5xl">
+      <p class="micro-label mt-7 text-cerulean">Visual Monograph</p>
+      <h1 class="mt-3 max-w-3xl font-serif text-4xl font-normal text-ivory sm:text-5xl lg:text-6xl">
         Gallery
       </h1>
-      <p class="mt-4 max-w-2xl text-base leading-relaxed text-ivory/80">
-        A quiet look at our three guest rooms, coastal sanctuary, and Weligama surroundings.
+      <p class="mt-5 max-w-2xl text-sm leading-relaxed text-ivory/80 sm:text-base">
+        Daylight architecture, bamboo shade, and evening lantern glow across our sanctuary in Paranakade, Weligama.
       </p>
     </div>
   </section>
 
   <!-- Gallery Content -->
-  <section class="mx-auto max-w-7xl px-6 py-16 sm:px-8 lg:px-10 lg:py-24">
+  <section class="reveal mx-auto max-w-7xl px-6 py-20 sm:px-8 lg:px-10 lg:py-28">
     {hasPlaceholders && (
-      <div class="mb-12 rounded-sm border border-cerulean/35 bg-surface px-6 py-4 text-center sm:px-8">
-        <p class="text-xs leading-relaxed text-taupe sm:text-sm">
-          Featuring real exterior, balcony, garden, and evening veranda photographs of Livi &amp; Villi Hotel. Interior guest room photography is coming soon —{' '}
-          <a
-            href={waPhotosUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="font-medium text-plum underline decoration-crimson/60 underline-offset-4 hover:text-crimson"
-          >
-            message us on WhatsApp ({hotel.contact.phoneDisplay})
-          </a>{' '}
-          anytime for current room views.
-        </p>
-      </div>
+      <p class="mx-auto mb-12 max-w-2xl border-y border-taupe/18 py-4 text-center text-xs leading-relaxed text-taupe sm:text-sm">
+        Showing real exterior, balcony, garden, and evening veranda views of Livi &amp; Villi Hotel. Interior guest room photography is coming soon —{' '}
+        <a
+          href={waPhotosUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-medium text-plum underline decoration-crimson/60 underline-offset-4 hover:text-crimson"
+        >
+          message us on WhatsApp ({hotel.contact.phoneDisplay})
+        </a>{' '}
+        anytime for current room views.
+      </p>
     )}
 
     <GalleryGrid items={hotel.gallery} />
