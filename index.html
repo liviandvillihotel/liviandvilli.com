@@ -93,7 +93,7 @@
             aria-label="Open menu"
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-              <path stroke-linecap="round" d="M4 8h16M4 16h16" />
+              <path stroke-linecap="round" d="M3 6.5h18M3 12h18M3 17.5h18" />
             </svg>
           </button>
           <a class="site-header__location" href="./weligama.html">Weligama · Sri Lanka</a>
@@ -134,9 +134,9 @@
         <div class="container">
           <nav class="site-nav" aria-label="Primary navigation">
             <a class="site-nav__link" href="./index.html" aria-current="page">Home</a>
-            <a class="site-nav__link" href="#house">The House</a>
+            <a class="site-nav__link" href="#house-slideshow">Gallery</a>
 
-            <!-- kurulubay-inspired guest rooms dropdown pointing into single rooms.html -->
+            <!-- kurulubay-inspired accommodation dropdown pointing into single rooms.html -->
             <div class="nav-dropdown" data-nav-dropdown data-open="false">
               <button
                 type="button"
@@ -145,7 +145,7 @@
                 aria-expanded="false"
                 aria-controls="rooms-dropdown-menu"
               >
-                <span>Guest Rooms</span>
+                <span>Accommodation</span>
                 <span class="nav-dropdown__chevron" aria-hidden="true">▾</span>
               </button>
 
@@ -169,7 +169,7 @@
               </div>
             </div>
 
-            <a class="site-nav__link" href="./weligama.html">Weligama &amp; Guide</a>
+            <a class="site-nav__link" href="./weligama.html">Getting Here</a>
             <a class="site-nav__link" href="./weligama.html#contact">Contact</a>
           </nav>
         </div>
@@ -185,8 +185,7 @@
             <h1 id="house-heading">Coastal Stillness.</h1>
             <p class="lead">
               Livi &amp; Villi is a family-run three-room house along New Galle Road in Paranakade,
-              Weligama, framed by a shaded bamboo garden and warm teak balconies. Guest Room One is
-              open for stays now while the other two rooms are being prepared.
+              Weligama, framed by a shaded bamboo garden and warm teak balconies.
             </p>
           </div>
         </div>
@@ -237,7 +236,7 @@
         </div>
 
         <!-- amangalla-inspired full-bleed mixed-proportion gallery slideshow (zero captions on canvas) -->
-        <div id="house-slideshow" class="aman-gallery" role="region" aria-roledescription="carousel" aria-label="Livi &amp; Villi House photographs">
+        <div id="house-slideshow" class="aman-gallery anchor-section" role="region" aria-roledescription="carousel" aria-label="Livi &amp; Villi House photographs">
           <div class="aman-gallery__viewport">
             <div id="house-slideshow-track" class="aman-gallery__track">
               <button
@@ -773,14 +772,14 @@
               </a>
             </li>
             <li>
-              <a class="mobile-nav__link" href="#house">
-                <span><span class="mobile-nav__num">02</span>The House</span>
+              <a class="mobile-nav__link" href="#house-slideshow">
+                <span><span class="mobile-nav__num">02</span>Gallery</span>
               </a>
             </li>
             <li>
               <details open>
                 <summary class="mobile-nav__summary">
-                  <span><span class="mobile-nav__num">03</span>Guest Rooms</span>
+                  <span><span class="mobile-nav__num">03</span>Accommodation</span>
                   <span aria-hidden="true">▾</span>
                 </summary>
                 <div class="mobile-nav__sublist">
@@ -802,12 +801,12 @@
             </li>
             <li>
               <a class="mobile-nav__link" href="./weligama.html">
-                <span><span class="mobile-nav__num">04</span>Weligama &amp; Guide</span>
+                <span><span class="mobile-nav__num">04</span>Getting Here</span>
               </a>
             </li>
             <li>
               <a class="mobile-nav__link" href="./weligama.html#contact">
-                <span><span class="mobile-nav__num">05</span>Contact &amp; FAQ</span>
+                <span><span class="mobile-nav__num">05</span>Contact</span>
               </a>
             </li>
           </ul>

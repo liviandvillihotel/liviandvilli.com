@@ -28,6 +28,11 @@
     overflow-x: clip;
   }
 
+  /* reserve top clearance for the fixed header so compacting it never shifts document height */
+  body:has(> .site-header) {
+    padding-top: var(--header-height);
+  }
+
   /* reserve bottom clearance on mobile/tablet so the sticky concierge dock never covers footer text */
   @media (max-width: 63.99rem) {
     body {

@@ -11,17 +11,42 @@ import {
   validateStayDates,
 } from './hotel-data.js';
 
-/** compacts the two-tier header smoothly once the guest scrolls down */
+/** compacts the fixed header smoothly using hysteresis and raf throttling */
 function initAdaptiveHeader() {
   const header = document.getElementById('site-header');
   if (!header) return;
 
-  const sync = () => {
-    header.dataset.scrolled = window.scrollY > 36 ? 'true' : 'false';
+  const enterY = 56;
+  const exitY = 16;
+  let isScrolled = header.dataset.scrolled === 'true';
+  let ticking = false;
+
+  const apply = () => {
+    ticking = false;
+    // avoid toggling header state while a modal dialog locks scroll
+    if (document.querySelector('dialog[open]')) return;
+    const y = window.scrollY;
+    const next = isScrolled ? y > exitY : y >= enterY;
+    if (next !== isScrolled) {
+      isScrolled = next;
+      header.dataset.scrolled = String(isScrolled);
+    }
   };
 
-  sync();
-  window.addEventListener('scroll', sync, { passive: true });
+  const onScroll = () => {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(apply);
+    }
+  };
+
+  // initialize cleanly even on hash navigation or browser back/forward restore
+  isScrolled = window.scrollY >= enterY;
+  header.dataset.scrolled = String(isScrolled);
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('pageshow', apply);
+  window.addEventListener('resize', onScroll, { passive: true });
 }
 
 /** supports click, keyboard escape, and outside-click closing on the desktop guest rooms dropdown */
