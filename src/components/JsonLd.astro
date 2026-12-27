@@ -1,0 +1,94 @@
+---
+import { hotel } from '../data/hotel';
+
+interface BreadcrumbItem {
+  name: string;
+  url: string;
+}
+
+interface Props {
+  includeFaqs?: boolean;
+  breadcrumbs?: BreadcrumbItem[];
+}
+
+const { includeFaqs = false, breadcrumbs = [] } = Astro.props;
+
+const sameAs = [
+  hotel.contact.social.instagramUrl,
+  hotel.contact.social.facebookUrl,
+  ...hotel.otaChannels.map((o) => o.url),
+].filter(Boolean);
+
+const hotelSchema = {
+  '@context': 'https://schema.org',
+  '@type': ['Hotel', 'LodgingBusiness'],
+  '@id': `${hotel.brand.domain}/#hotel`,
+  name: hotel.brand.name,
+  description: hotel.brand.heroSubheadline,
+  url: hotel.brand.domain,
+  logo: `${hotel.brand.domain}${hotel.brand.assets.logoDarkWebp}`,
+  image: `${hotel.brand.domain}${hotel.brand.ogImage}`,
+  telephone: hotel.contact.phoneDisplay,
+  email: hotel.contact.email,
+  numberOfRooms: hotel.stayInfo.totalRooms,
+  hasMap: hotel.location.googleMapsUrl,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: hotel.location.streetAddress,
+    addressLocality: hotel.location.city,
+    addressRegion: hotel.location.region,
+    postalCode: hotel.location.postalCode,
+    addressCountry: hotel.location.countryCode,
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: hotel.location.geo.latitude,
+    longitude: hotel.location.geo.longitude,
+  },
+  amenityFeature: [
+    {
+      '@type': 'LocationFeatureSpecification',
+      name: 'Complimentary Wi-Fi',
+      value: true,
+    },
+  ],
+  ...(sameAs.length > 0 ? { sameAs } : {}),
+};
+
+const breadcrumbSchema =
+  breadcrumbs.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: breadcrumbs.map((item, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: item.name,
+          item: item.url,
+        })),
+      }
+    : null;
+
+const faqSchema = includeFaqs
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: hotel.faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.answer,
+        },
+      })),
+    }
+  : null;
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(hotelSchema)} />
+{breadcrumbSchema && (
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+)}
+{faqSchema && (
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+)}

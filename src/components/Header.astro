@@ -1,0 +1,164 @@
+---
+import { hotel, buildWhatsAppUrl } from '../data/hotel';
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+
+function isActive(href: string): boolean {
+  if (href === '/') return currentPath === '/' || currentPath === '';
+  return currentPath.startsWith(href.replace(/\/$/, ''));
+}
+
+const waUrl = buildWhatsAppUrl();
+---
+
+<header class="sticky top-0 z-40 border-b border-taupe/15 bg-ivory/95 backdrop-blur-md">
+  <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-3.5 sm:px-8 lg:px-10">
+    <!-- Brand Lockup -->
+    <a
+      href="/"
+      class="group flex shrink-0 items-center gap-3.5 focus-visible:rounded-sm"
+      aria-label={`${hotel.brand.name} — Home`}
+    >
+      <img
+        src={hotel.brand.assets.iconWebp}
+        alt=""
+        width="84"
+        height="220"
+        decoding="async"
+        class="h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+      />
+      <span class="flex flex-col leading-none">
+        <span class="whitespace-nowrap font-serif text-xl font-medium tracking-[0.14em] text-plum sm:text-[1.35rem]">
+          LIVI &amp; VILLI
+        </span>
+        <span class="mt-1 flex items-center gap-2 text-[0.62rem] font-medium tracking-[0.34em] text-taupe uppercase">
+          <span class="inline-block h-px w-4 bg-taupe/40"></span>
+          HOTEL
+          <span class="inline-block h-px w-4 bg-taupe/40"></span>
+        </span>
+      </span>
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav aria-label="Primary" class="hidden items-center gap-8 lg:flex">
+      {hotel.navigation.map((item) => {
+        const active = isActive(item.href);
+        return (
+          <a
+            href={item.href}
+            aria-current={active ? 'page' : undefined}
+            class:list={[
+              'relative whitespace-nowrap py-1 text-[0.76rem] font-medium tracking-[0.18em] uppercase transition-colors duration-200',
+              active
+                ? 'text-plum after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[1.5px] after:bg-crimson'
+                : 'text-taupe hover:text-plum',
+            ]}
+          >
+            {item.label}
+          </a>
+        );
+      })}
+    </nav>
+
+    <!-- Desktop Direct Booking CTA -->
+    <div class="hidden shrink-0 items-center gap-4 lg:flex">
+      <a
+        href="/contact/#book"
+        class="inline-flex items-center gap-2 whitespace-nowrap rounded-sm bg-plum px-5 py-2.5 text-[0.73rem] font-medium tracking-[0.18em] text-ivory uppercase transition-colors duration-200 hover:bg-plum-deep"
+      >
+        <span>Inquire</span>
+        <span aria-hidden="true" class="text-crimson">→</span>
+      </a>
+    </div>
+
+    <!-- Mobile / Tablet Menu Toggle -->
+    <button
+      type="button"
+      id="mobile-menu-toggle"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      aria-label="Open navigation menu"
+      class="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-taupe/25 text-plum transition-colors hover:border-plum lg:hidden"
+    >
+      <svg class="h-5 w-5" id="menu-icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" />
+      </svg>
+      <svg class="hidden h-5 w-5" id="menu-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile / Tablet Drawer -->
+  <div
+    id="mobile-menu"
+    class="hidden border-t border-taupe/15 bg-ivory lg:hidden"
+  >
+    <nav aria-label="Mobile navigation" class="mx-auto flex max-w-7xl flex-col px-6 py-6">
+      {hotel.navigation.map((item) => {
+        const active = isActive(item.href);
+        return (
+          <a
+            href={item.href}
+            aria-current={active ? 'page' : undefined}
+            class:list={[
+              'border-b border-taupe/10 py-3.5 text-xs font-medium tracking-[0.2em] uppercase transition-colors',
+              active ? 'text-crimson' : 'text-plum hover:text-crimson',
+            ]}
+          >
+            {item.label}
+          </a>
+        );
+      })}
+      <div class="mt-6 flex flex-col gap-3">
+        <a
+          href="/contact/#book"
+          class="inline-flex w-full items-center justify-center rounded-sm bg-plum px-5 py-3 text-xs font-medium tracking-[0.18em] text-ivory uppercase transition-colors hover:bg-plum-deep"
+        >
+          Check Availability
+        </a>
+        <a
+          href={waUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex w-full items-center justify-center rounded-sm border border-plum/30 bg-surface px-5 py-3 text-xs font-medium tracking-[0.18em] text-plum uppercase transition-colors hover:border-plum"
+        >
+          WhatsApp {hotel.contact.phoneDisplay}
+        </a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggleBtn = document.getElementById('mobile-menu-toggle');
+  const menuEl = document.getElementById('mobile-menu');
+  const iconOpen = document.getElementById('menu-icon-open');
+  const iconClose = document.getElementById('menu-icon-close');
+
+  if (toggleBtn && menuEl && iconOpen && iconClose) {
+    const setOpen = (open: boolean) => {
+      toggleBtn.setAttribute('aria-expanded', String(open));
+      toggleBtn.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+      menuEl.classList.toggle('hidden', !open);
+      iconOpen.classList.toggle('hidden', open);
+      iconClose.classList.toggle('hidden', !open);
+    };
+
+    toggleBtn.addEventListener('click', () => {
+      const isOpen = toggleBtn.getAttribute('aria-expanded') === 'true';
+      setOpen(!isOpen);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && toggleBtn.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        toggleBtn.focus();
+      }
+    });
+  }
+</script>

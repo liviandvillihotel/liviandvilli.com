@@ -1,0 +1,315 @@
+---
+import { hotel } from '../data/hotel';
+
+interface Props {
+  variant?: 'compact' | 'full';
+  idPrefix?: string;
+}
+
+const { variant = 'full', idPrefix = 'wa-booking' } = Astro.props;
+const isCompact = variant === 'compact';
+---
+
+<div
+  class:list={[
+    'wa-booking-widget rounded-sm border',
+    isCompact
+      ? 'border-ivory/20 bg-surface/98 p-5 shadow-xl shadow-plum/20 sm:p-6'
+      : 'border-taupe/15 bg-surface p-6 shadow-sm sm:p-8',
+  ]}
+  data-wa-number={hotel.contact.whatsappNumber}
+  data-hotel-name={hotel.brand.name}
+>
+  {!isCompact && (
+    <div class="mb-6">
+      <p class="micro-label text-crimson">Direct WhatsApp Inquiry</p>
+      <h2 class="mt-2 font-serif text-3xl text-plum sm:text-4xl">
+        Check Availability
+      </h2>
+      <p class="mt-2 text-sm leading-relaxed text-taupe">
+        Select your dates and preferences below. Your details will open cleanly in WhatsApp to message our family team directly at {hotel.contact.phoneDisplay}.
+      </p>
+    </div>
+  )}
+
+  <form class="wa-form" novalidate>
+    <div
+      class:list={[
+        'grid gap-4',
+        isCompact ? 'sm:grid-cols-2 lg:grid-cols-5 lg:items-end' : 'sm:grid-cols-2',
+      ]}
+    >
+      <div>
+        <label
+          for={`${idPrefix}-checkin`}
+          class="mb-1.5 block text-[0.7rem] font-semibold tracking-[0.18em] text-plum uppercase"
+        >
+          Check-in
+        </label>
+        <input
+          id={`${idPrefix}-checkin`}
+          name="checkin"
+          type="date"
+          required
+          class="w-full rounded-sm border border-taupe/25 bg-ivory/40 px-3.5 py-2.5 text-sm text-plum transition-colors focus:border-plum focus:bg-surface"
+        />
+      </div>
+
+      <div>
+        <label
+          for={`${idPrefix}-checkout`}
+          class="mb-1.5 block text-[0.7rem] font-semibold tracking-[0.18em] text-plum uppercase"
+        >
+          Check-out
+        </label>
+        <input
+          id={`${idPrefix}-checkout`}
+          name="checkout"
+          type="date"
+          required
+          class="w-full rounded-sm border border-taupe/25 bg-ivory/40 px-3.5 py-2.5 text-sm text-plum transition-colors focus:border-plum focus:bg-surface"
+        />
+      </div>
+
+      <div>
+        <label
+          for={`${idPrefix}-guests`}
+          class="mb-1.5 block text-[0.7rem] font-semibold tracking-[0.18em] text-plum uppercase"
+        >
+          Guests
+        </label>
+        <select
+          id={`${idPrefix}-guests`}
+          name="guests"
+          class="w-full rounded-sm border border-taupe/25 bg-ivory/40 px-3.5 py-2.5 text-sm text-plum transition-colors focus:border-plum focus:bg-surface"
+        >
+          <option value="1 Guest">1 Guest</option>
+          <option value="2 Guests" selected>2 Guests</option>
+          <option value="3 Guests">3 Guests</option>
+          <option value="4 Guests">4 Guests</option>
+          <option value="5–6 Guests (Group)">5–6 Guests (Group)</option>
+        </select>
+      </div>
+
+      <div>
+        <label
+          for={`${idPrefix}-room`}
+          class="mb-1.5 block text-[0.7rem] font-semibold tracking-[0.18em] text-plum uppercase"
+        >
+          Room Preference
+        </label>
+        <select
+          id={`${idPrefix}-room`}
+          name="room"
+          class="wa-room-select w-full rounded-sm border border-taupe/25 bg-ivory/40 px-3.5 py-2.5 text-sm text-plum transition-colors focus:border-plum focus:bg-surface"
+        >
+          <option value="Any Available Room">Any Available Room</option>
+          {hotel.rooms.map((room) => (
+            <option value={room.name} data-room-id={room.id}>
+              {room.name}
+            </option>
+          ))}
+          <option value="All 3 Rooms (Private Stay)">All 3 Rooms (Private Stay)</option>
+        </select>
+      </div>
+
+      {isCompact && (
+        <div>
+          <button
+            type="submit"
+            class="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-sm bg-plum px-5 py-2.5 text-xs font-medium tracking-[0.18em] text-ivory uppercase transition-colors duration-200 hover:bg-plum-deep"
+          >
+            <span>WhatsApp Inquiry</span>
+            <span aria-hidden="true" class="text-crimson">→</span>
+          </button>
+        </div>
+      )}
+    </div>
+
+    {!isCompact && (
+      <div class="mt-4">
+        <label
+          for={`${idPrefix}-notes`}
+          class="mb-1.5 block text-[0.7rem] font-semibold tracking-[0.18em] text-plum uppercase"
+        >
+          Optional Note (Arrival Time or Questions)
+        </label>
+        <textarea
+          id={`${idPrefix}-notes`}
+          name="notes"
+          rows="3"
+          placeholder="E.g., Arriving from Colombo Airport, travelling as a family, or questions about room setup..."
+          class="w-full rounded-sm border border-taupe/25 bg-ivory/40 px-3.5 py-2.5 text-sm text-plum placeholder:text-taupe/55 transition-colors focus:border-plum focus:bg-surface"
+        ></textarea>
+      </div>
+    )}
+
+    <p class="wa-error mt-3 hidden text-xs font-medium text-crimson" role="alert"></p>
+
+    {!isCompact && (
+      <div class="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <button
+          type="submit"
+          class="inline-flex cursor-pointer items-center justify-center gap-2.5 rounded-sm bg-plum px-6 py-3.5 text-xs font-medium tracking-[0.18em] text-ivory uppercase transition-colors duration-200 hover:bg-plum-deep"
+        >
+          <span>Send Inquiry on WhatsApp</span>
+          <span aria-hidden="true" class="text-crimson">→</span>
+        </button>
+        <p class="text-xs text-taupe/80">
+          Direct to {hotel.contact.phoneDisplay} · No booking fees
+        </p>
+      </div>
+    )}
+
+    {!isCompact && (
+      <div class="mt-6 rounded-sm border border-taupe/15 bg-ivory/55 p-4">
+        <p class="text-[0.68rem] font-semibold tracking-[0.18em] text-taupe uppercase">
+          Message Preview
+        </p>
+        <p class="wa-preview mt-2 whitespace-pre-line text-xs leading-relaxed text-plum/90"></p>
+      </div>
+    )}
+  </form>
+</div>
+
+<script>
+  function toIsoDate(date: Date): string {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  }
+
+  function addDays(dateStr: string, days: number): string {
+    const parts = dateStr.split('-').map(Number);
+    const d = new Date(parts[0], parts[1] - 1, parts[2]);
+    d.setDate(d.getDate() + days);
+    return toIsoDate(d);
+  }
+
+  function formatReadableDate(dateStr: string): string {
+    if (!dateStr) return 'Flexible';
+    const parts = dateStr.split('-').map(Number);
+    const d = new Date(parts[0], parts[1] - 1, parts[2]);
+    return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  }
+
+  const widgets = document.querySelectorAll<HTMLElement>('.wa-booking-widget');
+  const today = toIsoDate(new Date());
+  const defaultCheckin = addDays(today, 2);
+  const defaultCheckout = addDays(today, 4);
+
+  const urlParams = new URLSearchParams(window.location.search);
+  const requestedRoomId = urlParams.get('room');
+
+  widgets.forEach((widget) => {
+    const form = widget.querySelector<HTMLFormElement>('.wa-form');
+    const checkinInput = widget.querySelector<HTMLInputElement>('input[name="checkin"]');
+    const checkoutInput = widget.querySelector<HTMLInputElement>('input[name="checkout"]');
+    const guestsSelect = widget.querySelector<HTMLSelectElement>('select[name="guests"]');
+    const roomSelect = widget.querySelector<HTMLSelectElement>('select[name="room"]');
+    const notesInput = widget.querySelector<HTMLTextAreaElement>('textarea[name="notes"]');
+    const errorEl = widget.querySelector<HTMLElement>('.wa-error');
+    const previewEl = widget.querySelector<HTMLElement>('.wa-preview');
+
+    if (!form || !checkinInput || !checkoutInput || !guestsSelect || !roomSelect) return;
+
+    const waNumber = widget.dataset.waNumber || '94771466445';
+    const hotelName = widget.dataset.hotelName || 'Livi & Villi Hotel';
+
+    checkinInput.min = today;
+    checkinInput.value = defaultCheckin;
+    checkoutInput.min = addDays(defaultCheckin, 1);
+    checkoutInput.value = defaultCheckout;
+
+    if (requestedRoomId) {
+      const matchingOption = roomSelect.querySelector<HTMLOptionElement>(
+        `option[data-room-id="${CSS.escape(requestedRoomId)}"]`
+      );
+      if (matchingOption) {
+        roomSelect.value = matchingOption.value;
+      }
+    }
+
+    const composeMessage = () => {
+      const checkin = formatReadableDate(checkinInput.value);
+      const checkout = formatReadableDate(checkoutInput.value);
+      const guests = guestsSelect.value;
+      const room = roomSelect.value;
+      const notes = notesInput?.value.trim() || '';
+
+      const lines = [
+        `Hello ${hotelName},`,
+        '',
+        'I would like to inquire about availability for a stay in Weligama:',
+        `• Check-in: ${checkin}`,
+        `• Check-out: ${checkout}`,
+        `• Guests: ${guests}`,
+        `• Room Preference: ${room}`,
+      ];
+
+      if (notes) {
+        lines.push(`• Note: ${notes}`);
+      }
+
+      lines.push('', 'Thank you!');
+      return lines.join('\n');
+    };
+
+    const updatePreview = () => {
+      if (previewEl) {
+        previewEl.textContent = composeMessage();
+      }
+    };
+
+    checkinInput.addEventListener('change', () => {
+      if (checkinInput.value) {
+        const nextDay = addDays(checkinInput.value, 1);
+        checkoutInput.min = nextDay;
+        if (!checkoutInput.value || checkoutInput.value <= checkinInput.value) {
+          checkoutInput.value = nextDay;
+        }
+      }
+      if (errorEl) errorEl.classList.add('hidden');
+      updatePreview();
+    });
+
+    [checkoutInput, guestsSelect, roomSelect, notesInput].forEach((el) => {
+      el?.addEventListener('input', () => {
+        if (errorEl) errorEl.classList.add('hidden');
+        updatePreview();
+      });
+      el?.addEventListener('change', () => {
+        if (errorEl) errorEl.classList.add('hidden');
+        updatePreview();
+      });
+    });
+
+    updatePreview();
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      if (!checkinInput.value || !checkoutInput.value) {
+        if (errorEl) {
+          errorEl.textContent = 'Please select both check-in and check-out dates.';
+          errorEl.classList.remove('hidden');
+        }
+        return;
+      }
+
+      if (checkoutInput.value <= checkinInput.value) {
+        if (errorEl) {
+          errorEl.textContent = 'Check-out date must be at least one night after check-in.';
+          errorEl.classList.remove('hidden');
+        }
+        return;
+      }
+
+      if (errorEl) errorEl.classList.add('hidden');
+      const message = composeMessage();
+      const url = `https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+  });
+</script>

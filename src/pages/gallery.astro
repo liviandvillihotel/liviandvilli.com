@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GalleryGrid from '../components/GalleryGrid.astro';
+import { hotel, buildWhatsAppUrl } from '../data/hotel';
+
+const pageTitle = `Gallery — ${hotel.brand.name}, Weligama`;
+const pageDescription =
+  'Preview the spaces and coastal atmosphere of Livi & Villi Hotel in Weligama, Down South Sri Lanka.';
+
+const breadcrumbs = [
+  { name: 'Home', url: `${hotel.brand.domain}/` },
+  { name: 'Gallery', url: `${hotel.brand.domain}/gallery/` },
+];
+
+const hasPlaceholders = hotel.gallery.some((item) => item.isPlaceholder);
+const waPhotosUrl = buildWhatsAppUrl(
+  'Hello Livi & Villi Hotel, could you share current room photos and availability on WhatsApp?'
+);
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath="/gallery/"
+  breadcrumbs={breadcrumbs}
+>
+  <!-- Page Header -->
+  <section class="bg-plum py-16 text-ivory sm:py-20">
+    <div class="mx-auto max-w-7xl px-6 sm:px-8 lg:px-10">
+      <nav aria-label="Breadcrumb" class="text-xs tracking-[0.18em] text-ivory/65 uppercase">
+        <a href="/" class="hover:text-ivory">Home</a>
+        <span class="mx-2">/</span>
+        <span class="text-ivory">Gallery</span>
+      </nav>
+      <p class="micro-label mt-6 text-cerulean">Visual Story</p>
+      <h1 class="mt-3 max-w-3xl font-serif text-4xl font-normal text-ivory sm:text-5xl">
+        Gallery
+      </h1>
+      <p class="mt-4 max-w-2xl text-base leading-relaxed text-ivory/80">
+        A quiet look at our three guest rooms, coastal sanctuary, and Weligama surroundings.
+      </p>
+    </div>
+  </section>
+
+  <!-- Gallery Content -->
+  <section class="mx-auto max-w-7xl px-6 py-16 sm:px-8 lg:px-10 lg:py-24">
+    {hasPlaceholders && (
+      <div class="mb-12 rounded-sm border border-cerulean/35 bg-surface px-6 py-5 text-center sm:px-8">
+        <p class="micro-label text-cerulean">Photography Preview</p>
+        <p class="mx-auto mt-2 max-w-2xl text-sm leading-relaxed text-taupe">
+          Our editorial property photography is currently being curated. In the meantime, message us directly on{' '}
+          <a
+            href={waPhotosUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-medium text-plum underline decoration-crimson/60 underline-offset-4 hover:text-crimson"
+          >
+            WhatsApp ({hotel.contact.phoneDisplay})
+          </a>{' '}
+          and our family team will gladly share up-to-date room photos.
+        </p>
+      </div>
+    )}
+
+    <GalleryGrid items={hotel.gallery} />
+  </section>
+</BaseLayout>

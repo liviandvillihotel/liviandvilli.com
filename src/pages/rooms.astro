@@ -1,0 +1,123 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import RoomCard from '../components/RoomCard.astro';
+import { hotel, buildWhatsAppUrl } from '../data/hotel';
+
+const pageTitle = `Rooms & Suites — ${hotel.brand.name}, Weligama`;
+const pageDescription =
+  'Explore the three private boutique guest rooms at Livi & Villi Hotel in Weligama, Sri Lanka. Complimentary Wi-Fi included and direct WhatsApp booking.';
+
+const breadcrumbs = [
+  { name: 'Home', url: `${hotel.brand.domain}/` },
+  { name: 'Rooms', url: `${hotel.brand.domain}/rooms/` },
+];
+
+const buyoutWaUrl = buildWhatsAppUrl(
+  'Hello Livi & Villi Hotel, I would love to inquire about reserving all three rooms together for a private group stay.'
+);
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath="/rooms/"
+  breadcrumbs={breadcrumbs}
+>
+  <!-- Page Header -->
+  <section class="bg-plum py-16 text-ivory sm:py-20">
+    <div class="mx-auto max-w-7xl px-6 sm:px-8 lg:px-10">
+      <nav aria-label="Breadcrumb" class="text-xs tracking-[0.18em] text-ivory/65 uppercase">
+        <a href="/" class="hover:text-ivory">Home</a>
+        <span class="mx-2">/</span>
+        <span class="text-ivory">Rooms</span>
+      </nav>
+      <p class="micro-label mt-6 text-cerulean">Accommodations · 3 Private Rooms</p>
+      <h1 class="mt-3 max-w-3xl font-serif text-4xl font-normal text-ivory sm:text-5xl">
+        Rooms &amp; Stays
+      </h1>
+      <p class="mt-4 max-w-2xl text-base leading-relaxed text-ivory/80">
+        Livi &amp; Villi Hotel hosts just three private rooms in Weligama — ensuring every guest enjoys quiet mornings, personal hosting, and complimentary Wi-Fi throughout their stay.
+      </p>
+    </div>
+  </section>
+
+  <!-- Rooms Grid -->
+  <section class="mx-auto max-w-7xl px-6 py-16 sm:px-8 lg:px-10 lg:py-24">
+    <div class="grid gap-8 md:grid-cols-3">
+      {hotel.rooms.map((room) => (
+        <RoomCard room={room} detailed />
+      ))}
+    </div>
+
+    <!-- Private 3-Room Group Stay Callout -->
+    <div class="mt-14 rounded-sm border border-taupe/15 bg-surface p-7 sm:p-10">
+      <div class="grid items-center gap-8 lg:grid-cols-12">
+        <div class="lg:col-span-8">
+          <p class="micro-label text-crimson">Small Families &amp; Friends</p>
+          <h2 class="mt-2 font-serif text-3xl text-plum">
+            Reserve All Three Rooms Together
+          </h2>
+          <p class="mt-3 text-sm leading-relaxed text-taupe sm:text-base">
+            Travelling together along Sri Lanka’s southern coast? Subject to availability, you can book all three guest rooms together to enjoy Livi &amp; Villi as a calm, private home base in Weligama.
+          </p>
+        </div>
+        <div class="lg:col-span-4 lg:text-right">
+          <a
+            href={buyoutWaUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex w-full items-center justify-center gap-2 rounded-sm bg-plum px-6 py-3.5 text-xs font-medium tracking-[0.18em] text-ivory uppercase transition-colors hover:bg-plum-deep lg:w-auto"
+          >
+            <span>Inquire for 3 Rooms</span>
+            <span aria-hidden="true" class="text-crimson">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stay Essentials -->
+    <div class="mt-10 grid gap-6 md:grid-cols-3">
+      <div class="rounded-sm border border-taupe/15 bg-ivory-muted/45 p-6">
+        <p class="micro-label text-cerulean">Connectivity</p>
+        <h3 class="mt-2 font-serif text-2xl text-plum">Complimentary Wi-Fi</h3>
+        <p class="mt-2 text-sm leading-relaxed text-taupe">
+          Included with every stay across our property so you can plan coastal trips or stay in touch effortlessly.
+        </p>
+      </div>
+
+      <div class="rounded-sm border border-taupe/15 bg-ivory-muted/45 p-6">
+        <p class="micro-label text-cerulean">Arrival &amp; Departure</p>
+        <h3 class="mt-2 font-serif text-2xl text-plum">Check-in &amp; Check-out</h3>
+        <p class="mt-2 text-sm leading-relaxed text-taupe">
+          {hotel.stayInfo.checkIn}. Message us on WhatsApp ahead of arrival so our family can welcome you personally.
+        </p>
+      </div>
+
+      <div class="rounded-sm border border-taupe/15 bg-ivory-muted/45 p-6">
+        <p class="micro-label text-cerulean">Booking Direct</p>
+        <h3 class="mt-2 font-serif text-2xl text-plum">Seasonal Rates</h3>
+        <p class="mt-2 text-sm leading-relaxed text-taupe">
+          {hotel.stayInfo.directBookingNote}
+        </p>
+      </div>
+    </div>
+
+    {hotel.otaChannels.length > 0 && (
+      <div class="mt-10 rounded-sm border border-taupe/15 bg-surface p-6 text-center">
+        <p class="micro-label text-taupe">Prefer an external booking platform?</p>
+        <div class="mt-4 flex flex-wrap items-center justify-center gap-3">
+          {hotel.otaChannels.map((channel) => (
+            <a
+              href={channel.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 rounded-sm border border-taupe/25 px-5 py-2.5 text-xs font-medium tracking-[0.16em] text-plum uppercase transition-colors hover:border-plum"
+            >
+              {channel.name} ↗
+            </a>
+          ))}
+        </div>
+      </div>
+    )}
+  </section>
+</BaseLayout>
