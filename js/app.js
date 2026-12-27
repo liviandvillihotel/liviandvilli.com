@@ -1,5 +1,5 @@
 // @ts-check
-// core interactive behaviors: adaptive header, rooms dropdown, native dialogs, standardized inquiry builder
+// core interactive behaviors: adaptive header, rooms dropdown, vertical photo rail/lightbox, native dialogs
 
 import {
   addDays,
@@ -79,15 +79,129 @@ function initMobileNavDialog() {
     dialog.close();
   });
 
+  // close mobile menu automatically when user selects an in-page hash link like #house
+  dialog.querySelectorAll('a[href*="#"]').forEach((link) => {
+    link.addEventListener('click', () => {
+      dialog.close();
+    });
+  });
+
   dialog.addEventListener('close', () => {
     openBtn.setAttribute('aria-expanded', 'false');
     openBtn.focus();
   });
 
-  // close cleanly if user taps the backdrop outside the inner container
   dialog.addEventListener('click', (event) => {
     if (event.target === dialog) {
       dialog.close();
+    }
+  });
+}
+
+/** manages the amangalla-inspired vertical portrait rail and left/right photo viewer dialog */
+function initHouseGallery() {
+  const rail = document.getElementById('house-portrait-rail');
+  const railPrev = document.querySelector('[data-rail-prev]');
+  const railNext = document.querySelector('[data-rail-next]');
+  const dialog = document.getElementById('photo-lightbox');
+  const closeBtn = document.getElementById('lightbox-close');
+  const prevBtn = document.getElementById('lightbox-prev');
+  const nextBtn = document.getElementById('lightbox-next');
+  const imgEl = document.getElementById('lightbox-img');
+  const titleEl = document.getElementById('lightbox-title');
+  const captionEl = document.getElementById('lightbox-caption');
+  const counterEl = document.getElementById('lightbox-counter');
+
+  if (!(rail instanceof HTMLElement)) return;
+
+  const cards = Array.from(rail.querySelectorAll('.portrait-card')).filter(
+    /** @returns {el is HTMLButtonElement} */
+    (el) => el instanceof HTMLButtonElement
+  );
+
+  if (cards.length === 0) return;
+
+  // scroll the horizontal rail by one card width when prev/next rail arrows are clicked
+  /** @param {-1 | 1} direction */
+  const scrollRail = (direction) => {
+    const firstCard = cards[0];
+    const step = (firstCard ? firstCard.getBoundingClientRect().width : 320) + 24;
+    rail.scrollBy({ left: direction * step, behavior: 'smooth' });
+  };
+
+  if (railPrev instanceof HTMLButtonElement) {
+    railPrev.addEventListener('click', () => scrollRail(-1));
+  }
+  if (railNext instanceof HTMLButtonElement) {
+    railNext.addEventListener('click', () => scrollRail(1));
+  }
+
+  if (
+    !(dialog instanceof HTMLDialogElement) ||
+    !(closeBtn instanceof HTMLButtonElement) ||
+    !(prevBtn instanceof HTMLButtonElement) ||
+    !(nextBtn instanceof HTMLButtonElement) ||
+    !(imgEl instanceof HTMLImageElement)
+  ) {
+    return;
+  }
+
+  let currentIndex = 0;
+  /** @type {HTMLElement | null} */
+  let lastCard = null;
+
+  /** @param {number} nextIndex */
+  const showSlide = (nextIndex) => {
+    currentIndex = (nextIndex + cards.length) % cards.length;
+    const card = cards[currentIndex];
+    const cardImg = card.querySelector('img');
+    const src = card.dataset.fullSrc || cardImg?.getAttribute('src') || '';
+    const alt = cardImg?.getAttribute('alt') || '';
+    const title = card.dataset.title || '';
+    const caption = card.dataset.caption || '';
+
+    imgEl.src = src;
+    imgEl.alt = alt;
+    if (titleEl) titleEl.textContent = title;
+    if (captionEl) captionEl.textContent = caption;
+    if (counterEl) {
+      const num = String(currentIndex + 1).padStart(2, '0');
+      const total = String(cards.length).padStart(2, '0');
+      counterEl.textContent = `${num} / ${total}`;
+    }
+  };
+
+  cards.forEach((card, index) => {
+    card.addEventListener('click', () => {
+      lastCard = card;
+      showSlide(index);
+      dialog.showModal();
+    });
+  });
+
+  prevBtn.addEventListener('click', () => showSlide(currentIndex - 1));
+  nextBtn.addEventListener('click', () => showSlide(currentIndex + 1));
+  closeBtn.addEventListener('click', () => dialog.close());
+
+  dialog.addEventListener('close', () => {
+    lastCard?.focus();
+  });
+
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) {
+      dialog.close();
+    }
+  });
+
+  // allow left and right keyboard arrows to step between photographs while lightbox is open
+  document.addEventListener('keydown', (event) => {
+    if (!dialog.open) return;
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      showSlide(currentIndex - 1);
+    } else if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      showSlide(currentIndex + 1);
     }
   });
 }
@@ -125,7 +239,6 @@ function initConciergeDialog() {
   /** @type {HTMLElement | null} */
   let lastTrigger = null;
 
-  // initialize sensible default dates (2 nights starting 2 days from today)
   const today = toIsoDate(new Date());
   checkInEl.min = today;
   checkInEl.value = addDays(today, 2);
@@ -300,6 +413,7 @@ function initCurrentYear() {
 initAdaptiveHeader();
 initRoomsDropdown();
 initMobileNavDialog();
+initHouseGallery();
 initConciergeDialog();
 initScrollReveal();
 initCurrentYear();
