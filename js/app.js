@@ -98,112 +98,221 @@ function initMobileNavDialog() {
   });
 }
 
-/** manages the amangalla-inspired vertical portrait rail and left/right photo viewer dialog */
+/** manages the amangalla-inspired full-bleed mixed-aspect slideshow + click-to-view lightbox */
 function initHouseGallery() {
-  const rail = document.getElementById('house-portrait-rail');
-  const railPrev = document.querySelector('[data-rail-prev]');
-  const railNext = document.querySelector('[data-rail-next]');
+  const root = document.getElementById('house-slideshow');
+  const viewport = root?.querySelector('.aman-gallery__viewport');
+  const track = document.getElementById('house-slideshow-track');
+  const prevArrow = document.querySelector('[data-slide-prev]');
+  const nextArrow = document.querySelector('[data-slide-next]');
+  const segments = Array.from(document.querySelectorAll('[data-slide-goto]')).filter(
+    /** @returns {el is HTMLButtonElement} */
+    (el) => el instanceof HTMLButtonElement
+  );
+
   const dialog = document.getElementById('photo-lightbox');
   const closeBtn = document.getElementById('lightbox-close');
-  const prevBtn = document.getElementById('lightbox-prev');
-  const nextBtn = document.getElementById('lightbox-next');
+  const lbPrev = document.getElementById('lightbox-prev');
+  const lbNext = document.getElementById('lightbox-next');
   const imgEl = document.getElementById('lightbox-img');
   const titleEl = document.getElementById('lightbox-title');
   const captionEl = document.getElementById('lightbox-caption');
   const counterEl = document.getElementById('lightbox-counter');
 
-  if (!(rail instanceof HTMLElement)) return;
-
-  const cards = Array.from(rail.querySelectorAll('.portrait-card')).filter(
-    /** @returns {el is HTMLButtonElement} */
-    (el) => el instanceof HTMLButtonElement
-  );
-
-  if (cards.length === 0) return;
-
-  // scroll the horizontal rail by one card width when prev/next rail arrows are clicked
-  /** @param {-1 | 1} direction */
-  const scrollRail = (direction) => {
-    const firstCard = cards[0];
-    const step = (firstCard ? firstCard.getBoundingClientRect().width : 320) + 24;
-    rail.scrollBy({ left: direction * step, behavior: 'smooth' });
-  };
-
-  if (railPrev instanceof HTMLButtonElement) {
-    railPrev.addEventListener('click', () => scrollRail(-1));
-  }
-  if (railNext instanceof HTMLButtonElement) {
-    railNext.addEventListener('click', () => scrollRail(1));
-  }
-
   if (
-    !(dialog instanceof HTMLDialogElement) ||
-    !(closeBtn instanceof HTMLButtonElement) ||
-    !(prevBtn instanceof HTMLButtonElement) ||
-    !(nextBtn instanceof HTMLButtonElement) ||
-    !(imgEl instanceof HTMLImageElement)
+    !(root instanceof HTMLElement) ||
+    !(viewport instanceof HTMLElement) ||
+    !(track instanceof HTMLElement)
   ) {
     return;
   }
 
-  let currentIndex = 0;
+  const originalSlides = Array.from(track.querySelectorAll('.aman-slide')).filter(
+    /** @returns {el is HTMLButtonElement} */
+    (el) => el instanceof HTMLButtonElement
+  );
+  const count = originalSlides.length;
+  if (count === 0) return;
+
+  // clone edge slides before and after so left/right peeking slides always appear smoothly
+  const cloneCount = Math.min(3, count);
+  for (let i = count - cloneCount; i < count; i++) {
+    const clone = /** @type {HTMLButtonElement} */ (originalSlides[i].cloneNode(true));
+    clone.dataset.clone = 'before';
+    track.insertBefore(clone, track.firstChild);
+  }
+  for (let i = 0; i < cloneCount; i++) {
+    const clone = /** @type {HTMLButtonElement} */ (originalSlides[i].cloneNode(true));
+    clone.dataset.clone = 'after';
+    track.appendChild(clone);
+  }
+
+  const allSlides = Array.from(track.querySelectorAll('.aman-slide')).filter(
+    /** @returns {el is HTMLButtonElement} */
+    (el) => el instanceof HTMLButtonElement
+  );
+
+  let activeIndex = 0;
+  let lightboxIndex = 0;
   /** @type {HTMLElement | null} */
-  let lastCard = null;
+  let lastTrigger = null;
+
+  /** how many centered active photos sit fully opaque at the current viewport width */
+  const getVisibleCount = () => {
+    if (window.innerWidth >= 1024) return 4;
+    if (window.innerWidth >= 672) return 2;
+    return 1;
+  };
+
+  /**
+   * scrolls the viewport so the active slice sits centered with left & right peeking slides
+   * uses viewport.scrollTo instead of inline transform so strict style-src 'self' csp holds
+   * @param {boolean} [instant]
+   */
+  const renderSlideshow = (instant = false) => {
+    const visibleCount = getVisibleCount();
+    const firstActiveDomIdx = cloneCount + activeIndex;
+    const lastActiveDomIdx = firstActiveDomIdx + visibleCount - 1;
+
+    const firstEl = allSlides[firstActiveDomIdx];
+    const lastEl = allSlides[lastActiveDomIdx] || firstEl;
+    if (!firstEl || !lastEl) return;
+
+    const groupLeft = firstEl.offsetLeft;
+    const groupRight = lastEl.offsetLeft + lastEl.offsetWidth;
+    const groupCenter = (groupLeft + groupRight) / 2;
+    const targetLeft = Math.max(0, groupCenter - viewport.clientWidth / 2);
+
+    viewport.scrollTo({
+      left: Math.round(targetLeft),
+      behavior: instant ? 'instant' : 'smooth',
+    });
+
+    // mark centered photos active and outer flanking slides as faded clickable peeks
+    allSlides.forEach((slide, idx) => {
+      if (idx < firstActiveDomIdx) {
+        slide.dataset.role = 'peek-prev';
+      } else if (idx > lastActiveDomIdx) {
+        slide.dataset.role = 'peek-next';
+      } else {
+        slide.dataset.role = 'active';
+      }
+    });
+
+    segments.forEach((seg, idx) => {
+      seg.setAttribute('aria-current', idx === activeIndex ? 'true' : 'false');
+    });
+  };
 
   /** @param {number} nextIndex */
-  const showSlide = (nextIndex) => {
-    currentIndex = (nextIndex + cards.length) % cards.length;
-    const card = cards[currentIndex];
-    const cardImg = card.querySelector('img');
-    const src = card.dataset.fullSrc || cardImg?.getAttribute('src') || '';
-    const alt = cardImg?.getAttribute('alt') || '';
-    const title = card.dataset.title || '';
-    const caption = card.dataset.caption || '';
+  const goTo = (nextIndex) => {
+    activeIndex = (nextIndex + count) % count;
+    renderSlideshow(false);
+  };
 
-    imgEl.src = src;
-    imgEl.alt = alt;
-    if (titleEl) titleEl.textContent = title;
-    if (captionEl) captionEl.textContent = caption;
+  /** @param {number} idx */
+  const showLightboxSlide = (idx) => {
+    if (!(imgEl instanceof HTMLImageElement)) return;
+    lightboxIndex = (idx + count) % count;
+    const slide = originalSlides[lightboxIndex];
+    const slideImg = slide.querySelector('img');
+    imgEl.src = slide.dataset.fullSrc || slideImg?.getAttribute('src') || '';
+    imgEl.alt = slideImg?.getAttribute('alt') || '';
+    if (titleEl) titleEl.textContent = slide.dataset.title || '';
+    if (captionEl) captionEl.textContent = slide.dataset.caption || '';
     if (counterEl) {
-      const num = String(currentIndex + 1).padStart(2, '0');
-      const total = String(cards.length).padStart(2, '0');
-      counterEl.textContent = `${num} / ${total}`;
+      counterEl.textContent = `${String(lightboxIndex + 1).padStart(2, '0')} / ${String(count).padStart(2, '0')}`;
     }
   };
 
-  cards.forEach((card, index) => {
-    card.addEventListener('click', () => {
-      lastCard = card;
-      showSlide(index);
-      dialog.showModal();
+  // clicking a faded outer peek slides left/right like amangalla; clicking an active photo opens full viewer
+  allSlides.forEach((slide) => {
+    slide.addEventListener('click', () => {
+      const role = slide.dataset.role;
+      if (role === 'peek-prev') {
+        goTo(activeIndex - 1);
+        return;
+      }
+      if (role === 'peek-next') {
+        goTo(activeIndex + 1);
+        return;
+      }
+      if (dialog instanceof HTMLDialogElement) {
+        lastTrigger = slide;
+        const idx = Number(slide.dataset.slideIndex || '0');
+        showLightboxSlide(idx);
+        dialog.showModal();
+      }
     });
   });
 
-  prevBtn.addEventListener('click', () => showSlide(currentIndex - 1));
-  nextBtn.addEventListener('click', () => showSlide(currentIndex + 1));
-  closeBtn.addEventListener('click', () => dialog.close());
+  if (prevArrow instanceof HTMLButtonElement) {
+    prevArrow.addEventListener('click', () => goTo(activeIndex - 1));
+  }
+  if (nextArrow instanceof HTMLButtonElement) {
+    nextArrow.addEventListener('click', () => goTo(activeIndex + 1));
+  }
 
-  dialog.addEventListener('close', () => {
-    lastCard?.focus();
+  segments.forEach((seg) => {
+    seg.addEventListener('click', () => {
+      goTo(Number(seg.dataset.slideGoto || '0'));
+    });
   });
 
-  dialog.addEventListener('click', (event) => {
-    if (event.target === dialog) {
-      dialog.close();
-    }
-  });
+  // touch swipe support on mobile/tablet
+  let touchStartX = 0;
+  viewport.addEventListener(
+    'touchstart',
+    (event) => {
+      touchStartX = event.touches[0]?.clientX ?? 0;
+    },
+    { passive: true }
+  );
+  viewport.addEventListener(
+    'touchend',
+    (event) => {
+      const endX = event.changedTouches[0]?.clientX ?? touchStartX;
+      const delta = endX - touchStartX;
+      if (Math.abs(delta) > 40) {
+        goTo(delta < 0 ? activeIndex + 1 : activeIndex - 1);
+      }
+    },
+    { passive: true }
+  );
 
-  // allow left and right keyboard arrows to step between photographs while lightbox is open
-  document.addEventListener('keydown', (event) => {
-    if (!dialog.open) return;
-    if (event.key === 'ArrowLeft') {
-      event.preventDefault();
-      showSlide(currentIndex - 1);
-    } else if (event.key === 'ArrowRight') {
-      event.preventDefault();
-      showSlide(currentIndex + 1);
-    }
-  });
+  if (
+    dialog instanceof HTMLDialogElement &&
+    closeBtn instanceof HTMLButtonElement &&
+    lbPrev instanceof HTMLButtonElement &&
+    lbNext instanceof HTMLButtonElement
+  ) {
+    lbPrev.addEventListener('click', () => showLightboxSlide(lightboxIndex - 1));
+    lbNext.addEventListener('click', () => showLightboxSlide(lightboxIndex + 1));
+    closeBtn.addEventListener('click', () => dialog.close());
+
+    dialog.addEventListener('close', () => {
+      lastTrigger?.focus();
+    });
+
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (!dialog.open) return;
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        showLightboxSlide(lightboxIndex - 1);
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        showLightboxSlide(lightboxIndex + 1);
+      }
+    });
+  }
+
+  window.addEventListener('resize', () => renderSlideshow(true));
+  // wait one frame so layout dimensions settle before centering
+  requestAnimationFrame(() => renderSlideshow(true));
 }
 
 /** manages the native <dialog> cross-platform concierge (right drawer on desktop, bottom sheet on mobile) */

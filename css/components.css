@@ -371,13 +371,34 @@
     color: var(--color-plum);
   }
 
-  /* ---- full-viewport coastal wave hero (replaces low-light phone photo) ---- */
-  @keyframes waveDrift {
-    0% {
-      transform: translate3d(0, 0, 0);
-    }
+  /* ---- full-viewport coastal wave hero with rising & falling vertical ocean motion ---- */
+  @keyframes waveRiseBack {
+    0%,
     100% {
-      transform: translate3d(-50%, 0, 0);
+      transform: translate3d(0%, 10px, 0) scaleY(0.92);
+    }
+    50% {
+      transform: translate3d(-4%, -18px, 0) scaleY(1.12);
+    }
+  }
+
+  @keyframes waveRiseMid {
+    0%,
+    100% {
+      transform: translate3d(-3%, -14px, 0) scaleY(1.08);
+    }
+    50% {
+      transform: translate3d(2%, 18px, 0) scaleY(0.9);
+    }
+  }
+
+  @keyframes waveRiseFront {
+    0%,
+    100% {
+      transform: translate3d(0%, 14px, 0) scaleY(0.94);
+    }
+    50% {
+      transform: translate3d(-3%, -16px, 0) scaleY(1.14);
     }
   }
 
@@ -389,49 +410,50 @@
     justify-content: space-between;
     overflow: hidden;
     background:
-      radial-gradient(ellipse 75% 55% at 50% 44%, rgba(79, 56, 70, 0.72) 0%, rgba(43, 28, 37, 0) 75%),
+      radial-gradient(ellipse 75% 55% at 50% 42%, rgba(79, 56, 70, 0.72) 0%, rgba(43, 28, 37, 0) 75%),
       linear-gradient(180deg, #2E1F28 0%, #3E2A36 52%, #2B1C25 100%);
     color: var(--color-ivory);
   }
 
-  /* layered periodic svg ocean contours behind hero word context */
+  /* layered ocean waves rising & falling gently behind hero text */
   .hero__waves {
     position: absolute;
     inset-inline: 0;
-    bottom: 0;
-    height: 68%;
-    min-height: 22rem;
+    bottom: -2rem;
+    height: 74%;
+    min-height: 24rem;
     pointer-events: none;
     overflow: hidden;
   }
 
-  /* override base svg max-width: 100% so double-width seamless wave loop spans 200% cleanly */
+  /* oversized width prevents side gaps while waves bob vertically and sway gently */
   .hero__wave {
     position: absolute;
     bottom: 0;
-    left: 0;
-    width: 200%;
+    left: -8%;
+    width: 118%;
     max-width: none;
     height: 100%;
+    transform-origin: center bottom;
     will-change: transform;
   }
 
   .hero__wave--back {
-    bottom: 12%;
-    opacity: 0.22;
-    animation: waveDrift 38s linear infinite;
+    bottom: 14%;
+    opacity: 0.34;
+    animation: waveRiseBack 7.5s ease-in-out infinite;
   }
 
   .hero__wave--mid {
-    bottom: 4%;
-    opacity: 0.28;
-    animation: waveDrift 27s linear infinite reverse;
+    bottom: 6%;
+    opacity: 0.42;
+    animation: waveRiseMid 5.8s ease-in-out infinite;
   }
 
   .hero__wave--front {
     bottom: -2%;
-    opacity: 0.36;
-    animation: waveDrift 21s linear infinite;
+    opacity: 0.52;
+    animation: waveRiseFront 6.6s ease-in-out infinite;
   }
 
   .hero__content {
@@ -1051,7 +1073,7 @@
     margin-top: 0.45rem;
   }
 
-  /* ---- amangalla-inspired vertical portrait gallery rail & lightbox dialog ---- */
+  /* ---- amangalla-inspired full-bleed mixed-aspect slideshow & progress bar ---- */
   .house-intro {
     max-width: 44rem;
     margin-inline: auto;
@@ -1066,141 +1088,160 @@
     margin-top: 2rem;
   }
 
-  .portrait-rail-wrap {
-    margin-top: clamp(2.5rem, 4.5vw, 4rem);
+  .aman-gallery {
+    margin-top: clamp(3rem, 5.5vw, 5rem);
+    width: 100%;
   }
 
-  .portrait-rail__toolbar {
+  /* horizontal scrolling viewport keeps track positioning out of inline styles (strict csp) */
+  .aman-gallery__viewport {
+    position: relative;
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-block: 0.75rem;
+    scrollbar-width: none;
+    touch-action: pan-y;
+  }
+
+  .aman-gallery__viewport::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* vertically centers mixed landscape, square, and tall portrait photographs on one calm axis */
+  .aman-gallery__track {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    margin-bottom: 1.25rem;
+    gap: 20px;
+    width: max-content;
   }
 
-  .portrait-rail__hint {
-    font-size: var(--text-micro);
-    font-weight: 600;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--color-taupe);
+  @media (min-width: 48rem) {
+    .aman-gallery__track {
+      gap: 44px;
+    }
   }
 
-  .portrait-rail__controls {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-  }
-
-  .rail-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 2.5rem;
-    height: 2.5rem;
-    border: 1px solid var(--line-strong);
-    border-radius: var(--radius-xs);
-    background-color: transparent;
-    color: var(--color-plum);
-    font-size: 0.95rem;
+  .aman-slide {
+    flex: 0 0 74vw;
+    padding: 0;
+    border: 0;
+    background: transparent;
     cursor: pointer;
-    transition:
-      background-color var(--duration-fast) ease,
-      color var(--duration-fast) ease,
-      border-color var(--duration-fast) ease;
-  }
-
-  .rail-btn:hover {
-    background-color: var(--color-plum);
-    border-color: var(--color-plum);
-    color: var(--color-ivory);
-  }
-
-  .portrait-rail {
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: 78%;
-    gap: 1.25rem;
-    overflow-x: auto;
-    padding-bottom: 0.75rem;
-    scroll-snap-type: x mandatory;
-    scroll-behavior: smooth;
-    scrollbar-width: thin;
-    scrollbar-color: var(--line-strong) transparent;
+    transition: opacity 420ms ease, transform 480ms var(--ease-calm);
   }
 
   @media (min-width: 42rem) {
-    .portrait-rail {
-      grid-auto-columns: 44%;
-      gap: 1.5rem;
+    .aman-slide {
+      flex: 0 0 38vw;
     }
   }
 
   @media (min-width: 64rem) {
-    .portrait-rail {
-      grid-auto-columns: 29.5%;
-      gap: 1.75rem;
+    .aman-slide {
+      flex: 0 0 clamp(14.5rem, 19.5vw, 18.5rem);
     }
   }
 
-  .portrait-card {
-    display: flex;
-    flex-direction: column;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    text-align: left;
-    scroll-snap-align: start;
-    cursor: pointer;
-  }
-
-  .portrait-card__frame {
-    position: relative;
+  .aman-slide img {
     width: 100%;
-    overflow: hidden;
-    background-color: var(--color-ivory-deep);
-  }
-
-  .portrait-card__frame img {
-    width: 100%;
-    aspect-ratio: 3 / 4;
     object-fit: cover;
+    display: block;
+    background-color: var(--color-ivory-deep);
     transition: transform var(--duration-slow) var(--ease-calm);
   }
 
-  .portrait-card:hover .portrait-card__frame img {
-    transform: scale(1.03);
+  /* alternating editorial proportions mirroring amangalla's museum-quiet gallery rhythm */
+  .aman-slide--landscape img {
+    aspect-ratio: 16 / 10;
   }
 
-  .portrait-card__meta {
-    padding-top: 0.9rem;
+  .aman-slide--square img {
+    aspect-ratio: 1 / 1;
   }
 
-  .portrait-card__index {
-    font-size: 0.64rem;
-    font-weight: 600;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--color-cerulean);
+  .aman-slide--portrait img {
+    aspect-ratio: 3 / 4;
   }
 
-  .portrait-card__title {
-    margin-top: 0.3rem;
-    font-family: var(--font-serif);
-    font-size: 1.25rem;
+  /* outer peeking slides sit faded at the viewport edges and advance left/right when clicked */
+  .aman-slide[data-role="peek-prev"],
+  .aman-slide[data-role="peek-next"] {
+    opacity: 0.34;
+  }
+
+  .aman-slide[data-role="peek-prev"]:hover,
+  .aman-slide[data-role="peek-next"]:hover {
+    opacity: 0.68;
+  }
+
+  .aman-slide[data-role="active"]:hover img {
+    transform: scale(1.02);
+  }
+
+  /* amangalla-style centered thin horizontal segmented progress bar flanked by subtle arrows */
+  .aman-gallery__controls {
+    width: min(100% - 2.5rem, 38rem);
+    margin: clamp(2.25rem, 4vw, 3.5rem) auto 0;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .aman-gallery__arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    flex-shrink: 0;
+    border: 0;
+    background: transparent;
     color: var(--color-plum);
-    transition: color var(--duration-fast) ease;
+    font-size: 1rem;
+    cursor: pointer;
+    opacity: 0.72;
+    transition: opacity var(--duration-fast) ease, color var(--duration-fast) ease;
   }
 
-  .portrait-card:hover .portrait-card__title {
+  .aman-gallery__arrow:hover {
+    opacity: 1;
     color: var(--color-crimson);
   }
 
-  .portrait-card__caption {
-    margin-top: 0.25rem;
-    font-size: 0.86rem;
-    line-height: 1.55;
-    color: var(--color-taupe);
+  .aman-gallery__segments {
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    height: 1.5rem;
+  }
+
+  .aman-gallery__seg {
+    flex: 1 1 0;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+  }
+
+  .aman-gallery__seg::before {
+    content: "";
+    width: 100%;
+    height: 1.5px;
+    background-color: var(--line-subtle);
+    transition: background-color var(--duration-fast) ease, height var(--duration-fast) ease;
+  }
+
+  .aman-gallery__seg[aria-current="true"]::before {
+    height: 2px;
+    background-color: var(--color-plum);
+  }
+
+  .aman-gallery__seg:hover::before {
+    background-color: var(--color-crimson);
   }
 
   /* native <dialog> full-view photo viewer with left/right controls */
