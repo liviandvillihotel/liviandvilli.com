@@ -9,9 +9,9 @@ const { items } = Astro.props;
 
 const categories = [
   { key: 'all', label: 'All' },
+  { key: 'exterior', label: 'Architecture & Garden' },
+  { key: 'evenings', label: 'Evening Ambience' },
   { key: 'rooms', label: 'Guest Rooms' },
-  { key: 'sanctuary', label: 'The Sanctuary' },
-  { key: 'coast', label: 'Weligama & Coast' },
 ];
 ---
 
@@ -24,12 +24,7 @@ const categories = [
         role="tab"
         aria-selected={idx === 0 ? 'true' : 'false'}
         data-filter={cat.key}
-        class:list={[
-          'gallery-filter cursor-pointer rounded-sm border px-4 py-2 text-[0.72rem] font-medium tracking-[0.18em] uppercase transition-colors',
-          idx === 0
-            ? 'border-plum bg-plum text-ivory'
-            : 'border-taupe/25 bg-surface text-taupe hover:border-plum hover:text-plum',
-        ]}
+        class="gallery-filter cursor-pointer rounded-sm border border-taupe/25 bg-surface px-4 py-2 text-[0.72rem] font-medium tracking-[0.18em] text-taupe uppercase transition-colors hover:border-plum hover:text-plum aria-[selected=true]:border-plum aria-[selected=true]:bg-plum aria-[selected=true]:text-ivory aria-[selected=true]:hover:text-ivory"
       >
         {cat.label}
       </button>
@@ -159,12 +154,6 @@ const categories = [
       filters.forEach((f) => {
         const isSelected = f === btn;
         f.setAttribute('aria-selected', String(isSelected));
-        f.classList.toggle('border-plum', isSelected);
-        f.classList.toggle('bg-plum', isSelected);
-        f.classList.toggle('text-ivory', isSelected);
-        f.classList.toggle('border-taupe/25', !isSelected);
-        f.classList.toggle('bg-surface', !isSelected);
-        f.classList.toggle('text-taupe', !isSelected);
       });
 
       cards.forEach((card) => {

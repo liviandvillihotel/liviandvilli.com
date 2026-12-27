@@ -37,6 +37,12 @@ export interface AmenityItem {
   icon: 'wifi' | 'rooms' | 'location' | 'concierge' | 'family' | 'flex';
 }
 
+export interface StayStep {
+  number: string;
+  title: string;
+  description: string;
+}
+
 export interface NearbyPlace {
   name: string;
   category: string;
@@ -46,7 +52,7 @@ export interface NearbyPlace {
 
 export interface GalleryItem {
   id: string;
-  category: 'rooms' | 'sanctuary' | 'coast';
+  category: 'exterior' | 'evenings' | 'rooms';
   categoryLabel: string;
   title: string;
   caption: string;
@@ -73,14 +79,21 @@ export const hotel = {
     shortName: 'Livi & Villi',
     tagline: 'An Intimate Family-Run Boutique Stay in Weligama',
     heroEyebrow: 'Weligama · Down South · Sri Lanka',
-    heroHeadline: 'A Quiet Coastal Sanctuary on Sri Lanka’s Southern Shore',
+    heroHeadlineLead: 'A Quiet',
+    heroHeadlineItalic: 'Coastal Sanctuary',
+    heroHeadlineTail: 'on Sri Lanka’s Southern Shore',
     heroSubheadline:
-      'With just three thoughtfully kept guest rooms along New Galle Road in Weligama, Livi & Villi offers unhurried family-run hospitality moments from the Indian Ocean.',
-    storyHeading: 'Three Rooms. Warm Hosting. Unhurried Southern-Coast Days.',
+      'With just three private guest rooms, warm timber balconies, and a bamboo-fringed evening veranda along New Galle Road, Livi & Villi offers unhurried family-run hospitality in Weligama.',
+    storyHeading: 'Three Rooms. Tropical Calm. Unhurried Southern-Coast Days.',
+    storyQuote:
+      'Quiet mornings framed by tropical bamboo, unhurried days by Weligama Bay, and warm lantern-lit evenings on our veranda.',
     storyParagraphs: [
-      'Tucked in Paranakade, Weligama, Livi & Villi Hotel is a small, family-run boutique stay created for travellers who value calm spaces, personal warmth, and genuine local connection over crowded resorts.',
-      'With only three guest rooms, every stay moves at a gentler pace — whether you are waking early for Weligama Bay’s surf, wandering into Galle Fort for the afternoon, or simply resting between coastal journeys.',
+      'Tucked behind lush palms and bamboo in Paranakade, Weligama, Livi & Villi Hotel is a small, family-run boutique stay created for travellers who value calm spaces, architectural warmth, and genuine local connection over crowded resorts.',
+      'With only three guest rooms, every stay moves at a gentler pace — whether you are heading out early for Weligama Bay’s surf, exploring historic Galle Fort in the afternoon, or returning to our glowing veranda after sunset.',
     ],
+    watermarkWord: 'Weligama',
+    manifestoQuote:
+      'True southern-coast hospitality is never rushed — it lives in quiet architecture, tropical shade, and hosts who welcome you by name.',
     domain: 'https://liviandvilli.com',
     ogImage: '/images/brand/optimized/og-image.png',
     assets: {
@@ -89,25 +102,32 @@ export const hotel = {
       logoDarkWebp: '/images/brand/optimized/logo-dark.webp',
       logoLightWebp: '/images/brand/optimized/logo-light.webp',
       heroImage: {
-        src: '/images/hotel/hero.webp',
-        alt: 'Livi & Villi Hotel — boutique coastal sanctuary in Weligama, Sri Lanka',
-        width: 1600,
-        height: 1000,
-        isPlaceholder: true,
+        src: '/images/hotel/exterior-evening-veranda-hero.webp',
+        alt: 'Lantern-lit evening veranda and timber upper balcony at Livi & Villi Hotel, Weligama',
+        width: 1280,
+        height: 820,
+        isPlaceholder: false,
       },
       storyImage: {
-        src: '/images/hotel/story.webp',
-        alt: 'Livi & Villi Hotel calm coastal architecture in Weligama',
-        width: 1000,
+        src: '/images/hotel/exterior-daytime-facade-portrait.webp',
+        alt: 'Daytime tropical facade with teak balcony and bamboo garden at Livi & Villi Hotel, Weligama',
+        width: 960,
         height: 1200,
-        isPlaceholder: true,
+        isPlaceholder: false,
+      },
+      storySecondaryImage: {
+        src: '/images/hotel/exterior-evening-bamboo-veranda.webp',
+        alt: 'Warm glowing pendant lanterns on the veranda framed by tropical bamboo at night',
+        width: 960,
+        height: 1200,
+        isPlaceholder: false,
       },
       coastImage: {
-        src: '/images/hotel/weligama-coast.webp',
-        alt: 'Southern Sri Lanka coastline near Weligama Bay',
+        src: '/images/hotel/exterior-daytime-balcony-facade.webp',
+        alt: 'Modern tropical balcony with amber pendant lights and lush foliage at Livi & Villi Hotel',
         width: 1200,
         height: 900,
-        isPlaceholder: true,
+        isPlaceholder: false,
       },
     },
   },
@@ -121,7 +141,6 @@ export const hotel = {
     countryCode: 'LK',
     fullAddress: 'No. 155, New Galle Road, Paranakade, Weligama 81700, Sri Lanka',
     googleMapsUrl: 'https://share.google/J7ELqzGr9UfQJQBAV',
-    // Weligama general coordinates for LodgingBusiness schema; refine to exact pin anytime.
     geo: {
       latitude: 5.9735,
       longitude: 80.4297,
@@ -148,8 +167,6 @@ export const hotel = {
    * ZERO-BACKEND EMAIL INQUIRY FORM
    * Optional: Paste a free public Web3Forms access key (https://web3forms.com/)
    * to enable in-page submission directly to your inbox.
-   * When left empty (''), the form validates cleanly and opens a pre-filled email
-   * to hello@liviandvilli.com alongside a one-click WhatsApp option.
    */
   inquiryForm: {
     provider: 'web3forms' as const,
@@ -173,9 +190,32 @@ export const hotel = {
       'Booking directly via WhatsApp or email connects you straight to our family team for live room availability and seasonal rates.',
   },
 
+  stayRhythm: [
+    {
+      number: '01',
+      title: 'Direct Inquiry',
+      description: 'Message our family directly on WhatsApp for transparent availability and seasonal rates.',
+    },
+    {
+      number: '02',
+      title: 'Warm Arrival',
+      description: 'Easy access right along New Galle Road in Paranakade, Weligama.',
+    },
+    {
+      number: '03',
+      title: 'Coastal Days',
+      description: 'Explore Weligama Bay, Mirissa, Ahangama, and Galle Fort at your own unhurried pace.',
+    },
+    {
+      number: '04',
+      title: 'Lantern-Lit Evenings',
+      description: 'Return to our bamboo-fringed courtyard and warmly lit ground-floor veranda after sunset.',
+    },
+  ] satisfies StayStep[],
+
   /**
    * ROOMS & SUITES (3 Rooms)
-   * Update names, bed setups, sizes, highlights, rates, and photos here anytime.
+   * Update names, bed setups, sizes, highlights, rates, and interior photos here anytime.
    */
   rooms: [
     {
@@ -184,7 +224,7 @@ export const hotel = {
       name: 'Guest Room One',
       subtitle: 'Intimate Coastal Stay · Editable Room Details',
       description:
-        'A calm, private room designed for restful nights after days along the Weligama coastline. Reach out directly on WhatsApp for current room setup, availability, and seasonal rates.',
+        'A calm, private room designed for restful nights after days along the Weligama coastline. Message us directly on WhatsApp for current room setup, availability, and seasonal rates.',
       sleeps: 'Inquire for occupancy',
       bedConfiguration: 'Details available on inquiry',
       rateLabel: 'Inquire for seasonal rates',
@@ -195,7 +235,7 @@ export const hotel = {
       ],
       image: {
         src: '/images/hotel/room-1.webp',
-        alt: 'Guest Room One at Livi & Villi Hotel, Weligama',
+        alt: 'Guest Room One at Livi & Villi Hotel, Weligama — interior photography coming soon',
         width: 1200,
         height: 900,
         isPlaceholder: true,
@@ -218,7 +258,7 @@ export const hotel = {
       ],
       image: {
         src: '/images/hotel/room-2.webp',
-        alt: 'Guest Room Two at Livi & Villi Hotel, Weligama',
+        alt: 'Guest Room Two at Livi & Villi Hotel, Weligama — interior photography coming soon',
         width: 1200,
         height: 900,
         isPlaceholder: true,
@@ -241,7 +281,7 @@ export const hotel = {
       ],
       image: {
         src: '/images/hotel/room-3.webp',
-        alt: 'Guest Room Three at Livi & Villi Hotel, Weligama',
+        alt: 'Guest Room Three at Livi & Villi Hotel, Weligama — interior photography coming soon',
         width: 1200,
         height: 900,
         isPlaceholder: true,
@@ -251,8 +291,6 @@ export const hotel = {
 
   /**
    * VERIFIED PROPERTY AMENITIES & HOSPITALITY HIGHLIGHTS
-   * Add additional confirmed amenities (e.g., A/C, parking, breakfast, transfers)
-   * here as the hotel finalizes them.
    */
   amenities: [
     {
@@ -292,9 +330,9 @@ export const hotel = {
     },
     {
       id: 'direct-booking',
-      title: 'Simple Direct Reservations',
+      title: 'Garden Courtyard & Veranda',
       description:
-        'No intermediaries or guesswork — inquire directly for transparent seasonal rates and personalized stay arrangements.',
+        'Framed by lush bamboo, tropical foliage, warm timber balconies, and a serene lantern-lit veranda for quiet coastal evenings.',
       icon: 'flex',
     },
   ] satisfies AmenityItem[],
@@ -335,25 +373,73 @@ export const hotel = {
 
   gallery: [
     {
-      id: 'gal-hero',
-      category: 'sanctuary',
-      categoryLabel: 'The Sanctuary',
-      title: 'Livi & Villi Hotel, Weligama',
-      caption: 'Our intimate three-room coastal stay along New Galle Road — real property photography coming soon.',
-      src: '/images/hotel/hero.webp',
-      alt: 'Livi & Villi Hotel sanctuary preview placeholder',
-      width: 1600,
-      height: 1000,
-      isPlaceholder: true,
+      id: 'gal-evening-hero',
+      category: 'evenings',
+      categoryLabel: 'Evening Ambience',
+      title: 'Lantern-Lit Veranda & Upper Balcony',
+      caption: 'Warm woven pendant lanterns and glowing teak balcony doors after sunset at Livi & Villi.',
+      src: '/images/hotel/exterior-evening-veranda-hero.webp',
+      alt: 'Evening lantern-lit facade and upper teak balcony at Livi & Villi Hotel, Weligama',
+      width: 1280,
+      height: 820,
+      isPlaceholder: false,
+    },
+    {
+      id: 'gal-daytime-facade',
+      category: 'exterior',
+      categoryLabel: 'Architecture & Garden',
+      title: 'Timber Balcony & Tropical Facade',
+      caption: 'Clean modern Sri Lankan concrete lines softened by warm teak woodwork, amber pendants, and bamboo.',
+      src: '/images/hotel/exterior-daytime-balcony-facade.webp',
+      alt: 'Daytime view of Livi & Villi Hotel upper balcony with warm wooden railings and bamboo',
+      width: 1200,
+      height: 900,
+      isPlaceholder: false,
+    },
+    {
+      id: 'gal-courtyard-garden',
+      category: 'exterior',
+      categoryLabel: 'Architecture & Garden',
+      title: 'Garden Courtyard & Terrace Seating',
+      caption: 'Gravel walkways, greenery, bamboo privacy screen, and shaded veranda seating.',
+      src: '/images/hotel/garden-courtyard-pathway.webp',
+      alt: 'Gravel garden pathway, bamboo privacy screen, and shaded veranda tables at Livi & Villi Hotel',
+      width: 1200,
+      height: 900,
+      isPlaceholder: false,
+    },
+    {
+      id: 'gal-evening-terrace',
+      category: 'evenings',
+      categoryLabel: 'Evening Ambience',
+      title: 'Bamboo-Framed Evening Terrace',
+      caption: 'Quiet evening glow beneath swaying bamboo and sheer veranda curtains.',
+      src: '/images/hotel/evening-veranda-dining-terrace.webp',
+      alt: 'Nighttime view of the warmly lit terrace and sheer curtains framed by tropical bamboo',
+      width: 1200,
+      height: 900,
+      isPlaceholder: false,
+    },
+    {
+      id: 'gal-tropical-foliage',
+      category: 'exterior',
+      categoryLabel: 'Architecture & Garden',
+      title: 'Lush Southern-Coast Foliage',
+      caption: 'Tropical leaves framing the upper-level balcony in bright morning light.',
+      src: '/images/hotel/tropical-foliage-upper-balcony.webp',
+      alt: 'Lush tropical foliage framing the wooden balcony of Livi & Villi Hotel in Weligama',
+      width: 1200,
+      height: 900,
+      isPlaceholder: false,
     },
     {
       id: 'gal-room-1',
       category: 'rooms',
       categoryLabel: 'Guest Rooms',
       title: 'Guest Room One',
-      caption: 'Private coastal guest room with complimentary Wi-Fi — photography coming soon.',
+      caption: 'Interior room photography coming soon — message us on WhatsApp for quick current room photos.',
       src: '/images/hotel/room-1.webp',
-      alt: 'Guest Room One preview placeholder',
+      alt: 'Guest Room One placeholder — interior photography coming soon',
       width: 1200,
       height: 900,
       isPlaceholder: true,
@@ -363,9 +449,9 @@ export const hotel = {
       category: 'rooms',
       categoryLabel: 'Guest Rooms',
       title: 'Guest Room Two',
-      caption: 'Calm boutique retreat designed for unhurried Weligama stays — photography coming soon.',
+      caption: 'Interior room photography coming soon — message us on WhatsApp for quick current room photos.',
       src: '/images/hotel/room-2.webp',
-      alt: 'Guest Room Two preview placeholder',
+      alt: 'Guest Room Two placeholder — interior photography coming soon',
       width: 1200,
       height: 900,
       isPlaceholder: true,
@@ -375,33 +461,9 @@ export const hotel = {
       category: 'rooms',
       categoryLabel: 'Guest Rooms',
       title: 'Guest Room Three',
-      caption: 'Our third tranquil guest room — photography coming soon.',
+      caption: 'Interior room photography coming soon — message us on WhatsApp for quick current room photos.',
       src: '/images/hotel/room-3.webp',
-      alt: 'Guest Room Three preview placeholder',
-      width: 1200,
-      height: 900,
-      isPlaceholder: true,
-    },
-    {
-      id: 'gal-detail',
-      category: 'sanctuary',
-      categoryLabel: 'The Sanctuary',
-      title: 'Calm Coastal Details',
-      caption: 'Understated spaces shaped around personal, family-run warmth — photography coming soon.',
-      src: '/images/hotel/sanctuary-detail.webp',
-      alt: 'Calm coastal interior details preview placeholder',
-      width: 1200,
-      height: 900,
-      isPlaceholder: true,
-    },
-    {
-      id: 'gal-coast',
-      category: 'coast',
-      categoryLabel: 'Weligama & Coast',
-      title: 'Weligama Bay & Southern Shore',
-      caption: 'Positioned in Paranakade, Weligama — moments from southern-coast beaches and towns.',
-      src: '/images/hotel/gallery-coast.webp',
-      alt: 'Weligama coastline preview placeholder',
+      alt: 'Guest Room Three placeholder — interior photography coming soon',
       width: 1200,
       height: 900,
       isPlaceholder: true,
@@ -426,8 +488,7 @@ export const hotel = {
     },
     {
       question: 'Is Wi-Fi included during my stay?',
-      answer:
-        'Yes, complimentary Wi-Fi is included for all guests.',
+      answer: 'Yes, complimentary Wi-Fi is included for all guests.',
     },
     {
       question: 'Can I book all three rooms together for a small family or group?',

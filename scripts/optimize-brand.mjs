@@ -205,27 +205,8 @@ function buildEditorialPlaceholderSvg({
 }
 
 async function generatePlaceholders() {
+  // Only generate interior room placeholders so real exterior/garden/veranda photos are never overwritten.
   const placeholders = [
-    {
-      file: 'hero.webp',
-      width: 1600,
-      height: 1000,
-      theme: 'plum',
-      motif: 'botanical',
-      kicker: 'Weligama · Down South · Sri Lanka',
-      title: 'Livi & Villi Hotel',
-      subtitle: 'Family-Run Coastal Sanctuary',
-    },
-    {
-      file: 'story.webp',
-      width: 1000,
-      height: 1200,
-      theme: 'ivory',
-      motif: 'arch',
-      kicker: 'Family-Run Boutique Stay',
-      title: 'Three Quiet Rooms',
-      subtitle: 'Property Photography Coming Soon',
-    },
     {
       file: 'room-1.webp',
       width: 1200,
@@ -234,7 +215,7 @@ async function generatePlaceholders() {
       motif: 'arch',
       kicker: 'Room 01 · Weligama',
       title: 'Guest Room One',
-      subtitle: 'Photography Coming Soon',
+      subtitle: 'Interior Photography Coming Soon',
     },
     {
       file: 'room-2.webp',
@@ -244,7 +225,7 @@ async function generatePlaceholders() {
       motif: 'horizon',
       kicker: 'Room 02 · Weligama',
       title: 'Guest Room Two',
-      subtitle: 'Photography Coming Soon',
+      subtitle: 'Interior Photography Coming Soon',
     },
     {
       file: 'room-3.webp',
@@ -254,37 +235,7 @@ async function generatePlaceholders() {
       motif: 'botanical',
       kicker: 'Room 03 · Weligama',
       title: 'Guest Room Three',
-      subtitle: 'Photography Coming Soon',
-    },
-    {
-      file: 'weligama-coast.webp',
-      width: 1200,
-      height: 900,
-      theme: 'coastal',
-      motif: 'horizon',
-      kicker: 'Southern Coast · Sri Lanka',
-      title: 'Weligama Bay & Beyond',
-      subtitle: 'Coastal Photography Coming Soon',
-    },
-    {
-      file: 'sanctuary-detail.webp',
-      width: 1200,
-      height: 900,
-      theme: 'ivory',
-      motif: 'courtyard',
-      kicker: 'Atmosphere & Details',
-      title: 'Calm Coastal Living',
-      subtitle: 'Property Photography Coming Soon',
-    },
-    {
-      file: 'gallery-coast.webp',
-      width: 1200,
-      height: 900,
-      theme: 'plum',
-      motif: 'horizon',
-      kicker: 'Down South Sri Lanka',
-      title: 'Along New Galle Road',
-      subtitle: 'Coastal Photography Coming Soon',
+      subtitle: 'Interior Photography Coming Soon',
     },
   ];
 
@@ -293,7 +244,7 @@ async function generatePlaceholders() {
     const svg = buildEditorialPlaceholderSvg(item);
     await sharp(svg).webp({ quality: 90 }).toFile(outPath);
   }
-  console.log(`Generated ${placeholders.length} editorial placeholders in public/images/hotel/`);
+  console.log(`Generated ${placeholders.length} room placeholders in public/images/hotel/`);
 }
 
 await ensureDirs();

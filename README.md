@@ -16,14 +16,16 @@ Everything lives in a single typed file: **`src/data/hotel.ts`**.
 - **Booking.com / Airbnb / Agoda:** Add objects to `hotel.otaChannels` when you go live on external platforms.
 - **In-Page Email Submissions (Optional):** Create a free public access key at [web3forms.com](https://web3forms.com/) linked to `hello@liviandvilli.com` and paste it into `hotel.inquiryForm.web3formsAccessKey`. (When left blank, the form validates and composes a clean pre-addressed email + WhatsApp fallback.)
 
-### 2. Swap Placeholder Photos for Real Hotel Photos
-Simply replace the files in `public/images/hotel/` keeping the same filenames (or update the paths in `src/data/hotel.ts`), ideally exported as WebP (`~1200–1600px` wide):
-- `hero.webp` (`1600×1000` landscape)
-- `story.webp` (`1000×1200` portrait)
-- `room-1.webp`, `room-2.webp`, `room-3.webp` (`1200×900` landscape)
-- `weligama-coast.webp`, `sanctuary-detail.webp`, `gallery-coast.webp` (`1200×900` landscape)
+### 2. Swap Interior Room Photos (or Update Exterior Photos)
+Real exterior, balcony, garden, and evening veranda photos live in `public/images/hotel/`:
+- `exterior-evening-veranda-hero.webp` (Home hero & gallery)
+- `exterior-daytime-facade-portrait.webp` & `exterior-evening-bamboo-veranda.webp` (Home editorial collage)
+- `exterior-daytime-balcony-facade.webp`, `garden-courtyard-pathway.webp`, `tropical-foliage-upper-balcony.webp`, `evening-veranda-dining-terrace.webp` (Experiences & gallery)
 
-Then set `isPlaceholder: false` on the updated entries in `src/data/hotel.ts`.
+To replace the three interior room placeholders once interior photos are ready, overwrite:
+- `room-1.webp`, `room-2.webp`, `room-3.webp` (`1200×900` landscape)
+
+Then set `isPlaceholder: false` on the room entries in `src/data/hotel.ts`.
 
 ---
 

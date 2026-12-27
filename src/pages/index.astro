@@ -11,7 +11,7 @@ const waDirectUrl = buildWhatsAppUrl();
 ---
 
 <BaseLayout title={pageTitle} description={pageDescription} canonicalPath="/">
-  <!-- Hero Section -->
+  <!-- Full-Bleed Atmospheric Real-Photo Hero -->
   <section class="relative overflow-hidden bg-plum text-ivory">
     <div class="absolute inset-0">
       <img
@@ -21,23 +21,31 @@ const waDirectUrl = buildWhatsAppUrl();
         height={hotel.brand.assets.heroImage.height}
         fetchpriority="high"
         decoding="async"
-        class="h-full w-full object-cover opacity-35"
+        class="h-full w-full object-cover object-center opacity-65"
       />
-      <div class="absolute inset-0 bg-gradient-to-b from-plum/85 via-plum/75 to-plum-deep/95"></div>
+      <div class="absolute inset-0 bg-gradient-to-b from-plum/72 via-plum/50 to-plum-deep/88"></div>
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(62,42,54,0.22)_0%,rgba(46,30,40,0.68)_100%)]"></div>
     </div>
 
     <div class="relative mx-auto max-w-7xl px-6 pt-20 pb-28 sm:px-8 sm:pt-28 sm:pb-36 lg:px-10 lg:pt-32 lg:pb-40">
       <div class="mx-auto max-w-3xl text-center">
-        <p class="micro-label text-cerulean">
-          {hotel.brand.heroEyebrow}
+        <p class="micro-label inline-flex items-center gap-3 text-cerulean">
+          <span aria-hidden="true" class="inline-block h-px w-6 bg-cerulean/55"></span>
+          <span>{hotel.brand.heroEyebrow}</span>
+          <span aria-hidden="true" class="inline-block h-px w-6 bg-cerulean/55"></span>
         </p>
-        <h1 class="mt-5 font-serif text-4xl leading-[1.12] font-normal text-ivory sm:text-5xl lg:text-6xl">
-          {hotel.brand.heroHeadline}
+
+        <h1 class="mt-6 font-serif text-4xl leading-[1.1] font-normal text-ivory sm:text-5xl lg:text-[4rem]">
+          {hotel.brand.heroHeadlineLead}{' '}
+          <em class="italic text-ivory/95">{hotel.brand.heroHeadlineItalic}</em>{' '}
+          {hotel.brand.heroHeadlineTail}
         </h1>
+
         <p class="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-ivory/85 sm:text-lg">
           {hotel.brand.heroSubheadline}
         </p>
-        <div class="mt-9 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
+
+        <div class="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
           <a
             href="/contact/#book"
             class="inline-flex w-full items-center justify-center gap-2.5 rounded-sm bg-crimson px-7 py-3.5 text-xs font-medium tracking-[0.2em] text-ivory uppercase transition-colors duration-200 hover:bg-crimson-hover sm:w-auto"
@@ -47,7 +55,7 @@ const waDirectUrl = buildWhatsAppUrl();
           </a>
           <a
             href="/rooms/"
-            class="inline-flex w-full items-center justify-center rounded-sm border border-ivory/35 bg-plum/30 px-7 py-3.5 text-xs font-medium tracking-[0.2em] text-ivory uppercase transition-colors duration-200 hover:border-ivory hover:bg-ivory/10 sm:w-auto"
+            class="inline-flex w-full items-center justify-center rounded-sm border border-ivory/40 bg-plum/35 px-7 py-3.5 text-xs font-medium tracking-[0.2em] text-ivory uppercase backdrop-blur-xs transition-colors duration-200 hover:border-ivory hover:bg-ivory/10 sm:w-auto"
           >
             Explore Our 3 Rooms
           </a>
@@ -61,11 +69,12 @@ const waDirectUrl = buildWhatsAppUrl();
     <WhatsAppBookingWidget variant="compact" idPrefix="home-wa" />
   </section>
 
-  <!-- Brand Story / Philosophy -->
+  <!-- Brand Story with Asymmetric Overlapping Real-Photo Collage -->
   <section class="mx-auto max-w-7xl px-6 py-20 sm:px-8 lg:px-10 lg:py-28">
-    <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-      <div class="lg:col-span-5">
-        <div class="overflow-hidden rounded-sm border border-taupe/15 bg-surface p-2.5 shadow-sm">
+    <div class="grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
+      <!-- Overlapping Dual-Photo Collage (Daytime Facade + Evening Lantern Veranda) -->
+      <div class="relative lg:col-span-6">
+        <div class="w-[86%] overflow-hidden rounded-sm border border-taupe/15 bg-surface p-2 shadow-sm sm:w-[82%]">
           <img
             src={hotel.brand.assets.storyImage.src}
             alt={hotel.brand.assets.storyImage.alt}
@@ -73,23 +82,41 @@ const waDirectUrl = buildWhatsAppUrl();
             height={hotel.brand.assets.storyImage.height}
             loading="lazy"
             decoding="async"
-            class="aspect-[5/6] w-full rounded-xs object-cover"
+            class="aspect-[4/5] w-full rounded-xs object-cover"
+          />
+        </div>
+
+        <div class="relative -mt-28 ml-auto w-[54%] overflow-hidden rounded-sm border-4 border-ivory bg-surface p-1.5 shadow-xl shadow-plum/15 sm:-mt-40 sm:w-[48%]">
+          <img
+            src={hotel.brand.assets.storySecondaryImage.src}
+            alt={hotel.brand.assets.storySecondaryImage.alt}
+            width={hotel.brand.assets.storySecondaryImage.width}
+            height={hotel.brand.assets.storySecondaryImage.height}
+            loading="lazy"
+            decoding="async"
+            class="aspect-[4/5] w-full rounded-xs object-cover"
           />
         </div>
       </div>
 
-      <div class="lg:col-span-7">
+      <!-- Editorial Copy + Pull-Quote -->
+      <div class="lg:col-span-6">
         <p class="micro-label text-crimson">Our Sanctuary</p>
-        <h2 class="mt-3 font-serif text-3xl leading-tight text-plum sm:text-4xl lg:text-[2.75rem]">
+        <h2 class="mt-3 font-serif text-3xl leading-tight text-plum sm:text-4xl lg:text-[2.7rem]">
           {hotel.brand.storyHeading}
         </h2>
+
+        <blockquote class="mt-6 border-l-2 border-crimson/70 pl-5 font-serif text-xl leading-relaxed italic text-plum/90 sm:text-2xl">
+          “{hotel.brand.storyQuote}”
+        </blockquote>
+
         <div class="mt-6 space-y-4 text-base leading-relaxed text-taupe">
           {hotel.brand.storyParagraphs.map((paragraph) => (
             <p>{paragraph}</p>
           ))}
         </div>
 
-        <dl class="mt-10 grid grid-cols-3 gap-5 border-y border-taupe/15 py-6">
+        <dl class="mt-9 grid grid-cols-3 gap-5 border-y border-taupe/15 py-6">
           <div>
             <dt class="text-[0.68rem] font-semibold tracking-[0.18em] text-taupe/75 uppercase">Scale</dt>
             <dd class="mt-1.5 font-serif text-2xl text-plum sm:text-3xl">3 Rooms</dd>
@@ -115,7 +142,7 @@ const waDirectUrl = buildWhatsAppUrl();
             href="/gallery/"
             class="inline-flex items-center gap-2 border-b border-taupe/35 pb-1 text-xs font-medium tracking-[0.2em] text-taupe uppercase transition-colors hover:border-plum hover:text-plum"
           >
-            View Gallery
+            Explore Gallery
           </a>
         </div>
       </div>
@@ -151,34 +178,39 @@ const waDirectUrl = buildWhatsAppUrl();
     </div>
   </section>
 
-  <!-- Essentials & Hosting Highlights -->
-  <section class="mx-auto max-w-7xl px-6 py-20 sm:px-8 lg:px-10 lg:py-28">
+  <!-- Connected 4-Step Stay Rhythm Hairline -->
+  <section class="mx-auto max-w-7xl px-6 py-20 sm:px-8 lg:px-10 lg:py-24">
     <div class="mx-auto max-w-2xl text-center">
-      <p class="micro-label text-crimson">Thoughtful Hospitality</p>
+      <p class="micro-label text-crimson">The Stay Rhythm</p>
       <h2 class="mt-3 font-serif text-3xl text-plum sm:text-4xl">
-        Simple Comforts, Personal Care
+        Personal. Calm. Unhurried.
       </h2>
-      <p class="mt-3 text-sm leading-relaxed text-taupe sm:text-base">
-        Everything you need for an effortless stay in Down South Sri Lanka, backed by genuine local hosting.
-      </p>
     </div>
 
-    <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {hotel.amenities.map((amenity, index) => (
-        <div class="rounded-sm border border-taupe/15 bg-surface p-7 transition-shadow duration-200 hover:shadow-sm">
-          <span class="font-serif text-sm tracking-[0.2em] text-cerulean">
-            0{index + 1}
-          </span>
-          <h3 class="mt-3 font-serif text-2xl text-plum">{amenity.title}</h3>
-          <p class="mt-2.5 text-sm leading-relaxed text-taupe">
-            {amenity.description}
-          </p>
-        </div>
-      ))}
+    <div class="relative mt-14">
+      <!-- Connecting hairline across desktop steps -->
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute top-6 right-[12%] left-[12%] hidden h-px bg-taupe/25 lg:block"
+      ></div>
+
+      <ol class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        {hotel.stayRhythm.map((step) => (
+          <li class="relative flex flex-col items-center text-center">
+            <span class="relative z-10 inline-flex h-12 w-12 items-center justify-center rounded-full border border-plum/25 bg-surface font-serif text-base font-medium tracking-wider text-plum shadow-xs">
+              {step.number}
+            </span>
+            <h3 class="mt-5 font-serif text-2xl text-plum">{step.title}</h3>
+            <p class="mt-2 max-w-xs text-sm leading-relaxed text-taupe">
+              {step.description}
+            </p>
+          </li>
+        ))}
+      </ol>
     </div>
   </section>
 
-  <!-- Location & Southern Coast Snapshot -->
+  <!-- Location & Southern Coast Snapshot (Deep Plum Chapter) -->
   <section class="bg-plum text-ivory">
     <div class="mx-auto max-w-7xl px-6 py-20 sm:px-8 lg:px-10 lg:py-24">
       <div class="grid items-center gap-12 lg:grid-cols-12">
@@ -236,40 +268,53 @@ const waDirectUrl = buildWhatsAppUrl();
     </div>
   </section>
 
-  <!-- Direct Booking Closing Band -->
-  <section class="mx-auto max-w-5xl px-6 py-20 text-center sm:px-8 lg:py-24">
-    <img
-      src={hotel.brand.assets.iconWebp}
-      alt=""
-      width="84"
-      height="220"
-      loading="lazy"
-      decoding="async"
-      class="mx-auto h-16 w-auto object-contain"
-    />
-    <p class="micro-label mt-5 text-crimson">Direct Reservations</p>
-    <h2 class="mt-3 font-serif text-3xl text-plum sm:text-4xl lg:text-[2.75rem]">
-      Plan Your Stay at Livi &amp; Villi
-    </h2>
-    <p class="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-taupe sm:text-base">
-      {hotel.stayInfo.directBookingNote}
-    </p>
-    <div class="mt-8 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
-      <a
-        href={waDirectUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="inline-flex w-full items-center justify-center gap-2.5 rounded-sm bg-plum px-7 py-3.5 text-xs font-medium tracking-[0.18em] text-ivory uppercase transition-colors hover:bg-plum-deep sm:w-auto"
-      >
-        <span>Message on WhatsApp</span>
-        <span aria-hidden="true" class="text-crimson">→</span>
-      </a>
-      <a
-        href="/contact/#book"
-        class="inline-flex w-full items-center justify-center rounded-sm border border-plum/30 bg-surface px-7 py-3.5 text-xs font-medium tracking-[0.18em] text-plum uppercase transition-colors hover:border-plum sm:w-auto"
-      >
-        Use Inquiry Form
-      </a>
+  <!-- Editorial Watermark Quote Interlude + Direct Booking Closing Band -->
+  <section class="relative overflow-hidden py-20 lg:py-28">
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 text-center font-serif text-[5.5rem] leading-none tracking-[0.06em] text-plum/[0.045] select-none sm:text-[9.5rem] lg:text-[13rem]"
+    >
+      {hotel.brand.watermarkWord}
+    </div>
+
+    <div class="relative mx-auto max-w-4xl px-6 text-center sm:px-8">
+      <img
+        src={hotel.brand.assets.iconWebp}
+        alt=""
+        width="84"
+        height="220"
+        loading="lazy"
+        decoding="async"
+        class="mx-auto h-16 w-auto object-contain"
+      />
+      <blockquote class="mx-auto mt-6 max-w-3xl font-serif text-2xl leading-relaxed italic text-plum sm:text-3xl lg:text-[2.2rem]">
+        “{hotel.brand.manifestoQuote}”
+      </blockquote>
+
+      <div class="editorial-divider mx-auto my-9 max-w-xs"></div>
+
+      <p class="micro-label text-crimson">Direct Reservations</p>
+      <p class="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-taupe sm:text-base">
+        {hotel.stayInfo.directBookingNote}
+      </p>
+
+      <div class="mt-8 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
+        <a
+          href={waDirectUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex w-full items-center justify-center gap-2.5 rounded-sm bg-plum px-7 py-3.5 text-xs font-medium tracking-[0.18em] text-ivory uppercase transition-colors hover:bg-plum-deep sm:w-auto"
+        >
+          <span>Message on WhatsApp</span>
+          <span aria-hidden="true" class="text-crimson">→</span>
+        </a>
+        <a
+          href="/contact/#book"
+          class="inline-flex w-full items-center justify-center rounded-sm border border-plum/30 bg-surface px-7 py-3.5 text-xs font-medium tracking-[0.18em] text-plum uppercase transition-colors hover:border-plum sm:w-auto"
+        >
+          Use Inquiry Form
+        </a>
+      </div>
     </div>
   </section>
 </BaseLayout>

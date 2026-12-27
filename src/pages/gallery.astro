@@ -45,19 +45,18 @@ const waPhotosUrl = buildWhatsAppUrl(
   <!-- Gallery Content -->
   <section class="mx-auto max-w-7xl px-6 py-16 sm:px-8 lg:px-10 lg:py-24">
     {hasPlaceholders && (
-      <div class="mb-12 rounded-sm border border-cerulean/35 bg-surface px-6 py-5 text-center sm:px-8">
-        <p class="micro-label text-cerulean">Photography Preview</p>
-        <p class="mx-auto mt-2 max-w-2xl text-sm leading-relaxed text-taupe">
-          Our editorial property photography is currently being curated. In the meantime, message us directly on{' '}
+      <div class="mb-12 rounded-sm border border-cerulean/35 bg-surface px-6 py-4 text-center sm:px-8">
+        <p class="text-xs leading-relaxed text-taupe sm:text-sm">
+          Featuring real exterior, balcony, garden, and evening veranda photographs of Livi &amp; Villi Hotel. Interior guest room photography is coming soon —{' '}
           <a
             href={waPhotosUrl}
             target="_blank"
             rel="noopener noreferrer"
             class="font-medium text-plum underline decoration-crimson/60 underline-offset-4 hover:text-crimson"
           >
-            WhatsApp ({hotel.contact.phoneDisplay})
+            message us on WhatsApp ({hotel.contact.phoneDisplay})
           </a>{' '}
-          and our family team will gladly share up-to-date room photos.
+          anytime for current room views.
         </p>
       </div>
     )}
