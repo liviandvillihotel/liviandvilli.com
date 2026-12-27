@@ -1,4 +1,4 @@
-name: Deploy to GitHub Pages
+name: deploy static site to github pages
 
 on:
   push:
@@ -16,49 +16,46 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
+  verify-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
+      - name: checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
+      - name: setup node for verification checks
         uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
 
-      - name: Configure GitHub Pages
-        id: pages
-        uses: actions/configure-pages@v5
-
-      - name: Install dependencies
+      - name: install dev verification tools
         run: npm ci
 
-      - name: Type-check Astro project
-        env:
-          ASTRO_TELEMETRY_DISABLED: '1'
-          ASTRO_BASE: ${{ steps.pages.outputs.base_path || '/' }}
-        run: npm run check
+      - name: typecheck vanilla js modules
+        run: npm run typecheck
 
-      - name: Build static site
-        env:
-          ASTRO_TELEMETRY_DISABLED: '1'
-          ASTRO_BASE: ${{ steps.pages.outputs.base_path || '/' }}
-        run: npm run build
+      - name: verify html links, schemas, and security hygiene
+        run: npm run verify
 
-      - name: Upload GitHub Pages artifact
+      - name: stage clean static site files for deployment
+        run: |
+          mkdir -p _site
+          cp -r css fonts images js _site/
+          for f in *.html CNAME robots.txt sitemap.xml llms.txt favicon.png favicon-32x32.png favicon-192x192.png apple-touch-icon.png; do
+            if [ -f "$f" ]; then cp "$f" _site/; fi
+          done
+
+      - name: configure github pages
+        uses: actions/configure-pages@v5
+
+      - name: upload pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./dist
+          path: ./_site
 
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    needs: build
-    runs-on: ubuntu-latest
-    steps:
-      - name: Deploy to GitHub Pages
+      - name: deploy to github pages
         id: deployment
         uses: actions/deploy-pages@v4
