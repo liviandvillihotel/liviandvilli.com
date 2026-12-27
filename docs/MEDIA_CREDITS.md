@@ -17,4 +17,8 @@ all exterior, veranda, garden, staircase landing, and upper corridor photos are 
 - `room-1-placeholder.webp`, `room-2-placeholder.webp`, `room-3-placeholder.webp` — temporary editorial placeholders until interior bedroom photography is ready
 
 ## destination photography (`images/destination/` — `weligama.html` only)
-curated free-to-use licensed sri lanka down south coastal photographs will be logged here with exact photographer, source url, and license when we build `weligama.html`.
+all destination images are hosted locally as optimized `.webp` files with verified creative commons licenses:
+
+- `weligama-bay.webp` — *Weligama Beach in Sri Lanka* by **Honeplus**, licensed under **CC BY-SA 3.0** (`https://commons.wikimedia.org/wiki/File%3AWeligama_Beach_in_Sri_Lanka.jpg`)
+- `mirissa-coast.webp` — *Mirissa Plage* by **Ji-Elle**, licensed under **CC BY-SA 3.0** (`https://commons.wikimedia.org/wiki/File%3AMirissa-Plage_(3).jpg`)
+- `galle-fort.webp` — *Galle Fort* by **Rovin Shanila**, licensed under **CC BY-SA 4.0** (`https://commons.wikimedia.org/wiki/File%3AGalle_Fort.jpg`)
