@@ -1,0 +1,224 @@
+/* architectural layout primitives inspired by calm southern sri lankan boutique hospitality */
+@layer layout {
+  .container {
+    width: min(100% - 2.5rem, var(--container-max));
+    margin-inline: auto;
+  }
+
+  .container--narrow {
+    width: min(100% - 2.5rem, var(--container-narrow));
+    margin-inline: auto;
+  }
+
+  @media (min-width: 48rem) {
+    .container {
+      width: min(100% - 4rem, var(--container-max));
+    }
+  }
+
+  /* chapter bands alternate warm ivory, matte paper, and deep plum for quiet visual rhythm */
+  .band {
+    padding-block: var(--space-xl);
+  }
+
+  .band--spacious {
+    padding-block: var(--space-2xl);
+  }
+
+  .band--paper {
+    background-color: var(--color-paper);
+    border-block: 1px solid var(--line-subtle);
+  }
+
+  .band--plum {
+    background-color: var(--color-plum);
+    color: rgba(242, 233, 228, 0.84);
+  }
+
+  .band--plum h1,
+  .band--plum h2,
+  .band--plum h3,
+  .band--plum h4 {
+    color: var(--color-ivory);
+  }
+
+  .divider {
+    height: 1px;
+    width: 100%;
+    background-color: var(--line-subtle);
+    border: 0;
+    margin: 0;
+  }
+
+  .divider--light {
+    background-color: var(--line-light);
+  }
+
+  .stack-sm > * + * {
+    margin-top: 0.75rem;
+  }
+
+  .stack-md > * + * {
+    margin-top: 1.4rem;
+  }
+
+  .stack-lg > * + * {
+    margin-top: 2.25rem;
+  }
+
+  .section-intro {
+    max-width: 40rem;
+  }
+
+  .section-intro--center {
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .section-intro--center p {
+    margin-inline: auto;
+  }
+
+  /* amangalla-inspired asymmetric two-column editorial spread (photo + calm narrative) */
+  .editorial-spread {
+    display: grid;
+    gap: clamp(2rem, 4vw, 4.5rem);
+    align-items: center;
+  }
+
+  @media (min-width: 60rem) {
+    .editorial-spread {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    }
+
+    .editorial-spread--reverse .editorial-spread__media {
+      order: 2;
+    }
+
+    .editorial-spread--sticky {
+      align-items: start;
+      grid-template-columns: minmax(0, 0.42fr) minmax(0, 0.58fr);
+    }
+
+    .editorial-spread--sticky .editorial-spread__aside {
+      position: sticky;
+      top: calc(var(--header-height) + 2rem);
+    }
+  }
+
+  /* overlapping dual-photo composition (daytime + evening architecture pairing) */
+  .photo-pair {
+    position: relative;
+  }
+
+  .photo-pair__primary {
+    width: 84%;
+    overflow: hidden;
+    background-color: var(--color-ivory-deep);
+  }
+
+  .photo-pair__primary img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+
+  .photo-pair__secondary {
+    position: relative;
+    width: 52%;
+    margin-top: -28%;
+    margin-left: auto;
+    border: 6px solid var(--color-ivory);
+    background-color: var(--color-plum);
+    overflow: hidden;
+    box-shadow: 0 22px 44px -22px rgba(43, 28, 37, 0.45);
+  }
+
+  .photo-pair__secondary img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+
+  /* unboxed architectural photo strip: 3 columns on desktop, calm vertical stack on mobile */
+  .editorial-triptych {
+    display: grid;
+    gap: 2.25rem;
+  }
+
+  @media (min-width: 52rem) {
+    .editorial-triptych {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2.5rem;
+    }
+  }
+
+  /* two-up editorial photo pair (wide architectural balance like amangalla) */
+  .editorial-duo {
+    display: grid;
+    gap: 2rem;
+  }
+
+  @media (min-width: 48rem) {
+    .editorial-duo {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2.5rem;
+    }
+  }
+
+  /* printed-compendium hairline rows (avoids boxy saas card grids) */
+  .hairline-list {
+    border-top: 1px solid var(--line-subtle);
+  }
+
+  .hairline-list > li {
+    border-bottom: 1px solid var(--line-subtle);
+    padding-block: 1.75rem;
+  }
+
+  .band--plum .hairline-list {
+    border-top-color: var(--line-light);
+  }
+
+  .band--plum .hairline-list > li {
+    border-bottom-color: var(--line-light);
+  }
+
+  /* key-facts horizontal strip */
+  .facts-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    padding-block: 1.4rem;
+    border-block: 1px solid var(--line-subtle);
+  }
+
+  .facts-strip dt {
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(94, 75, 79, 0.78);
+  }
+
+  .facts-strip dd {
+    margin: 0.35rem 0 0;
+    font-family: var(--font-serif);
+    font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.65rem);
+    color: var(--color-plum);
+  }
+
+  /* progressive scroll reveal (remains visible if js is disabled) */
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity var(--duration-slow) var(--ease-calm),
+      transform var(--duration-slow) var(--ease-calm);
+  }
+
+  html.js-ready .reveal:not(.is-visible) {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
