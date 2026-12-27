@@ -427,93 +427,60 @@
     }
   }
 
-  /* ---- full-viewport coastal wave hero with rising & falling vertical ocean motion ---- */
+  /* ---- open warm ivory hero with rising & falling vertical coastal waves ---- */
   @keyframes waveRiseBack {
     0%,
     100% {
-      transform: translate3d(0%, 10px, 0) scaleY(0.92);
+      transform: translate3d(0%, 8px, 0) scaleY(0.94);
     }
     50% {
-      transform: translate3d(-4%, -18px, 0) scaleY(1.12);
+      transform: translate3d(-4%, -12px, 0) scaleY(1.08);
     }
   }
 
   @keyframes waveRiseMid {
     0%,
     100% {
-      transform: translate3d(-3%, -14px, 0) scaleY(1.08);
+      transform: translate3d(-3%, -10px, 0) scaleY(1.06);
     }
     50% {
-      transform: translate3d(2%, 18px, 0) scaleY(0.9);
+      transform: translate3d(2%, 12px, 0) scaleY(0.94);
     }
   }
 
   @keyframes waveRiseFront {
     0%,
     100% {
-      transform: translate3d(0%, 14px, 0) scaleY(0.94);
+      transform: translate3d(0%, 10px, 0) scaleY(0.95);
     }
     50% {
-      transform: translate3d(-3%, -16px, 0) scaleY(1.14);
+      transform: translate3d(-3%, -12px, 0) scaleY(1.08);
     }
   }
 
-  /* ---- amangalla-inspired framed rising-wave hero stage ---- */
-  .hero-frame {
-    padding: 0;
-    background-color: var(--color-ivory);
+  .hero-sanctuary {
+    padding-top: clamp(2.25rem, 4vw, 3.5rem);
+    padding-bottom: clamp(4.25rem, 7vw, 6.5rem);
   }
 
-  @media (min-width: 48rem) {
-    .hero-frame {
-      padding: clamp(1.25rem, 2.2vw, 2rem) clamp(1.25rem, 2.4vw, 2rem) 0;
-    }
-  }
-
-  .hero-stage {
+  /* full-viewport wave ribbon fading seamlessly back into warm ivory */
+  .hero-waves-band {
     position: relative;
     width: 100%;
-    height: clamp(20rem, 52svh, 28rem);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+    height: clamp(8.5rem, 18svh, 12.5rem);
+    margin-top: clamp(1.5rem, 3vw, 2.25rem);
     overflow: hidden;
-    background:
-      radial-gradient(ellipse 75% 55% at 50% 42%, rgba(79, 56, 70, 0.72) 0%, rgba(43, 28, 37, 0) 75%),
-      linear-gradient(180deg, #2E1F28 0%, #3E2A36 52%, #2B1C25 100%);
-    color: var(--color-ivory);
+    pointer-events: none;
   }
 
-  @media (min-width: 48rem) {
-    .hero-stage {
-      height: clamp(24rem, 54svh, 33rem);
-    }
-  }
-
-  .hero-stage__crest {
-    position: relative;
-    z-index: 1;
-    height: clamp(5.2rem, 11svh, 7.6rem);
-    width: auto;
-    object-fit: contain;
-    opacity: 0.92;
-    filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.25));
-  }
-
-  .house-band {
-    padding-top: clamp(2.5rem, 4.5vw, 3.75rem);
-  }
-
-  /* layered ocean waves rising & falling gently behind the crest */
-  .hero__waves {
+  .hero-waves-band::after {
+    content: "";
     position: absolute;
     inset-inline: 0;
-    bottom: -2rem;
-    height: 74%;
-    min-height: 18rem;
+    bottom: 0;
+    height: 36%;
+    background: linear-gradient(180deg, rgba(242, 233, 228, 0) 0%, var(--color-ivory) 100%);
     pointer-events: none;
-    overflow: hidden;
   }
 
   /* oversized width prevents side gaps while waves bob vertically and sway gently */
@@ -529,63 +496,21 @@
   }
 
   .hero__wave--back {
-    bottom: 14%;
-    opacity: 0.34;
+    bottom: 10%;
+    opacity: 0.78;
     animation: waveRiseBack 7.5s ease-in-out infinite;
   }
 
   .hero__wave--mid {
-    bottom: 6%;
-    opacity: 0.42;
+    bottom: 4%;
+    opacity: 0.82;
     animation: waveRiseMid 5.8s ease-in-out infinite;
   }
 
   .hero__wave--front {
     bottom: -2%;
-    opacity: 0.52;
+    opacity: 0.88;
     animation: waveRiseFront 6.6s ease-in-out infinite;
-  }
-
-  .hero__content {
-    position: relative;
-    z-index: 1;
-    width: min(100% - 2.5rem, 56rem);
-    margin: auto;
-    padding-top: calc(var(--header-height) + 2.5rem);
-    padding-bottom: 2.5rem;
-    text-align: center;
-  }
-
-  .hero__content h1 {
-    margin-top: 1.25rem;
-    color: var(--color-ivory);
-  }
-
-  .hero__content p {
-    margin: 1.4rem auto 0;
-    color: rgba(242, 233, 228, 0.86);
-  }
-
-  .hero__actions {
-    margin-top: 2.25rem;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 1.25rem 2rem;
-  }
-
-  .hero__footer {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    padding-bottom: 1.75rem;
-    font-size: 0.65rem;
-    letter-spacing: 0.24em;
-    text-transform: uppercase;
-    color: rgba(242, 233, 228, 0.7);
   }
 
   /* ---- editorial figure framing ---- */
@@ -860,8 +785,18 @@
 
   .concierge__row {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
     gap: 0.85rem;
+  }
+
+  .concierge__row > * {
+    min-width: 0;
+  }
+
+  @media (min-width: 28rem) {
+    .concierge__row {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 
   .concierge__ref-bar {
@@ -893,7 +828,19 @@
 
   .concierge__actions {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.65rem;
+  }
+
+  /* allow long action labels (e.g. email address) to wrap on narrow phones instead of widening the dialog */
+  .concierge__actions .btn {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding-inline: 1rem;
+    white-space: normal;
+    text-align: center;
+    overflow-wrap: anywhere;
   }
 
   .concierge__direct {
@@ -1179,7 +1126,7 @@
   }
 
   .aman-gallery {
-    margin-top: clamp(3rem, 5.5vw, 5rem);
+    margin-top: clamp(1.5rem, 3vw, 2.5rem);
     width: 100%;
   }
 
@@ -1489,6 +1436,7 @@
     background-color: var(--color-ivory);
     color: var(--color-taupe);
     box-shadow: 0 -20px 50px rgba(43, 28, 37, 0.35);
+    overflow-x: hidden;
     overflow-y: auto;
   }
 
@@ -1522,6 +1470,8 @@
 
   .field-input {
     width: 100%;
+    min-width: 0;
+    max-width: 100%;
     padding: 0.68rem 0.8rem;
     border: 1px solid var(--line-subtle);
     border-radius: var(--radius-xs);

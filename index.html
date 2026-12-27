@@ -177,72 +177,12 @@
     </header>
 
     <main id="main-content">
-      <!-- band 1: amangalla-inspired framed rising-wave stage (clean visual breathing room, zero text clutter) -->
-      <section class="hero-frame" aria-label="Livi &amp; Villi Hotel coastal wave motif">
-        <div class="hero-stage">
-          <div class="hero__waves" aria-hidden="true">
-            <!-- back ocean swell rising & falling softly -->
-            <svg class="hero__wave hero__wave--back" viewBox="0 0 1440 420" preserveAspectRatio="none">
-              <path
-                fill="none"
-                stroke="#7FA8D6"
-                stroke-width="1.5"
-                d="M0,155 C210,75 420,235 720,145 C1020,55 1230,220 1440,140"
-              />
-              <path
-                fill="rgba(127, 168, 214, 0.16)"
-                d="M0,170 C210,90 420,250 720,160 C1020,70 1230,235 1440,155 L1440,420 L0,420 Z"
-              />
-            </svg>
-
-            <!-- middle ocean swell in counter-phase up-and-down rhythm -->
-            <svg class="hero__wave hero__wave--mid" viewBox="0 0 1440 420" preserveAspectRatio="none">
-              <path
-                fill="none"
-                stroke="#F2E9E4"
-                stroke-opacity="0.72"
-                stroke-width="1.3"
-                d="M0,210 C260,290 520,120 790,215 C1040,305 1250,140 1440,205"
-              />
-              <path
-                fill="rgba(242, 233, 228, 0.08)"
-                d="M0,225 C260,305 520,135 790,230 C1040,320 1250,155 1440,220 L1440,420 L0,420 Z"
-              />
-            </svg>
-
-            <!-- foreground crest with quiet crimson horizon line -->
-            <svg class="hero__wave hero__wave--front" viewBox="0 0 1440 420" preserveAspectRatio="none">
-              <path
-                fill="none"
-                stroke="#D84F57"
-                stroke-opacity="0.58"
-                stroke-width="1.2"
-                d="M0,280 C240,220 490,340 760,265 C1030,190 1240,325 1440,260"
-              />
-              <path
-                fill="rgba(43, 28, 37, 0.72)"
-                d="M0,295 C240,235 490,355 760,280 C1030,205 1240,340 1440,275 L1440,420 L0,420 Z"
-              />
-            </svg>
-          </div>
-
-          <img
-            class="hero-stage__crest"
-            src="./images/brand/icon.webp"
-            alt=""
-            width="84"
-            height="220"
-            decoding="async"
-          />
-        </div>
-      </section>
-
-      <!-- band 2: warm ivory title, calm intro & amangalla-inspired mixed-aspect slideshow -->
-      <section id="house" class="band band--spacious house-band anchor-section" aria-labelledby="house-heading">
+      <!-- band 1: open warm ivory hero, coastal stillness title, full-width rising waves & photo slideshow -->
+      <section id="house" class="band hero-sanctuary anchor-section" aria-labelledby="house-heading">
         <div class="container">
           <div class="house-intro stack-md">
             <p class="eyebrow eyebrow--crimson">Weligama · Down South · Sri Lanka</p>
-            <h1 id="house-heading">Livi &amp; Villi</h1>
+            <h1 id="house-heading">Coastal Stillness.</h1>
             <p class="lead">
               A quiet, family-run three-room coastal house along New Galle Road in Paranakade,
               Weligama — built for peace of mind over resort crowds.
@@ -267,7 +207,51 @@
               </div>
             </dl>
           </div>
+        </div>
 
+        <!-- full-screen-width rising & falling coastal waves calibrated for warm ivory -->
+        <div class="hero-waves-band" aria-hidden="true">
+          <svg class="hero__wave hero__wave--back" viewBox="0 0 1440 280" preserveAspectRatio="none">
+            <path
+              fill="none"
+              stroke="#7FA8D6"
+              stroke-opacity="0.88"
+              stroke-width="1.6"
+              d="M0,92 C210,32 420,148 720,84 C1020,20 1230,138 1440,78"
+            />
+            <path
+              fill="rgba(127, 168, 214, 0.22)"
+              d="M0,104 C210,44 420,160 720,96 C1020,32 1230,150 1440,90 L1440,280 L0,280 Z"
+            />
+          </svg>
+
+          <svg class="hero__wave hero__wave--mid" viewBox="0 0 1440 280" preserveAspectRatio="none">
+            <path
+              fill="none"
+              stroke="#5E4B4F"
+              stroke-opacity="0.48"
+              stroke-width="1.35"
+              d="M0,134 C260,192 520,70 790,136 C1040,198 1250,82 1440,128"
+            />
+            <path
+              fill="rgba(94, 75, 79, 0.11)"
+              d="M0,146 C260,204 520,82 790,148 C1040,210 1250,94 1440,140 L1440,280 L0,280 Z"
+            />
+          </svg>
+
+          <svg class="hero__wave hero__wave--front" viewBox="0 0 1440 280" preserveAspectRatio="none">
+            <path
+              fill="none"
+              stroke="#D84F57"
+              stroke-opacity="0.58"
+              stroke-width="1.25"
+              d="M0,182 C240,136 490,224 760,168 C1030,114 1240,212 1440,164"
+            />
+            <path
+              fill="rgba(62, 42, 54, 0.08)"
+              d="M0,194 C240,148 490,236 760,180 C1030,126 1240,224 1440,176 L1440,280 L0,280 Z"
+            />
+          </svg>
         </div>
 
         <!-- amangalla-inspired full-bleed mixed-proportion gallery slideshow (zero captions on canvas) -->
