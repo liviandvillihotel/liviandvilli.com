@@ -11,13 +11,13 @@ import {
   validateStayDates,
 } from './hotel-data.js';
 
-/** toggles transparent header into frosted ivory once the page scrolls past the hero edge */
+/** compacts the two-tier header smoothly once the guest scrolls down */
 function initAdaptiveHeader() {
   const header = document.getElementById('site-header');
-  if (!header || header.dataset.transparent !== 'true') return;
+  if (!header) return;
 
   const sync = () => {
-    header.dataset.scrolled = window.scrollY > 44 ? 'true' : 'false';
+    header.dataset.scrolled = window.scrollY > 36 ? 'true' : 'false';
   };
 
   sync();
