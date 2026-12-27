@@ -1,21 +1,11 @@
-# Build outputs
-dist/
-.astro/
-
-# Dependencies
+# local dev tooling only (the website itself has zero runtime dependencies)
 node_modules/
 
-# Logs
-npm-debug.log*
-yarn-debug.log*
-pnpm-debug.log*
-
-# Environment & secrets (never commit in public repo)
+# never commit secrets in a public repository
 .env
 .env.*
-!.env.example
 
-# OS & editor files
+# os & editor files
 .DS_Store
 Thumbs.db
 .vscode/*

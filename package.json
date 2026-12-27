@@ -1,27 +1,15 @@
 {
   "name": "liviandvilli.com",
-  "type": "module",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "Official static website for Livi & Villi Hotel — a family-run boutique stay in Weligama, Down South, Sri Lanka.",
+  "type": "module",
+  "description": "plain html, semantic css, and strictly checked vanilla js website for livi & villi hotel, weligama",
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview",
-    "check": "astro check",
-    "optimize:assets": "node scripts/optimize-brand.mjs"
-  },
-  "dependencies": {
-    "@astrojs/sitemap": "^3.3.0",
-    "@fontsource/cormorant-garamond": "^5.2.5",
-    "@fontsource/plus-jakarta-sans": "^5.2.5",
-    "@tailwindcss/vite": "^4.1.4",
-    "astro": "^5.7.10",
-    "sharp": "^0.34.1",
-    "tailwindcss": "^4.1.4"
+    "typecheck": "tsc --project jsconfig.json --noEmit",
+    "verify": "node scripts/verify.mjs"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.4",
+    "sharp": "^0.34.1",
     "typescript": "^5.8.3"
   }
 }
