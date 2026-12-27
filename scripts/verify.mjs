@@ -74,6 +74,14 @@ for (const file of htmlFiles) {
     }
   }
 
+  // enforce zero inline styles or inline js handlers so strict csp (style-src 'self'; script-src 'self') holds
+  if (/\sstyle="/i.test(html)) {
+    errors.push(`${file}: inline style attribute violates strict csp (use css classes instead)`);
+  }
+  if (/\son[a-z]+="/i.test(html)) {
+    errors.push(`${file}: inline event handler violates strict csp (bind listeners in js/app.js)`);
+  }
+
   // ensure target="_blank" links always include noopener noreferrer
   const blankLinks = [...html.matchAll(/<a\b[^>]*target="_blank"[^>]*>/g)];
   for (const match of blankLinks) {
