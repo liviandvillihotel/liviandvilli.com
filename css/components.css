@@ -459,7 +459,7 @@
   }
 
   .hero-sanctuary {
-    padding-top: clamp(2.25rem, 4vw, 3.5rem);
+    padding-top: clamp(2.5rem, 4.5vw, 4rem);
     padding-bottom: clamp(4.25rem, 7vw, 6.5rem);
   }
 
@@ -467,8 +467,8 @@
   .hero-waves-band {
     position: relative;
     width: 100%;
-    height: clamp(8.5rem, 18svh, 12.5rem);
-    margin-top: clamp(1.5rem, 3vw, 2.25rem);
+    height: clamp(7.5rem, 15svh, 11rem);
+    margin-top: clamp(1.75rem, 3.2vw, 2.75rem);
     overflow: hidden;
     pointer-events: none;
   }
@@ -1112,7 +1112,7 @@
 
   /* ---- amangalla-inspired full-bleed mixed-aspect slideshow & progress bar ---- */
   .house-intro {
-    max-width: 44rem;
+    max-width: 42rem;
     margin-inline: auto;
     text-align: center;
   }
@@ -1121,12 +1121,8 @@
     margin-inline: auto;
   }
 
-  .house-intro .facts-strip {
-    margin-top: 2rem;
-  }
-
   .aman-gallery {
-    margin-top: clamp(1.5rem, 3vw, 2.5rem);
+    margin-top: clamp(1.25rem, 2.5vw, 2rem);
     width: 100%;
   }
 
