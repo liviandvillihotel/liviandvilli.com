@@ -161,26 +161,15 @@ function initMobileNavDialog() {
   });
 }
 
-/** manages the amangalla-inspired full-bleed mixed-aspect slideshow + click-to-view lightbox */
+/** manages the amangalla-inspired calm mixed-aspect slideshow (zero arrows, zero popup modal) */
 function initHouseGallery() {
   const root = document.getElementById('house-slideshow');
   const viewport = root?.querySelector('.aman-gallery__viewport');
   const track = document.getElementById('house-slideshow-track');
-  const prevArrow = document.querySelector('[data-slide-prev]');
-  const nextArrow = document.querySelector('[data-slide-next]');
   const segments = Array.from(document.querySelectorAll('[data-slide-goto]')).filter(
     /** @returns {el is HTMLButtonElement} */
     (el) => el instanceof HTMLButtonElement
   );
-
-  const dialog = document.getElementById('photo-lightbox');
-  const closeBtn = document.getElementById('lightbox-close');
-  const lbPrev = document.getElementById('lightbox-prev');
-  const lbNext = document.getElementById('lightbox-next');
-  const imgEl = document.getElementById('lightbox-img');
-  const titleEl = document.getElementById('lightbox-title');
-  const captionEl = document.getElementById('lightbox-caption');
-  const counterEl = document.getElementById('lightbox-counter');
 
   if (
     !(root instanceof HTMLElement) ||
@@ -191,8 +180,8 @@ function initHouseGallery() {
   }
 
   const originalSlides = Array.from(track.querySelectorAll('.aman-slide')).filter(
-    /** @returns {el is HTMLButtonElement} */
-    (el) => el instanceof HTMLButtonElement
+    /** @returns {el is HTMLElement} */
+    (el) => el instanceof HTMLElement
   );
   const count = originalSlides.length;
   if (count === 0) return;
@@ -200,25 +189,22 @@ function initHouseGallery() {
   // clone edge slides before and after so left/right peeking slides always appear smoothly
   const cloneCount = Math.min(3, count);
   for (let i = count - cloneCount; i < count; i++) {
-    const clone = /** @type {HTMLButtonElement} */ (originalSlides[i].cloneNode(true));
+    const clone = /** @type {HTMLElement} */ (originalSlides[i].cloneNode(true));
     clone.dataset.clone = 'before';
     track.insertBefore(clone, track.firstChild);
   }
   for (let i = 0; i < cloneCount; i++) {
-    const clone = /** @type {HTMLButtonElement} */ (originalSlides[i].cloneNode(true));
+    const clone = /** @type {HTMLElement} */ (originalSlides[i].cloneNode(true));
     clone.dataset.clone = 'after';
     track.appendChild(clone);
   }
 
   const allSlides = Array.from(track.querySelectorAll('.aman-slide')).filter(
-    /** @returns {el is HTMLButtonElement} */
-    (el) => el instanceof HTMLButtonElement
+    /** @returns {el is HTMLElement} */
+    (el) => el instanceof HTMLElement
   );
 
   let activeIndex = 0;
-  let lightboxIndex = 0;
-  /** @type {HTMLElement | null} */
-  let lastTrigger = null;
 
   /** how many centered active photos sit fully opaque at the current viewport width */
   const getVisibleCount = () => {
@@ -251,14 +237,23 @@ function initHouseGallery() {
       behavior: instant ? 'instant' : 'smooth',
     });
 
-    // mark centered photos active and outer flanking slides as faded clickable peeks
+    // only faded outer peeks act as slide controls; active center photos stay calm and non-interactive
     allSlides.forEach((slide, idx) => {
       if (idx < firstActiveDomIdx) {
         slide.dataset.role = 'peek-prev';
+        slide.setAttribute('role', 'button');
+        slide.setAttribute('tabindex', '0');
+        slide.setAttribute('aria-label', 'Previous slide');
       } else if (idx > lastActiveDomIdx) {
         slide.dataset.role = 'peek-next';
+        slide.setAttribute('role', 'button');
+        slide.setAttribute('tabindex', '0');
+        slide.setAttribute('aria-label', 'Next slide');
       } else {
         slide.dataset.role = 'active';
+        slide.removeAttribute('role');
+        slide.removeAttribute('tabindex');
+        slide.removeAttribute('aria-label');
       }
     });
 
@@ -273,48 +268,27 @@ function initHouseGallery() {
     renderSlideshow(false);
   };
 
-  /** @param {number} idx */
-  const showLightboxSlide = (idx) => {
-    if (!(imgEl instanceof HTMLImageElement)) return;
-    lightboxIndex = (idx + count) % count;
-    const slide = originalSlides[lightboxIndex];
-    const slideImg = slide.querySelector('img');
-    imgEl.src = slide.dataset.fullSrc || slideImg?.getAttribute('src') || '';
-    imgEl.alt = slideImg?.getAttribute('alt') || '';
-    if (titleEl) titleEl.textContent = slide.dataset.title || '';
-    if (captionEl) captionEl.textContent = slide.dataset.caption || '';
-    if (counterEl) {
-      counterEl.textContent = `${String(lightboxIndex + 1).padStart(2, '0')} / ${String(count).padStart(2, '0')}`;
-    }
-  };
-
-  // clicking a faded outer peek slides left/right like amangalla; clicking an active photo opens full viewer
+  // clicking a faded outer peek glides left/right like amangalla; clicking an active photo does nothing
   allSlides.forEach((slide) => {
     slide.addEventListener('click', () => {
-      const role = slide.dataset.role;
-      if (role === 'peek-prev') {
+      if (slide.dataset.role === 'peek-prev') {
         goTo(activeIndex - 1);
-        return;
-      }
-      if (role === 'peek-next') {
+      } else if (slide.dataset.role === 'peek-next') {
         goTo(activeIndex + 1);
-        return;
       }
-      if (dialog instanceof HTMLDialogElement) {
-        lastTrigger = slide;
-        const idx = Number(slide.dataset.slideIndex || '0');
-        showLightboxSlide(idx);
-        dialog.showModal();
+    });
+
+    slide.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      if (slide.dataset.role === 'peek-prev') {
+        event.preventDefault();
+        goTo(activeIndex - 1);
+      } else if (slide.dataset.role === 'peek-next') {
+        event.preventDefault();
+        goTo(activeIndex + 1);
       }
     });
   });
-
-  if (prevArrow instanceof HTMLButtonElement) {
-    prevArrow.addEventListener('click', () => goTo(activeIndex - 1));
-  }
-  if (nextArrow instanceof HTMLButtonElement) {
-    nextArrow.addEventListener('click', () => goTo(activeIndex + 1));
-  }
 
   segments.forEach((seg) => {
     seg.addEventListener('click', () => {
@@ -343,39 +317,105 @@ function initHouseGallery() {
     { passive: true }
   );
 
-  if (
-    dialog instanceof HTMLDialogElement &&
-    closeBtn instanceof HTMLButtonElement &&
-    lbPrev instanceof HTMLButtonElement &&
-    lbNext instanceof HTMLButtonElement
-  ) {
-    lbPrev.addEventListener('click', () => showLightboxSlide(lightboxIndex - 1));
-    lbNext.addEventListener('click', () => showLightboxSlide(lightboxIndex + 1));
-    closeBtn.addEventListener('click', () => dialog.close());
-
-    dialog.addEventListener('close', () => {
-      lastTrigger?.focus();
-    });
-
-    dialog.addEventListener('click', (event) => {
-      if (event.target === dialog) dialog.close();
-    });
-
-    document.addEventListener('keydown', (event) => {
-      if (!dialog.open) return;
-      if (event.key === 'ArrowLeft') {
-        event.preventDefault();
-        showLightboxSlide(lightboxIndex - 1);
-      } else if (event.key === 'ArrowRight') {
-        event.preventDefault();
-        showLightboxSlide(lightboxIndex + 1);
-      }
-    });
-  }
-
   window.addEventListener('resize', () => renderSlideshow(true));
   // wait one frame so layout dimensions settle before centering
   requestAnimationFrame(() => renderSlideshow(true));
+}
+
+/** manages the dedicated gallery page grid/single toggle and calm full-view lightbox */
+function initGalleryPage() {
+  const grid = document.getElementById('gallery-grid');
+  if (!(grid instanceof HTMLElement)) return;
+
+  const viewButtons = Array.from(document.querySelectorAll('[data-gallery-view]')).filter(
+    /** @returns {el is HTMLButtonElement} */
+    (el) => el instanceof HTMLButtonElement
+  );
+
+  viewButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const nextView = btn.dataset.galleryView === 'single' ? 'single' : 'grid';
+      grid.dataset.view = nextView;
+      viewButtons.forEach((other) => {
+        other.setAttribute('aria-pressed', String(other === btn));
+      });
+    });
+  });
+
+  const tiles = Array.from(grid.querySelectorAll('.gallery-tile')).filter(
+    /** @returns {el is HTMLButtonElement} */
+    (el) => el instanceof HTMLButtonElement
+  );
+  const count = tiles.length;
+  if (count === 0) return;
+
+  const dialog = document.getElementById('photo-lightbox');
+  const closeBtn = document.getElementById('lightbox-close');
+  const lbPrev = document.getElementById('lightbox-prev');
+  const lbNext = document.getElementById('lightbox-next');
+  const imgEl = document.getElementById('lightbox-img');
+  const titleEl = document.getElementById('lightbox-title');
+  const captionEl = document.getElementById('lightbox-caption');
+  const counterEl = document.getElementById('lightbox-counter');
+
+  if (
+    !(dialog instanceof HTMLDialogElement) ||
+    !(closeBtn instanceof HTMLButtonElement) ||
+    !(lbPrev instanceof HTMLButtonElement) ||
+    !(lbNext instanceof HTMLButtonElement)
+  ) {
+    return;
+  }
+
+  let currentIndex = 0;
+  /** @type {HTMLElement | null} */
+  let lastTrigger = null;
+
+  /** @param {number} idx */
+  const showSlide = (idx) => {
+    if (!(imgEl instanceof HTMLImageElement)) return;
+    currentIndex = (idx + count) % count;
+    const tile = tiles[currentIndex];
+    const tileImg = tile.querySelector('img');
+    imgEl.src = tile.dataset.fullSrc || tileImg?.getAttribute('src') || '';
+    imgEl.alt = tileImg?.getAttribute('alt') || '';
+    if (titleEl) titleEl.textContent = tile.dataset.title || '';
+    if (captionEl) captionEl.textContent = tile.dataset.caption || '';
+    if (counterEl) {
+      counterEl.textContent = `${String(currentIndex + 1).padStart(2, '0')} / ${String(count).padStart(2, '0')}`;
+    }
+  };
+
+  tiles.forEach((tile) => {
+    tile.addEventListener('click', () => {
+      lastTrigger = tile;
+      showSlide(Number(tile.dataset.galleryIndex || '0'));
+      dialog.showModal();
+    });
+  });
+
+  lbPrev.addEventListener('click', () => showSlide(currentIndex - 1));
+  lbNext.addEventListener('click', () => showSlide(currentIndex + 1));
+  closeBtn.addEventListener('click', () => dialog.close());
+
+  dialog.addEventListener('close', () => {
+    lastTrigger?.focus();
+  });
+
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (!dialog.open) return;
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      showSlide(currentIndex - 1);
+    } else if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      showSlide(currentIndex + 1);
+    }
+  });
 }
 
 /** manages the native <dialog> cross-platform concierge (right drawer on desktop, bottom sheet on mobile) */
@@ -586,6 +626,7 @@ initAdaptiveHeader();
 initActiveNavState();
 initMobileNavDialog();
 initHouseGallery();
+initGalleryPage();
 initConciergeDialog();
 initScrollReveal();
 initCurrentYear();

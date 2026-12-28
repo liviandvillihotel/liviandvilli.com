@@ -134,7 +134,7 @@
         <div class="container">
           <nav class="site-nav" aria-label="Primary navigation">
             <a class="site-nav__link" href="./index.html" aria-current="page">Home</a>
-            <a class="site-nav__link" href="#house-slideshow">Gallery</a>
+            <a class="site-nav__link" href="./gallery.html">Gallery</a>
             <a class="site-nav__link" href="./rooms.html">Accommodation</a>
             <a class="site-nav__link" href="./weligama.html">Getting Here</a>
             <a class="site-nav__link" href="./weligama.html#contact">Contact</a>
@@ -202,19 +202,11 @@
           </svg>
         </div>
 
-        <!-- amangalla-inspired full-bleed mixed-proportion gallery slideshow (zero captions on canvas) -->
-        <div id="house-slideshow" class="aman-gallery anchor-section" role="region" aria-roledescription="carousel" aria-label="Livi &amp; Villi House photographs">
+        <!-- amangalla-inspired full-bleed mixed-proportion gallery slideshow (calm, zero popup) -->
+        <div id="house-slideshow" class="aman-gallery" role="region" aria-roledescription="carousel" aria-label="Livi &amp; Villi House photographs">
           <div class="aman-gallery__viewport">
             <div id="house-slideshow-track" class="aman-gallery__track">
-              <button
-                type="button"
-                class="aman-slide aman-slide--landscape"
-                data-slide-index="0"
-                data-full-src="./images/hotel/daytime-balcony-facade.webp"
-                data-title="Timber Balcony &amp; Amber Pendants"
-                data-caption="Clean modern Sri Lankan concrete softened by warm teak woodwork, glass railings, and bamboo."
-                aria-label="View photograph 1 of 7: Timber Balcony and Amber Pendants"
-              >
+              <div class="aman-slide aman-slide--landscape" data-slide-index="0">
                 <img
                   src="./images/hotel/daytime-balcony-facade.webp"
                   alt="Daytime facade showing warm teak balcony railing and three amber glass pendant lights"
@@ -223,17 +215,9 @@
                   loading="lazy"
                   decoding="async"
                 />
-              </button>
+              </div>
 
-              <button
-                type="button"
-                class="aman-slide aman-slide--square"
-                data-slide-index="1"
-                data-full-src="./images/hotel/bamboo-courtyard-pathway.webp"
-                data-title="Bamboo Courtyard &amp; Veranda Seating"
-                data-caption="Gravel walkways, bamboo privacy screening, and shaded tables on the ground-floor terrace."
-                aria-label="View photograph 2 of 7: Bamboo Courtyard and Veranda Seating"
-              >
+              <div class="aman-slide aman-slide--square" data-slide-index="1">
                 <img
                   src="./images/hotel/bamboo-courtyard-pathway.webp"
                   alt="Gravel garden pathway, bamboo privacy screen, and shaded ground-floor veranda seating"
@@ -242,17 +226,9 @@
                   loading="lazy"
                   decoding="async"
                 />
-              </button>
+              </div>
 
-              <button
-                type="button"
-                class="aman-slide aman-slide--portrait"
-                data-slide-index="2"
-                data-full-src="./images/hotel/interior-staircase-landing.webp"
-                data-title="Terrazzo Staircase &amp; Reading Landing"
-                data-caption="Exposed stone stairs, a timber bookcase nook, and tall teak French doors opening to the upper balcony."
-                aria-label="View photograph 3 of 7: Terrazzo Staircase and Reading Landing"
-              >
+              <div class="aman-slide aman-slide--portrait" data-slide-index="2">
                 <img
                   src="./images/hotel/interior-staircase-landing.webp"
                   alt="Shared upstairs landing at Livi &amp; Villi Hotel with terrazzo staircase, teak bookcase, and tall balcony doors"
@@ -261,17 +237,9 @@
                   loading="lazy"
                   decoding="async"
                 />
-              </button>
+              </div>
 
-              <button
-                type="button"
-                class="aman-slide aman-slide--landscape"
-                data-slide-index="3"
-                data-full-src="./images/hotel/morning-garden-balcony.webp"
-                data-title="Shaded Tropical Foliage"
-                data-caption="Broad coastal leaves beside the garden wall keep the lower veranda naturally cool."
-                aria-label="View photograph 4 of 7: Shaded Tropical Foliage"
-              >
+              <div class="aman-slide aman-slide--landscape" data-slide-index="3">
                 <img
                   src="./images/hotel/morning-garden-balcony.webp"
                   alt="Lush tropical foliage beside dark slate garden wall looking toward the upper balcony"
@@ -280,17 +248,9 @@
                   loading="lazy"
                   decoding="async"
                 />
-              </button>
+              </div>
 
-              <button
-                type="button"
-                class="aman-slide aman-slide--portrait"
-                data-slide-index="4"
-                data-full-src="./images/hotel/evening-bamboo-terrace.webp"
-                data-title="Lantern-Lit Veranda After Dusk"
-                data-caption="Warm woven pendant lanterns and sheer veranda curtains glowing quietly behind bamboo."
-                aria-label="View photograph 5 of 7: Lantern-Lit Veranda After Dusk"
-              >
+              <div class="aman-slide aman-slide--portrait" data-slide-index="4">
                 <img
                   src="./images/hotel/evening-bamboo-terrace.webp"
                   alt="Lantern-lit ground-floor veranda framed by tropical bamboo after dusk"
@@ -299,17 +259,9 @@
                   loading="lazy"
                   decoding="async"
                 />
-              </button>
+              </div>
 
-              <button
-                type="button"
-                class="aman-slide aman-slide--landscape"
-                data-slide-index="5"
-                data-full-src="./images/hotel/evening-veranda-hero.webp"
-                data-title="Evening Veranda &amp; Upper Balcony"
-                data-caption="Warm amber glow across the veranda and teak balcony doors after sunset in Weligama."
-                aria-label="View photograph 6 of 7: Evening Veranda and Upper Balcony"
-              >
+              <div class="aman-slide aman-slide--landscape" data-slide-index="5">
                 <img
                   src="./images/hotel/evening-veranda-hero.webp"
                   alt="Evening lantern glow across the veranda and upper teak balcony of Livi &amp; Villi Hotel"
@@ -318,17 +270,9 @@
                   loading="lazy"
                   decoding="async"
                 />
-              </button>
+              </div>
 
-              <button
-                type="button"
-                class="aman-slide aman-slide--square"
-                data-slide-index="6"
-                data-full-src="./images/hotel/upper-teak-corridor.webp"
-                data-title="Solid Teak Doors &amp; Sunlit Passage"
-                data-caption="Quiet upstairs corridor leading directly from the reading landing to the three private guest rooms."
-                aria-label="View photograph 7 of 7: Solid Teak Doors and Sunlit Passage"
-              >
+              <div class="aman-slide aman-slide--square" data-slide-index="6">
                 <img
                   src="./images/hotel/upper-teak-corridor.webp"
                   alt="Solid teak guest room doors along the bright upper landing leading to tall balcony doors"
@@ -337,15 +281,12 @@
                   loading="lazy"
                   decoding="async"
                 />
-              </button>
+              </div>
             </div>
           </div>
 
-          <!-- centered thin segmented horizontal progress bar flanked by subtle prev/next controls -->
+          <!-- centered thin segmented horizontal progress bar (no arrows, matching amangalla) -->
           <div class="aman-gallery__controls">
-            <button type="button" class="aman-gallery__arrow" data-slide-prev aria-label="Previous slide">
-              ←
-            </button>
             <div class="aman-gallery__segments" role="tablist" aria-label="Choose gallery photograph">
               <button type="button" class="aman-gallery__seg" data-slide-goto="0" aria-current="true" aria-label="Slide 1"></button>
               <button type="button" class="aman-gallery__seg" data-slide-goto="1" aria-label="Slide 2"></button>
@@ -355,9 +296,10 @@
               <button type="button" class="aman-gallery__seg" data-slide-goto="5" aria-label="Slide 6"></button>
               <button type="button" class="aman-gallery__seg" data-slide-goto="6" aria-label="Slide 7"></button>
             </div>
-            <button type="button" class="aman-gallery__arrow" data-slide-next aria-label="Next slide">
-              →
-            </button>
+          </div>
+
+          <div class="aman-gallery__cta">
+            <a class="text-link" href="./gallery.html">View Gallery</a>
           </div>
         </div>
       </section>
@@ -650,6 +592,7 @@
             <p class="eyebrow">Explore</p>
             <ul class="site-footer__links">
               <li><a href="./index.html">Home</a></li>
+              <li><a href="./gallery.html">Gallery</a></li>
               <li><a href="./rooms.html">Guest Rooms</a></li>
               <li><a href="./rooms.html#room-1">Guest Room One (Available)</a></li>
               <li><a href="./weligama.html">Weligama &amp; Getting Here</a></li>
@@ -739,7 +682,7 @@
               </a>
             </li>
             <li>
-              <a class="mobile-nav__link" href="#house-slideshow">
+              <a class="mobile-nav__link" href="./gallery.html">
                 <span><span class="mobile-nav__num">02</span>Gallery</span>
               </a>
             </li>
@@ -860,45 +803,6 @@
           <a href="mailto:hello@liviandvilli.com">hello@liviandvilli.com</a>
         </div>
       </form>
-    </dialog>
-
-    <!-- native <dialog> full-size photo viewer with left/right navigation -->
-    <dialog id="photo-lightbox" class="lightbox-dialog" aria-labelledby="lightbox-title">
-      <div class="lightbox__header">
-        <div>
-          <p id="lightbox-counter" class="lightbox__counter">01 / 07</p>
-          <h3 id="lightbox-title" class="lightbox__title">Livi &amp; Villi House</h3>
-        </div>
-        <button
-          type="button"
-          id="lightbox-close"
-          class="mobile-nav__close"
-          aria-label="Close photograph viewer"
-        >
-          ✕
-        </button>
-      </div>
-
-      <div class="lightbox__stage">
-        <img
-          id="lightbox-img"
-          class="lightbox__img"
-          src="./images/hotel/interior-staircase-landing.webp"
-          alt="Livi &amp; Villi Hotel"
-        />
-      </div>
-
-      <div class="lightbox__footer">
-        <p id="lightbox-caption" class="lightbox__caption"></p>
-        <div class="lightbox__nav">
-          <button type="button" id="lightbox-prev" class="lightbox__btn" aria-label="Previous photograph">
-            ← Prev
-          </button>
-          <button type="button" id="lightbox-next" class="lightbox__btn" aria-label="Next photograph">
-            Next →
-          </button>
-        </div>
-      </div>
     </dialog>
 
     <script type="module" src="./js/app.js"></script>
