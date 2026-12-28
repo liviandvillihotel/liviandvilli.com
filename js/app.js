@@ -283,15 +283,19 @@ function initHouseGallery() {
     pendingWrap = false;
   };
 
-  /** silently jumps from a cloned edge slide onto its pixel-identical real slide */
+  /** silently jumps from a cloned edge slide onto its pixel-identical real slide with zero opacity blink */
   const commitWrap = () => {
     if (!pendingWrap) return;
     clearSnap();
     const wrapped = cloneCount + realIndexOf(domIndex);
     if (wrapped !== domIndex) {
+      track.dataset.snapping = 'true';
       domIndex = wrapped;
       updateRoles(domIndex);
       viewport.scrollTo({ left: getTargetLeft(domIndex), behavior: 'instant' });
+      // flush style/layout synchronously while transitions are disabled so opacity never fades 0.34 -> 1
+      void track.offsetWidth;
+      delete track.dataset.snapping;
     }
   };
 

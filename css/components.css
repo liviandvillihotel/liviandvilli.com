@@ -1134,6 +1134,11 @@
     transition: opacity 420ms ease, transform 480ms var(--ease-calm);
   }
 
+  /* disable opacity transition during silent clone-to-real wrap so slides never blink */
+  .aman-gallery__track[data-snapping="true"] .aman-slide {
+    transition: none;
+  }
+
   @media (min-width: 42rem) {
     .aman-slide {
       flex: 0 0 38vw;
@@ -1436,6 +1441,130 @@
     .lightbox__arrow--next {
       right: 0.25rem;
     }
+  }
+
+  /* ---- amangalla-inspired accommodation showcase & dedicated accommodation page ---- */
+  .aman-feature__media {
+    overflow: hidden;
+    background-color: var(--color-ivory-deep);
+  }
+
+  .aman-feature__media img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+  }
+
+  @media (min-width: 48rem) {
+    .aman-feature__media img {
+      aspect-ratio: 16 / 10;
+    }
+  }
+
+  .aman-feature__body {
+    margin-top: clamp(1.75rem, 3vw, 2.5rem);
+    max-width: 44rem;
+  }
+
+  .aman-feature__links {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.15rem 2.25rem;
+  }
+
+  .accom-head {
+    padding-top: clamp(3rem, 5vw, 4.75rem);
+    padding-bottom: clamp(2rem, 4vw, 3.25rem);
+    text-align: center;
+  }
+
+  .accom-head p {
+    margin: 1.15rem auto 0;
+    max-width: 40rem;
+  }
+
+  .inclusions-panel {
+    padding-block: clamp(2rem, 4vw, 3rem);
+    border-block: 1px solid var(--line-subtle);
+  }
+
+  .inclusions-panel__title {
+    font-size: clamp(1.35rem, 1.2rem + 0.5vw, 1.7rem);
+    color: var(--color-plum);
+  }
+
+  .inclusions-grid {
+    margin-top: 1.35rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem 2.5rem;
+    font-size: var(--text-sm);
+  }
+
+  @media (min-width: 42rem) {
+    .inclusions-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .inclusions-grid li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.65rem;
+  }
+
+  .inclusions-grid li::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: var(--color-crimson);
+    transform: translateY(-2px);
+  }
+
+  .accom-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  @media (min-width: 48rem) {
+    .accom-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .accom-card__media {
+    overflow: hidden;
+    background-color: var(--color-ivory-deep);
+  }
+
+  .accom-card__media img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+    transition: transform var(--duration-slow) var(--ease-calm);
+  }
+
+  .accom-card:hover .accom-card__media img {
+    transform: scale(1.02);
+  }
+
+  .accom-card__body {
+    margin-top: 1.5rem;
+  }
+
+  .accom-card__links {
+    margin-top: 1.35rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.85rem;
   }
 
   /* ---- amangalla / harding inspired mobile bottom bar (< 1024px) ---- */

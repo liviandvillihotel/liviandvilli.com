@@ -5,36 +5,40 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#3E2A36" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <!-- strict content security policy: self-hosted assets only, zero third-party trackers -->
     <meta
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; base-uri 'self'; form-action 'self' https://wa.me mailto:;"
     />
 
-    <title>Guest Rooms — Livi &amp; Villi Hotel, Weligama</title>
+    <title>Accommodation — Livi &amp; Villi Hotel, Weligama</title>
     <meta
       name="description"
-      content="Explore the three private guest rooms at Livi &amp; Villi Hotel in Weligama, Sri Lanka. Guest Room One is open for direct stays now; Rooms Two and Three are opening soon."
+      content="Three private guest rooms set inside a quiet, family-run coastal house along New Galle Road in Paranakade, Weligama. Complimentary Wi-Fi and direct WhatsApp inquiries."
     />
-    <link rel="canonical" href="https://liviandvilli.com/rooms.html" />
+    <link rel="canonical" href="https://liviandvilli.com/accommodation.html" />
 
+    <!-- favicons (relative paths work locally, on github.io subpath, and on liviandvilli.com) -->
     <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="./favicon-192x192.png" />
     <link rel="icon" type="image/png" href="./favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
 
+    <!-- open graph & whatsapp link preview -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Livi &amp; Villi Hotel" />
-    <meta property="og:title" content="Guest Rooms — Livi &amp; Villi Hotel, Weligama" />
+    <meta property="og:title" content="Accommodation — Livi &amp; Villi Hotel, Weligama" />
     <meta
       property="og:description"
-      content="Three intimate private rooms in Paranakade, Weligama — Guest Room One open now with complimentary Wi-Fi and direct WhatsApp booking."
+      content="Three private guest rooms and full-house stays in Paranakade, Weligama, Sri Lanka."
     />
-    <meta property="og:url" content="https://liviandvilli.com/rooms.html" />
+    <meta property="og:url" content="https://liviandvilli.com/accommodation.html" />
     <meta property="og:image" content="https://liviandvilli.com/images/brand/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
 
+    <!-- 4-file semantic css architecture -->
     <link rel="stylesheet" href="./css/tokens.css" />
     <link rel="stylesheet" href="./css/base.css" />
     <link rel="stylesheet" href="./css/layout.css" />
@@ -43,17 +47,49 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://liviandvilli.com/" },
-          { "@type": "ListItem", "position": 2, "name": "Guest Rooms", "item": "https://liviandvilli.com/rooms.html" }
-        ]
+        "@type": "Hotel",
+        "@id": "https://liviandvilli.com/#hotel",
+        "name": "Livi & Villi Hotel",
+        "url": "https://liviandvilli.com/accommodation.html",
+        "numberOfRooms": 3,
+        "telephone": "+94 77 146 6445",
+        "email": "hello@liviandvilli.com",
+        "amenityFeature": [
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Complimentary Wi-Fi",
+            "value": true
+          }
+        ],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Accommodation at Livi & Villi",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "HotelRoom",
+                "name": "Private Guest Rooms",
+                "description": "Three quiet private guest rooms along our sunlit upper floor in Paranakade, Weligama."
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Accommodation",
+                "name": "Full-House Stays",
+                "description": "Direct inquiry option to reserve all three rooms together for families or small groups."
+              }
+            }
+          ]
+        }
       }
     </script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
+    <!-- amangalla-inspired two-tier fixed warm ivory header -->
     <header id="site-header" class="site-header" data-scrolled="false">
       <div class="container site-header__top-inner">
         <div class="site-header__left">
@@ -92,7 +128,7 @@
         </a>
 
         <div class="site-header__right">
-          <button type="button" class="btn header-reserve-btn" data-open-concierge="Guest Room One">
+          <button type="button" class="btn header-reserve-btn" data-open-concierge="Any Available Room">
             <span>Reserve</span>
           </button>
           <a class="header-call-icon" href="tel:+94771466445" aria-label="Call Livi &amp; Villi Hotel">
@@ -108,7 +144,7 @@
           <nav class="site-nav" aria-label="Primary navigation">
             <a class="site-nav__link" href="./index.html">Home</a>
             <a class="site-nav__link" href="./gallery.html">Gallery</a>
-            <a class="site-nav__link" href="./rooms.html" aria-current="page">Accommodation</a>
+            <a class="site-nav__link" href="./accommodation.html" aria-current="page">Accommodation</a>
             <a class="site-nav__link" href="./weligama.html">Getting Here</a>
             <a class="site-nav__link" href="./weligama.html#contact">Contact</a>
           </nav>
@@ -117,178 +153,110 @@
     </header>
 
     <main id="main-content">
-      <!-- editorial inner header -->
-      <section class="page-hero">
+      <!-- amangalla-inspired open warm ivory accommodation intro -->
+      <section class="accom-head" aria-labelledby="accommodation-title">
         <div class="container">
-          <nav class="breadcrumb" aria-label="Breadcrumb">
-            <a href="./index.html">Home</a>
-            <span aria-hidden="true">/</span>
-            <span aria-current="page">Guest Rooms</span>
-          </nav>
-          <p class="eyebrow">Accommodations · Three Private Rooms</p>
-          <h1>Guest Rooms</h1>
+          <h1 id="accommodation-title">Accommodation at Livi &amp; Villi</h1>
           <p class="lead">
-            Livi &amp; Villi holds just three private rooms in Weligama. Right now,
-            <strong>Guest Room One</strong> is open to welcome travellers, while Rooms Two and Three
-            are carefully prepared — giving current guests rare peace and privacy across the house.
+            Three private guest rooms set inside a quiet, family-run coastal house on New Galle
+            Road in Paranakade, Weligama.
           </p>
         </div>
       </section>
 
-      <!-- room 01: currently available -->
-      <section id="room-1" class="band band--spacious anchor-section reveal" aria-labelledby="room-1-heading">
+      <!-- verified inclusions strip mirroring amangalla's calm "all stays include" band -->
+      <section class="band--compact" aria-labelledby="inclusions-heading">
         <div class="container">
-          <div class="editorial-spread">
-            <div class="editorial-spread__media">
-              <figure class="editorial-figure">
-                <div class="editorial-figure__frame">
-                  <img
-                    src="./images/hotel/room-1-placeholder.webp"
-                    alt="Guest Room One — open for stays, interior photography coming soon"
-                    width="1200"
-                    height="900"
-                    decoding="async"
-                  />
-                </div>
-                <figcaption>
-                  <p class="editorial-figure__caption">
-                    Interior bedroom photography is coming soon — message us on WhatsApp anytime and
-                    we will gladly share current room photos before you book.
-                  </p>
-                </figcaption>
-              </figure>
-            </div>
+          <div class="inclusions-panel">
+            <h2 id="inclusions-heading" class="inclusions-panel__title">All stays include</h2>
+            <ul class="inclusions-grid">
+              <li>Complimentary Wi-Fi across the property</li>
+              <li>Direct hosting from our family team in Weligama</li>
+              <li>Access to the shaded bamboo courtyard and evening veranda</li>
+              <li>Access to the sunlit upstairs terrazzo landing and reading nook</li>
+              <li>Personal arrival coordination via WhatsApp and email</li>
+            </ul>
+          </div>
+        </div>
+      </section>
 
-            <div class="stack-md">
-              <p class="status-tag status-tag--available">Room 01 · Available Now</p>
-              <h2 id="room-1-heading">Guest Room One</h2>
-              <p>
-                A calm, private room designed for restful nights after days by Weligama Bay. Because
-                Rooms Two and Three are not yet open, guests staying in Room One enjoy an especially
-                quiet, uncrowded atmosphere across our shared upstairs landing and shaded courtyard
-                veranda.
-              </p>
-
-              <dl class="spec-grid">
-                <div>
-                  <dt>Status</dt>
-                  <dd>Open for Direct Stays</dd>
-                </div>
-                <div>
-                  <dt>Connectivity</dt>
-                  <dd>Complimentary Wi-Fi</dd>
-                </div>
-                <div>
-                  <dt>Rates</dt>
-                  <dd>Direct Seasonal Rates on Inquiry</dd>
-                </div>
-                <div>
-                  <dt>Check-in / Out</dt>
-                  <dd>Coordinated Directly via WhatsApp</dd>
-                </div>
-              </dl>
-
-              <div class="action-group">
-                <button type="button" class="btn" data-open-concierge="Guest Room One">
-                  <span>Inquire for Room One</span>
-                  <span aria-hidden="true">→</span>
-                </button>
-                <a
-                  class="text-link"
-                  href="https://wa.me/94771466445?text=Hello%20Livi%20%26%20Villi%20Hotel%2C%20could%20you%20share%20current%20photos%20and%20availability%20for%20Guest%20Room%20One%3F"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <span>Ask for Current Photos on WhatsApp ↗</span>
-                </a>
+      <!-- amangalla-inspired 2-column accommodation options (zero placeholder cards, zero invented room names) -->
+      <section class="band band--spacious" aria-label="Stay options">
+        <div class="container">
+          <div class="accom-grid">
+            <article class="accom-card">
+              <div class="accom-card__media">
+                <img
+                  src="./images/hotel/daytime-balcony-facade.webp"
+                  alt="Daytime facade of Livi &amp; Villi Hotel showing warm teak balcony railing and three amber glass pendant lights"
+                  width="1200"
+                  height="900"
+                  decoding="async"
+                />
               </div>
-            </div>
+              <div class="accom-card__body stack-sm">
+                <p class="eyebrow">Rooms</p>
+                <h2>Private Guest Rooms</h2>
+                <p>
+                  Three quiet private rooms arranged along our sunlit upstairs corridor, opening
+                  toward warm teak balconies and garden greenery. Message our family hosts for
+                  current seasonal rates and interior photographs.
+                </p>
+                <div class="accom-card__links">
+                  <button type="button" class="text-link" data-open-concierge="Private Room (1 Room)">
+                    Check availability
+                  </button>
+                  <a
+                    class="text-link"
+                    href="https://wa.me/94771466445?text=Hello%20Livi%20%26%20Villi%20Hotel%2C%20could%20you%20share%20current%20room%20photographs%20and%20availability%3F"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Ask for room photos ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="accom-card">
+              <div class="accom-card__media">
+                <img
+                  src="./images/hotel/evening-veranda-hero.webp"
+                  alt="Evening lantern glow across the veranda and upper teak balcony of Livi &amp; Villi Hotel"
+                  width="1280"
+                  height="820"
+                  decoding="async"
+                />
+              </div>
+              <div class="accom-card__body stack-sm">
+                <p class="eyebrow">House</p>
+                <h2>Full-House Stays</h2>
+                <p>
+                  Travelling as a small family or group of friends? Inquire directly to reserve all
+                  three rooms together for private use of the upstairs landing, teak balconies, and
+                  shaded garden veranda.
+                </p>
+                <div class="accom-card__links">
+                  <button type="button" class="text-link" data-open-concierge="Full House (All 3 Rooms)">
+                    Check availability
+                  </button>
+                  <a class="text-link" href="./gallery.html">Explore Gallery</a>
+                </div>
+              </div>
+            </article>
           </div>
         </div>
       </section>
 
-      <!-- rooms 02 and 03: transparently marked opening soon -->
-      <section class="band band--paper reveal" aria-labelledby="upcoming-heading">
+      <!-- shared spaces showcase using real house photographs -->
+      <section class="band band--paper reveal" aria-labelledby="shared-heading">
         <div class="container">
           <div class="section-intro stack-sm">
-            <p class="eyebrow">In Preparation</p>
-            <h2 id="upcoming-heading">Rooms Two &amp; Three — Opening Soon</h2>
+            <p class="eyebrow">Shared Spaces</p>
+            <h2 id="shared-heading">Quiet Common Areas</h2>
             <p>
-              We prefer complete honesty over placeholder promises. Our second and third rooms are
-              currently being finished to the same calm, minimal standard before opening to guests.
-            </p>
-          </div>
-
-          <ul class="hairline-list sub-band-gap">
-            <li id="room-2" class="anchor-section">
-              <article class="room-row">
-                <div class="room-row__media">
-                  <img
-                    src="./images/hotel/room-2-placeholder.webp"
-                    alt="Guest Room Two — opening soon"
-                    width="1200"
-                    height="900"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-                <div class="stack-sm">
-                  <span class="status-tag">Room 02 · Opening Soon</span>
-                  <h3>Guest Room Two</h3>
-                  <p>
-                    Currently being prepared for future guests. Full room specifications, bed setup,
-                    and real daylight interior photography will be published here the day it opens.
-                  </p>
-                  <div class="room-row__actions">
-                    <button type="button" class="text-link" data-open-concierge="Guest Room Two (Future Inquiry)">
-                      <span>Ask About Opening Dates →</span>
-                    </button>
-                  </div>
-                </div>
-              </article>
-            </li>
-
-            <li id="room-3" class="anchor-section">
-              <article class="room-row">
-                <div class="room-row__media">
-                  <img
-                    src="./images/hotel/room-3-placeholder.webp"
-                    alt="Guest Room Three — opening soon"
-                    width="1200"
-                    height="900"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-                <div class="stack-sm">
-                  <span class="status-tag">Room 03 · Opening Soon</span>
-                  <h3>Guest Room Three</h3>
-                  <p>
-                    Our third private room at Livi &amp; Villi — currently being prepared. Once all
-                    three rooms open, small families and friends will also be able to inquire about
-                    reserving the entire house together.
-                  </p>
-                  <div class="room-row__actions">
-                    <button type="button" class="text-link" data-open-concierge="Guest Room Three (Future Inquiry)">
-                      <span>Ask About Opening Dates →</span>
-                    </button>
-                  </div>
-                </div>
-              </article>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- shared spaces & every stay includes -->
-      <section class="band band--spacious reveal" aria-labelledby="shared-heading">
-        <div class="container">
-          <div class="section-intro stack-sm">
-            <p class="eyebrow eyebrow--crimson">Every Stay Includes</p>
-            <h2 id="shared-heading">Shared Calm Across the House</h2>
-            <p>
-              Beyond your private room, every stay includes complimentary Wi-Fi, personal family
-              hosting, and peaceful access to our shared upstairs landing and ground veranda.
+              Alongside your private room, every stay includes unhurried access to our shared
+              upstairs landing and lantern-lit garden veranda.
             </p>
           </div>
 
@@ -338,6 +306,7 @@
       </section>
     </main>
 
+    <!-- grounded deep plum footer -->
     <footer class="site-footer">
       <div class="container">
         <div class="site-footer__grid">
@@ -354,8 +323,8 @@
               />
             </a>
             <p>
-              An intimate family-run three-room boutique stay in Paranakade, Weligama — currently
-              welcoming guests in Guest Room One while Rooms Two and Three are prepared.
+              An intimate family-run three-room coastal house in Paranakade, Weligama — built
+              around calm architecture and personal hosting.
             </p>
           </div>
 
@@ -364,8 +333,7 @@
             <ul class="site-footer__links">
               <li><a href="./index.html">Home</a></li>
               <li><a href="./gallery.html">Gallery</a></li>
-              <li><a href="./rooms.html">Guest Rooms</a></li>
-              <li><a href="./rooms.html#room-1">Guest Room One (Available)</a></li>
+              <li><a href="./accommodation.html">Accommodation</a></li>
               <li><a href="./weligama.html">Weligama &amp; Getting Here</a></li>
               <li><a href="./weligama.html#faq">Guest FAQs</a></li>
               <li><a href="./weligama.html#contact">Contact &amp; Reservations</a></li>
@@ -399,12 +367,13 @@
       </div>
     </footer>
 
+    <!-- mobile / tablet persistent bottom bar -->
     <div class="mobile-dock" aria-label="Quick reservation actions">
       <div class="mobile-dock__grid">
         <a class="mobile-dock__btn" href="tel:+94771466445">Call</a>
         <a
           class="mobile-dock__btn"
-          href="https://wa.me/94771466445?text=Hello%20Livi%20%26%20Villi%20Hotel%2C%20I%20would%20like%20to%20inquire%20about%20Guest%20Room%20One."
+          href="https://wa.me/94771466445?text=Hello%20Livi%20%26%20Villi%20Hotel%2C%20I%20would%20like%20to%20inquire%20about%20staying%20in%20Weligama."
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -413,21 +382,33 @@
         <button
           type="button"
           class="mobile-dock__btn mobile-dock__btn--primary"
-          data-open-concierge="Guest Room One"
+          data-open-concierge="Any Available Room"
         >
           Reserve
         </button>
       </div>
     </div>
 
+    <!-- native <dialog> full-screen mobile navigation overlay -->
     <dialog id="mobile-nav-dialog" class="mobile-nav-dialog" aria-label="Mobile navigation">
       <div class="mobile-nav__inner">
         <div class="mobile-nav__top">
           <a class="brand-mark" href="./index.html" aria-label="Livi &amp; Villi Hotel — Home">
-            <img class="brand-mark__icon" src="./images/brand/icon.webp" alt="" width="84" height="220" />
+            <img
+              class="brand-mark__icon"
+              src="./images/brand/icon.webp"
+              alt=""
+              width="84"
+              height="220"
+            />
             <span class="brand-mark__name brand-mark__name--ivory">LIVI &amp; VILLI</span>
           </a>
-          <button type="button" id="mobile-menu-close" class="mobile-nav__close" aria-label="Close navigation menu">
+          <button
+            type="button"
+            id="mobile-menu-close"
+            class="mobile-nav__close"
+            aria-label="Close navigation menu"
+          >
             ✕
           </button>
         </div>
@@ -445,7 +426,7 @@
               </a>
             </li>
             <li>
-              <a class="mobile-nav__link" href="./rooms.html" aria-current="page">
+              <a class="mobile-nav__link" href="./accommodation.html" aria-current="page">
                 <span><span class="mobile-nav__num">03</span>Accommodation</span>
               </a>
             </li>
@@ -469,16 +450,26 @@
       </div>
     </dialog>
 
+    <!-- native <dialog> cross-platform concierge overlay -->
     <dialog id="concierge-dialog" class="concierge-dialog" aria-labelledby="concierge-title">
       <div class="concierge__handle" aria-hidden="true"><span></span></div>
 
       <div class="concierge__header">
         <div>
           <p class="eyebrow eyebrow--crimson">Direct Concierge</p>
-          <h2 id="concierge-title" class="concierge__title">Check Availability</h2>
-          <p class="concierge__sub">Direct to our family team in Weligama — zero platform fees.</p>
+          <h2 id="concierge-title" class="concierge__title">
+            Check Availability
+          </h2>
+          <p class="concierge__sub">
+            Direct to our family team in Weligama — zero platform fees.
+          </p>
         </div>
-        <button type="button" id="concierge-close" class="concierge__close" aria-label="Close reservation dialog">
+        <button
+          type="button"
+          id="concierge-close"
+          class="concierge__close"
+          aria-label="Close reservation dialog"
+        >
           ✕
         </button>
       </div>
@@ -512,9 +503,10 @@
           <div>
             <label class="field-label" for="concierge-room">Room</label>
             <select id="concierge-room" class="field-input">
-              <option value="Guest Room One" selected>Guest Room One (Open)</option>
-              <option value="Guest Room Two (Future Inquiry)">Guest Room Two (Soon)</option>
-              <option value="Guest Room Three (Future Inquiry)">Guest Room Three (Soon)</option>
+              <option value="Any Available Room" selected>Any Available Room</option>
+              <option value="Private Room (1 Room)">Private Room (1 Room)</option>
+              <option value="Two Rooms Together">Two Rooms Together</option>
+              <option value="Full House (All 3 Rooms)">Full House (All 3 Rooms)</option>
             </select>
           </div>
         </div>

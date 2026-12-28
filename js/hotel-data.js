@@ -60,37 +60,26 @@ export const HOTEL = Object.freeze({
   /** @type {readonly RoomSpec[]} */
   rooms: Object.freeze([
     Object.freeze({
-      id: 'room-1',
-      numberLabel: 'Room 01',
-      name: 'Guest Room One',
+      id: 'private-rooms',
+      numberLabel: 'Rooms',
+      name: 'Private Guest Rooms',
       status: 'available',
-      statusLabel: 'Available Now',
+      statusLabel: 'Direct Inquiry',
       summary:
-        'Our currently open private guest room in Weligama — calm, quiet, and accompanied by complimentary Wi-Fi and peaceful access to our garden veranda and upstairs landing.',
-      image: './images/hotel/room-1-placeholder.webp',
-      alt: 'Guest Room One — interior photography coming soon',
+        'Three quiet private rooms arranged along our sunlit upstairs corridor, opening toward warm teak balconies and garden greenery.',
+      image: './images/hotel/daytime-balcony-facade.webp',
+      alt: 'Daytime facade of Livi & Villi Hotel showing warm teak balcony railing',
     }),
     Object.freeze({
-      id: 'room-2',
-      numberLabel: 'Room 02',
-      name: 'Guest Room Two',
-      status: 'opening-soon',
-      statusLabel: 'Opening Soon',
+      id: 'full-house',
+      numberLabel: 'House',
+      name: 'Full-House Stays',
+      status: 'available',
+      statusLabel: 'Direct Inquiry',
       summary:
-        'Currently being prepared with the same quiet architectural simplicity before opening to guests.',
-      image: './images/hotel/room-2-placeholder.webp',
-      alt: 'Guest Room Two — opening soon',
-    }),
-    Object.freeze({
-      id: 'room-3',
-      numberLabel: 'Room 03',
-      name: 'Guest Room Three',
-      status: 'opening-soon',
-      statusLabel: 'Opening Soon',
-      summary:
-        'Our third private guest room, currently being prepared to welcome future coastal stays.',
-      image: './images/hotel/room-3-placeholder.webp',
-      alt: 'Guest Room Three — opening soon',
+        'Reserve all three rooms together for private family or small-group use of the upstairs landing, teak balconies, and garden veranda.',
+      image: './images/hotel/evening-veranda-hero.webp',
+      alt: 'Evening lantern glow across the veranda and upper teak balcony of Livi & Villi Hotel',
     }),
   ]),
 });
@@ -207,7 +196,7 @@ export function generateInquiryRef(now = new Date()) {
  */
 export function buildInquiryMessage(input) {
   const referenceId = sanitizeText(input.referenceId, 32) || generateInquiryRef();
-  const room = sanitizeText(input.room, 80) || 'Guest Room One';
+  const room = sanitizeText(input.room, 80) || 'Any Available Room';
   const guests = sanitizeText(input.guests, 40) || '2 Guests';
   const note = sanitizeText(input.note, 280);
   const check = validateStayDates(input.checkIn, input.checkOut);

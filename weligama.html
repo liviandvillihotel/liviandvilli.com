@@ -57,10 +57,10 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Which rooms are currently open for booking at Livi & Villi Hotel?",
+            "name": "How many rooms does Livi & Villi Hotel have?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Livi & Villi Hotel is a three-room boutique property. Guest Room One is currently open for stays while Guest Rooms Two and Three are being prepared and will open soon."
+              "text": "Livi & Villi Hotel is an intimate, family-run coastal house with three private guest rooms. Guests may inquire about a single private room, two rooms together, or reserving the full house."
             }
           },
           {
@@ -89,7 +89,7 @@
           },
           {
             "@type": "Question",
-            "name": "Can I see current photos of Guest Room One before confirming?",
+            "name": "Can I see current room photographs before confirming?",
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Yes. While our daylight interior photography is being completed, message us directly on WhatsApp at +94 77 146 6445 and our hosts will gladly share up-to-date room photos."
@@ -133,7 +133,7 @@
         </a>
 
         <div class="site-header__right">
-          <button type="button" class="btn header-reserve-btn" data-open-concierge="Guest Room One">
+          <button type="button" class="btn header-reserve-btn" data-open-concierge="Any Available Room">
             <span>Reserve</span>
           </button>
           <a class="header-call-icon" href="tel:+94771466445" aria-label="Call Livi &amp; Villi Hotel">
@@ -149,7 +149,7 @@
           <nav class="site-nav" aria-label="Primary navigation">
             <a class="site-nav__link" href="./index.html">Home</a>
             <a class="site-nav__link" href="./gallery.html">Gallery</a>
-            <a class="site-nav__link" href="./rooms.html">Accommodation</a>
+            <a class="site-nav__link" href="./accommodation.html">Accommodation</a>
             <a class="site-nav__link" href="./weligama.html" aria-current="page">Getting Here</a>
             <a class="site-nav__link" href="./weligama.html#contact">Contact</a>
           </nav>
@@ -339,12 +339,12 @@
 
           <div class="faq-list sub-band-gap">
             <details class="faq-item" open>
-              <summary>Which rooms are currently open for booking?</summary>
+              <summary>How many rooms does Livi &amp; Villi Hotel have?</summary>
               <div class="faq-item__body">
                 <p>
-                  Livi &amp; Villi Hotel has three private rooms in total. <strong>Guest Room One</strong>
-                  is currently open and welcoming guests, while Guest Rooms Two and Three are being
-                  prepared and will open soon.
+                  Livi &amp; Villi Hotel is a quiet, family-run coastal house with three private
+                  guest rooms. Message us directly to check availability for one room, two rooms,
+                  or full-house stays.
                 </p>
               </div>
             </details>
@@ -369,7 +369,7 @@
             </details>
 
             <details class="faq-item">
-              <summary>Can I see current photos of Guest Room One before confirming?</summary>
+              <summary>Can I see current room photographs before confirming?</summary>
               <div class="faq-item__body">
                 <p>
                   Of course. While we finish daylight interior photography, simply message us on
@@ -400,12 +400,12 @@
               <p class="eyebrow">Direct Reservations</p>
               <h2 id="contact-heading">Speak Directly With Our Family Hosts</h2>
               <p>
-                Whether you are ready to check dates for Guest Room One or simply want to ask a
-                question about arriving in Weligama, we reply personally on WhatsApp and email.
+                Whether you are ready to check dates or simply want to ask a question about
+                arriving in Weligama, we reply personally on WhatsApp and email.
               </p>
 
               <div class="action-group">
-                <button type="button" class="btn btn--ivory" data-open-concierge="Guest Room One">
+                <button type="button" class="btn btn--ivory" data-open-concierge="Any Available Room">
                   <span>Start Inquiry (LV-I Reference)</span>
                   <span aria-hidden="true">→</span>
                 </button>
@@ -478,8 +478,8 @@
               />
             </a>
             <p>
-              An intimate family-run three-room boutique stay in Paranakade, Weligama — currently
-              welcoming guests in Guest Room One while Rooms Two and Three are prepared.
+              An intimate family-run three-room coastal house in Paranakade, Weligama — built
+              around calm architecture and personal hosting.
             </p>
           </div>
 
@@ -488,8 +488,7 @@
             <ul class="site-footer__links">
               <li><a href="./index.html">Home</a></li>
               <li><a href="./gallery.html">Gallery</a></li>
-              <li><a href="./rooms.html">Guest Rooms</a></li>
-              <li><a href="./rooms.html#room-1">Guest Room One (Available)</a></li>
+              <li><a href="./accommodation.html">Accommodation</a></li>
               <li><a href="./weligama.html">Weligama &amp; Getting Here</a></li>
               <li><a href="./weligama.html#faq">Guest FAQs</a></li>
               <li><a href="./weligama.html#contact">Contact &amp; Reservations</a></li>
@@ -537,7 +536,7 @@
         <button
           type="button"
           class="mobile-dock__btn mobile-dock__btn--primary"
-          data-open-concierge="Guest Room One"
+          data-open-concierge="Any Available Room"
         >
           Reserve
         </button>
@@ -569,7 +568,7 @@
               </a>
             </li>
             <li>
-              <a class="mobile-nav__link" href="./rooms.html">
+              <a class="mobile-nav__link" href="./accommodation.html">
                 <span><span class="mobile-nav__num">03</span>Accommodation</span>
               </a>
             </li>
@@ -636,9 +635,10 @@
           <div>
             <label class="field-label" for="concierge-room">Room</label>
             <select id="concierge-room" class="field-input">
-              <option value="Guest Room One" selected>Guest Room One (Open)</option>
-              <option value="Guest Room Two (Future Inquiry)">Guest Room Two (Soon)</option>
-              <option value="Guest Room Three (Future Inquiry)">Guest Room Three (Soon)</option>
+              <option value="Any Available Room" selected>Any Available Room</option>
+              <option value="Private Room (1 Room)">Private Room (1 Room)</option>
+              <option value="Two Rooms Together">Two Rooms Together</option>
+              <option value="Full House (All 3 Rooms)">Full House (All 3 Rooms)</option>
             </select>
           </div>
         </div>
