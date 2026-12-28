@@ -8,7 +8,7 @@
     <!-- strict content security policy: self-hosted assets only, zero third-party trackers -->
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; base-uri 'self'; form-action 'self' https://wa.me mailto:;"
+      content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; frame-src https://www.google.com https://maps.google.com; base-uri 'self'; form-action 'self' https://wa.me mailto:;"
     />
 
     <title>Livi &amp; Villi Hotel — Boutique Stay in Weligama, Sri Lanka</title>
@@ -59,6 +59,11 @@
         "email": "hello@liviandvilli.com",
         "numberOfRooms": 3,
         "hasMap": "https://share.google/J7ELqzGr9UfQJQBAV",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 5.9715793,
+          "longitude": 80.4264067
+        },
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "No. 155, New Galle Road, Paranakade",
@@ -303,10 +308,10 @@
           <article class="aman-feature">
             <div class="aman-feature__media">
               <img
-                src="./images/hotel/evening-veranda-hero.webp"
-                alt="Evening lantern glow across the ground veranda and upper teak balcony of Livi &amp; Villi Hotel"
-                width="1280"
-                height="820"
+                src="./images/hotel/street-entrance-facade.webp"
+                alt="Street-side view of Livi &amp; Villi Hotel concrete garden wall, amber gate lamp, and upper teak balcony"
+                width="1200"
+                height="900"
                 loading="lazy"
                 decoding="async"
               />
@@ -330,31 +335,45 @@
         </div>
       </section>
 
-      <!-- band 4: deep plum paranakade, weligama location anchor -->
+      <!-- band 4: deep plum paranakade, weligama arrival summary & google maps preview -->
       <section class="band band--plum reveal" aria-labelledby="location-heading">
         <div class="container">
-          <div class="editorial-spread">
+          <div class="location-spread">
             <div class="stack-md">
               <p class="eyebrow">Paranakade · Weligama</p>
-              <h2 id="location-heading">Simple Arrival Along Sri Lanka’s Southern Shore</h2>
+              <h2 id="location-heading">Getting Here</h2>
               <p>
-                Located directly on New Galle Road in Paranakade, Weligama (81700), Livi &amp; Villi
-                makes arriving from Colombo Airport or Galle effortless while placing Weligama Bay,
-                Ahangama, Mirissa, and Galle Fort within easy coastal drives.
+                No. 155, New Galle Road, Paranakade, Weligama 81700 — roughly 2.5 hours from
+                Colombo Airport via the Southern Expressway, placing Sri Lanka’s southern bays
+                within easy coastal drives.
               </p>
 
-              <figure class="editorial-figure">
-                <div class="editorial-figure__frame">
-                  <img
-                    src="./images/hotel/street-entrance-facade.webp"
-                    alt="Street-side view of Livi &amp; Villi Hotel concrete garden wall, gate, and upper teak balcony"
-                    width="1200"
-                    height="900"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-              </figure>
+              <ul class="hairline-list location-bearings">
+                <li>
+                  <div class="place-row__head">
+                    <h3>Weligama Bay &amp; Station</h3>
+                    <span class="place-row__tag">In Weligama</span>
+                  </div>
+                </li>
+                <li>
+                  <div class="place-row__head">
+                    <h3>Midigama &amp; Ahangama</h3>
+                    <span class="place-row__tag">Short Drive West</span>
+                  </div>
+                </li>
+                <li>
+                  <div class="place-row__head">
+                    <h3>Mirissa</h3>
+                    <span class="place-row__tag">Short Drive East</span>
+                  </div>
+                </li>
+                <li>
+                  <div class="place-row__head">
+                    <h3>Galle Dutch Fort</h3>
+                    <span class="place-row__tag">Scenic Coastal Drive</span>
+                  </div>
+                </li>
+              </ul>
 
               <div class="action-group">
                 <a
@@ -367,54 +386,22 @@
                   <span aria-hidden="true">↗</span>
                 </a>
                 <a class="text-link" href="./weligama.html">
-                  <span>Full Arrival &amp; Weligama Guide</span>
+                  <span>Full Arrival Guide</span>
                   <span aria-hidden="true">→</span>
                 </a>
               </div>
             </div>
 
-            <ul class="hairline-list">
-              <li>
-                <div class="place-row__head">
-                  <h3>Weligama Bay Beach</h3>
-                  <span class="place-row__tag">In Weligama</span>
-                </div>
-                <p class="place-row__desc">
-                  Sweeping sandy coastline known across Sri Lanka for gentle beginner surf waves,
-                  early morning walks, and relaxed seaside cafés.
-                </p>
-              </li>
-              <li>
-                <div class="place-row__head">
-                  <h3>Midigama &amp; Ahangama</h3>
-                  <span class="place-row__tag">Short Drive West</span>
-                </div>
-                <p class="place-row__desc">
-                  Classic southern reef breaks, palm-lined coves, and calm independent coffee spots
-                  along the coastal road.
-                </p>
-              </li>
-              <li>
-                <div class="place-row__head">
-                  <h3>Mirissa</h3>
-                  <span class="place-row__tag">Short Drive East</span>
-                </div>
-                <p class="place-row__desc">
-                  Sheltered swimming bays, Coconut Tree Hill headland, sunset dining by the water,
-                  and seasonal marine excursions.
-                </p>
-              </li>
-              <li>
-                <div class="place-row__head">
-                  <h3>Galle Dutch Fort</h3>
-                  <span class="place-row__tag">Scenic Coastal Drive</span>
-                </div>
-                <p class="place-row__desc">
-                  UNESCO-listed 17th-century ramparts, quiet cobbled lanes, and ocean walls ideal
-                  for an unhurried afternoon visit.
-                </p>
-              </li>
-            </ul>
+            <div class="location-map">
+              <iframe
+                class="location-map__frame"
+                title="Google Maps location for Livi &amp; Villi Hotel, No. 155, New Galle Road, Paranakade, Weligama"
+                src="https://www.google.com/maps?q=Livi+%26+Villi+Hotel,+No.+155,+New+Galle+Road,+Paranakade,+Weligama&amp;ll=5.9715793,80.4264067&amp;z=16&amp;output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen
+              ></iframe>
+            </div>
           </div>
         </div>
       </section>
