@@ -6,7 +6,6 @@ import {
   buildInquiryMessage,
   buildMailtoInquiryUrl,
   buildWhatsAppInquiryUrl,
-  generateInquiryRef,
   toIsoDate,
   validateStayDates,
 } from './hotel-data.js';
@@ -536,7 +535,7 @@ function initGalleryPage() {
 }
 
 /**
- * wires shared stay-date validation, reference generation, and live preview onto any inquiry form
+ * wires shared stay-date validation and live preview onto any inquiry form
  * @param {HTMLFormElement} form
  */
 function bindInquiryForm(form) {
@@ -555,9 +554,6 @@ function bindInquiryForm(form) {
   const noteEl =
     form.querySelector('[data-inquiry-note]') ||
     form.querySelector('#concierge-note');
-  const refCodeEl =
-    form.querySelector('[data-inquiry-ref]') ||
-    form.querySelector('#concierge-ref-code');
   const nightsEl =
     form.querySelector('[data-inquiry-nights]') ||
     form.querySelector('#concierge-nights');
@@ -581,8 +577,6 @@ function bindInquiryForm(form) {
     return null;
   }
 
-  let activeRef = generateInquiryRef();
-
   const today = toIsoDate(new Date());
   checkInEl.min = today;
   checkInEl.value = addDays(today, 2);
@@ -595,16 +589,11 @@ function bindInquiryForm(form) {
     guests: guestsEl.value,
     room: roomEl.value,
     note: noteEl.value,
-    referenceId: activeRef,
   });
 
   const syncPreview = () => {
     const input = readInput();
     const validation = validateStayDates(input.checkIn, input.checkOut);
-
-    if (refCodeEl) {
-      refCodeEl.textContent = activeRef;
-    }
 
     if (nightsEl) {
       nightsEl.textContent = validation.ok
@@ -675,11 +664,10 @@ function bindInquiryForm(form) {
 
   return {
     /**
-     * assigns a fresh inquiry reference and optionally selects a room option
+     * optionally selects a room option and refreshes the preview message
      * @param {string} [preselectedRoom]
      */
-    resetRef(preselectedRoom) {
-      activeRef = generateInquiryRef();
+    selectRoom(preselectedRoom) {
       if (preselectedRoom) {
         const match = Array.from(roomEl.options).find((opt) => opt.value === preselectedRoom);
         if (match) roomEl.value = match.value;
@@ -710,13 +698,13 @@ function initConciergeDialog() {
   let lastTrigger = null;
 
   /**
-   * opens the concierge overlay with a fresh standardized inquiry reference
+   * opens the concierge overlay with an optional preselected room
    * @param {string} [preselectedRoom]
    * @param {HTMLElement | null} [trigger]
    */
   const openConcierge = (preselectedRoom, trigger = null) => {
     lastTrigger = trigger;
-    formController.resetRef(preselectedRoom);
+    formController.selectRoom(preselectedRoom);
     dialog.showModal();
   };
 

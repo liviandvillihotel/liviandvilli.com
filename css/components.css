@@ -769,23 +769,6 @@
     }
   }
 
-  .concierge__ref-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-    padding: 0.65rem 0.85rem;
-    background-color: var(--color-paper);
-    border: 1px solid var(--line-subtle);
-    font-size: 0.76rem;
-  }
-
-  .concierge__ref-code {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-weight: 600;
-    color: var(--color-plum);
-  }
-
   .concierge__preview {
     padding: 0.85rem;
     background-color: var(--color-paper);

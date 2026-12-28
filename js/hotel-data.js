@@ -1,5 +1,5 @@
 // @ts-check
-// strongly typed hotel facts and standardized booking inquiry helpers (zero runtime dependencies)
+// strongly typed hotel facts and simple direct whatsapp/email inquiry helpers (zero runtime dependencies)
 // never store passwords, private api keys, or personal guest data in this public file
 
 /**
@@ -25,7 +25,6 @@
  * @property {string} guests
  * @property {string} room
  * @property {string} [note]
- * @property {string} [referenceId]
  */
 
 /**
@@ -38,7 +37,6 @@
 export const HOTEL = Object.freeze({
   name: 'Livi & Villi Hotel',
   shortName: 'Livi & Villi',
-  refPrefix: 'LV-I',
   domain: 'https://liviandvilli.com',
   address: Object.freeze({
     street: 'No. 155, New Galle Road, Paranakade',
@@ -169,33 +167,11 @@ export function validateStayDates(checkIn, checkOut) {
 }
 
 /**
- * generates standardized inquiry reference: LV-I-YYYY-MM-DD-XXX
- * uses Web Crypto when available so the 3-digit numeric suffix is unpredictable
- * @param {Date} [now]
- * @returns {string}
- */
-export function generateInquiryRef(now = new Date()) {
-  const datePart = toIsoDate(now);
-  let suffixNum = 100;
-
-  if (typeof globalThis.crypto !== 'undefined' && typeof globalThis.crypto.getRandomValues === 'function') {
-    const buf = new Uint16Array(1);
-    globalThis.crypto.getRandomValues(buf);
-    suffixNum = 100 + (buf[0] % 900);
-  } else {
-    suffixNum = 100 + (Math.floor(Math.random() * 900) % 900);
-  }
-
-  return `${HOTEL.refPrefix}-${datePart}-${String(suffixNum)}`;
-}
-
-/**
- * composes the standardized hospitality inquiry text shared across whatsapp and email
+ * composes the direct hospitality inquiry text shared across whatsapp and email
  * @param {InquiryInput} input
- * @returns {{ referenceId: string, body: string, subject: string }}
+ * @returns {{ body: string, subject: string }}
  */
 export function buildInquiryMessage(input) {
-  const referenceId = sanitizeText(input.referenceId, 32) || generateInquiryRef();
   const room = sanitizeText(input.room, 80) || 'Any Available Room';
   const guests = sanitizeText(input.guests, 40) || '2 Guests';
   const note = sanitizeText(input.note, 280);
@@ -204,7 +180,6 @@ export function buildInquiryMessage(input) {
 
   const lines = [
     `Hello ${HOTEL.name},`,
-    `Inquiry Ref: ${referenceId}`,
     '',
     `• Room: ${room}`,
     `• Check-in: ${formatDisplayDate(input.checkIn)}`,
@@ -219,14 +194,13 @@ export function buildInquiryMessage(input) {
   lines.push('', 'Could you please confirm availability and rates? Thank you.');
 
   return {
-    referenceId,
-    subject: `Stay Inquiry ${referenceId} — ${HOTEL.name}`,
+    subject: `Stay Inquiry — ${HOTEL.name}`,
     body: lines.join('\n'),
   };
 }
 
 /**
- * returns a safe https://wa.me/ url pre-filled with a standardized inquiry
+ * returns a safe https://wa.me/ url pre-filled with a direct stay inquiry
  * @param {InquiryInput} input
  * @returns {string}
  */
@@ -236,7 +210,7 @@ export function buildWhatsAppInquiryUrl(input) {
 }
 
 /**
- * returns a safe mailto: url pre-filled with the exact same standardized inquiry
+ * returns a safe mailto: url pre-filled with the exact same direct stay inquiry
  * @param {InquiryInput} input
  * @returns {string}
  */
