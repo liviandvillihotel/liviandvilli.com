@@ -535,38 +535,53 @@ function initGalleryPage() {
   });
 }
 
-/** manages the native <dialog> cross-platform concierge (right drawer on desktop, bottom sheet on mobile) */
-function initConciergeDialog() {
-  const dialog = document.getElementById('concierge-dialog');
-  const closeBtn = document.getElementById('concierge-close');
-  const form = document.getElementById('concierge-form');
-  const checkInEl = document.getElementById('concierge-checkin');
-  const checkOutEl = document.getElementById('concierge-checkout');
-  const guestsEl = document.getElementById('concierge-guests');
-  const roomEl = document.getElementById('concierge-room');
-  const noteEl = document.getElementById('concierge-note');
-  const refCodeEl = document.getElementById('concierge-ref-code');
-  const nightsEl = document.getElementById('concierge-nights');
-  const previewEl = document.getElementById('concierge-preview');
-  const errorEl = document.getElementById('concierge-error');
-  const emailBtn = document.getElementById('concierge-email-btn');
+/**
+ * wires shared stay-date validation, reference generation, and live preview onto any inquiry form
+ * @param {HTMLFormElement} form
+ */
+function bindInquiryForm(form) {
+  const checkInEl =
+    form.querySelector('[data-inquiry-checkin]') ||
+    form.querySelector('#concierge-checkin');
+  const checkOutEl =
+    form.querySelector('[data-inquiry-checkout]') ||
+    form.querySelector('#concierge-checkout');
+  const guestsEl =
+    form.querySelector('[data-inquiry-guests]') ||
+    form.querySelector('#concierge-guests');
+  const roomEl =
+    form.querySelector('[data-inquiry-room]') ||
+    form.querySelector('#concierge-room');
+  const noteEl =
+    form.querySelector('[data-inquiry-note]') ||
+    form.querySelector('#concierge-note');
+  const refCodeEl =
+    form.querySelector('[data-inquiry-ref]') ||
+    form.querySelector('#concierge-ref-code');
+  const nightsEl =
+    form.querySelector('[data-inquiry-nights]') ||
+    form.querySelector('#concierge-nights');
+  const previewEl =
+    form.querySelector('[data-inquiry-preview]') ||
+    form.querySelector('#concierge-preview');
+  const errorEl =
+    form.querySelector('[data-inquiry-error]') ||
+    form.querySelector('#concierge-error');
+  const emailBtn =
+    form.querySelector('[data-inquiry-email]') ||
+    form.querySelector('#concierge-email-btn');
 
   if (
-    !(dialog instanceof HTMLDialogElement) ||
-    !(closeBtn instanceof HTMLButtonElement) ||
-    !(form instanceof HTMLFormElement) ||
     !(checkInEl instanceof HTMLInputElement) ||
     !(checkOutEl instanceof HTMLInputElement) ||
     !(guestsEl instanceof HTMLSelectElement) ||
     !(roomEl instanceof HTMLSelectElement) ||
     !(noteEl instanceof HTMLTextAreaElement)
   ) {
-    return;
+    return null;
   }
 
   let activeRef = generateInquiryRef();
-  /** @type {HTMLElement | null} */
-  let lastTrigger = null;
 
   const today = toIsoDate(new Date());
   checkInEl.min = today;
@@ -601,7 +616,7 @@ function initConciergeDialog() {
       previewEl.textContent = buildInquiryMessage(input).body;
     }
 
-    if (errorEl && validation.ok) {
+    if (errorEl instanceof HTMLElement && validation.ok) {
       errorEl.hidden = true;
       errorEl.textContent = '';
     }
@@ -623,52 +638,13 @@ function initConciergeDialog() {
     el.addEventListener('change', syncPreview);
   });
 
-  /**
-   * opens the concierge overlay with a fresh standardized inquiry reference
-   * @param {string} [preselectedRoom]
-   * @param {HTMLElement | null} [trigger]
-   */
-  const openConcierge = (preselectedRoom, trigger = null) => {
-    lastTrigger = trigger;
-    activeRef = generateInquiryRef();
-
-    if (preselectedRoom) {
-      const match = Array.from(roomEl.options).find((opt) => opt.value === preselectedRoom);
-      if (match) roomEl.value = match.value;
-    }
-
-    syncPreview();
-    dialog.showModal();
-  };
-
-  document.querySelectorAll('[data-open-concierge]').forEach((node) => {
-    if (!(node instanceof HTMLElement)) return;
-    node.addEventListener('click', () => {
-      openConcierge(node.dataset.openConcierge || undefined, node);
-    });
-  });
-
-  closeBtn.addEventListener('click', () => {
-    dialog.close();
-  });
-
-  dialog.addEventListener('close', () => {
-    lastTrigger?.focus();
-  });
-
-  dialog.addEventListener('click', (event) => {
-    if (event.target === dialog) {
-      dialog.close();
-    }
-  });
-
   /** @param {'whatsapp' | 'email'} channel */
   const submitInquiry = (channel) => {
     const input = readInput();
     const validation = validateStayDates(input.checkIn, input.checkOut);
 
     if (!validation.ok) {
-      if (errorEl) {
+      if (errorEl instanceof HTMLElement) {
         errorEl.textContent = validation.error || 'Please verify your dates.';
         errorEl.hidden = false;
       }
@@ -696,6 +672,83 @@ function initConciergeDialog() {
   }
 
   syncPreview();
+
+  return {
+    /**
+     * assigns a fresh inquiry reference and optionally selects a room option
+     * @param {string} [preselectedRoom]
+     */
+    resetRef(preselectedRoom) {
+      activeRef = generateInquiryRef();
+      if (preselectedRoom) {
+        const match = Array.from(roomEl.options).find((opt) => opt.value === preselectedRoom);
+        if (match) roomEl.value = match.value;
+      }
+      syncPreview();
+    },
+  };
+}
+
+/** manages the native <dialog> cross-platform concierge (right drawer on desktop, bottom sheet on mobile) */
+function initConciergeDialog() {
+  const dialog = document.getElementById('concierge-dialog');
+  const closeBtn = document.getElementById('concierge-close');
+  const form = document.getElementById('concierge-form');
+
+  if (
+    !(dialog instanceof HTMLDialogElement) ||
+    !(closeBtn instanceof HTMLButtonElement) ||
+    !(form instanceof HTMLFormElement)
+  ) {
+    return;
+  }
+
+  const formController = bindInquiryForm(form);
+  if (!formController) return;
+
+  /** @type {HTMLElement | null} */
+  let lastTrigger = null;
+
+  /**
+   * opens the concierge overlay with a fresh standardized inquiry reference
+   * @param {string} [preselectedRoom]
+   * @param {HTMLElement | null} [trigger]
+   */
+  const openConcierge = (preselectedRoom, trigger = null) => {
+    lastTrigger = trigger;
+    formController.resetRef(preselectedRoom);
+    dialog.showModal();
+  };
+
+  document.querySelectorAll('[data-open-concierge]').forEach((node) => {
+    if (!(node instanceof HTMLElement)) return;
+    node.addEventListener('click', () => {
+      openConcierge(node.dataset.openConcierge || undefined, node);
+    });
+  });
+
+  closeBtn.addEventListener('click', () => {
+    dialog.close();
+  });
+
+  dialog.addEventListener('close', () => {
+    lastTrigger?.focus();
+  });
+
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) {
+      dialog.close();
+    }
+  });
+}
+
+/** binds inline stay inquiry forms outside the concierge dialog */
+function initInlineInquiryForms() {
+  document.querySelectorAll('[data-inquiry-form]').forEach((node) => {
+    if (!(node instanceof HTMLFormElement)) return;
+    if (node.closest('#concierge-dialog')) return;
+    bindInquiryForm(node);
+  });
 }
 
 /** progressively reveals sections as the guest scrolls without hiding content if js fails */
@@ -745,5 +798,6 @@ initMobileNavDialog();
 initHouseGallery();
 initGalleryPage();
 initConciergeDialog();
+initInlineInquiryForms();
 initScrollReveal();
 initCurrentYear();

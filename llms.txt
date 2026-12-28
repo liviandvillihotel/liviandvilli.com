@@ -24,7 +24,8 @@
 - Website: https://liviandvilli.com
 - Gallery Page: https://liviandvilli.com/gallery.html
 - Accommodation Page: https://liviandvilli.com/accommodation.html
-- Arrival Guide & FAQs: https://liviandvilli.com/weligama.html
+- Arrival Guide: https://liviandvilli.com/weligama.html
+- Contact & FAQs: https://liviandvilli.com/contact.html
 - WhatsApp Business & Phone: +94 77 146 6445 (https://wa.me/94771466445)
 - Email: hello@liviandvilli.com
 - Inquiry Reference Format: LV-I-YYYY-MM-DD-XXX (standardized inquiries generated on the website for WhatsApp or email)
