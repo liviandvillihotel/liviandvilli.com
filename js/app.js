@@ -49,35 +49,73 @@ function initAdaptiveHeader() {
   window.addEventListener('resize', onScroll, { passive: true });
 }
 
-/** supports click, keyboard escape, and outside-click closing on the desktop guest rooms dropdown */
-function initRoomsDropdown() {
-  const dropdown = document.querySelector('[data-nav-dropdown]');
-  if (!(dropdown instanceof HTMLElement)) return;
+/** keeps desktop and mobile active nav links bolded cleanly across pages and in-page hashes */
+function initActiveNavState() {
+  const containers = Array.from(
+    document.querySelectorAll('.site-nav, .mobile-nav__list')
+  );
+  if (containers.length === 0) return;
 
-  const trigger = dropdown.querySelector('[data-nav-dropdown-trigger]');
-  if (!(trigger instanceof HTMLButtonElement)) return;
-
-  /** @param {boolean} open */
-  const setOpen = (open) => {
-    dropdown.dataset.open = String(open);
-    trigger.setAttribute('aria-expanded', String(open));
+  /** @param {string} rawPath */
+  const pageName = (rawPath) => {
+    const last = rawPath.split('/').pop() || '';
+    return last === '' ? 'index.html' : last;
   };
 
-  trigger.addEventListener('click', () => {
-    setOpen(dropdown.dataset.open !== 'true');
-  });
+  const syncActiveNav = () => {
+    const currentPage = pageName(window.location.pathname);
+    const currentHash = window.location.hash;
 
-  document.addEventListener('click', (event) => {
-    if (event.target instanceof Node && !dropdown.contains(event.target)) {
-      setOpen(false);
-    }
-  });
+    containers.forEach((container) => {
+      const links = Array.from(container.querySelectorAll('a[href]')).filter(
+        /** @returns {el is HTMLAnchorElement} */
+        (el) => el instanceof HTMLAnchorElement
+      );
 
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && dropdown.dataset.open === 'true') {
-      setOpen(false);
-      trigger.focus();
-    }
+      /** @type {HTMLAnchorElement | null} */
+      let hashMatch = null;
+      /** @type {HTMLAnchorElement | null} */
+      let pageMatch = null;
+
+      for (const link of links) {
+        let resolved;
+        try {
+          resolved = new URL(link.getAttribute('href') || '', window.location.href);
+        } catch {
+          continue;
+        }
+        const linkPage = pageName(resolved.pathname);
+        if (linkPage !== currentPage) continue;
+
+        if (currentHash && resolved.hash === currentHash) {
+          hashMatch = link;
+        } else if (!resolved.hash) {
+          pageMatch = link;
+        }
+      }
+
+      const active = hashMatch || pageMatch;
+      links.forEach((link) => {
+        if (link === active) {
+          link.setAttribute('aria-current', 'page');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      });
+    });
+  };
+
+  syncActiveNav();
+  window.addEventListener('hashchange', syncActiveNav);
+
+  // handle clicks on same-page links (e.g. clicking Gallery or Contact again or Home with a hash)
+  containers.forEach((container) => {
+    container.querySelectorAll('a[href]').forEach((el) => {
+      if (!(el instanceof HTMLAnchorElement)) return;
+      el.addEventListener('click', () => {
+        window.requestAnimationFrame(syncActiveNav);
+      });
+    });
   });
 }
 
@@ -545,7 +583,7 @@ function initCurrentYear() {
 }
 
 initAdaptiveHeader();
-initRoomsDropdown();
+initActiveNavState();
 initMobileNavDialog();
 initHouseGallery();
 initConciergeDialog();

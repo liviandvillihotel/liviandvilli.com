@@ -149,39 +149,7 @@
           <nav class="site-nav" aria-label="Primary navigation">
             <a class="site-nav__link" href="./index.html">Home</a>
             <a class="site-nav__link" href="./index.html#house-slideshow">Gallery</a>
-
-            <div class="nav-dropdown" data-nav-dropdown data-open="false">
-              <button
-                type="button"
-                class="nav-dropdown__trigger"
-                data-nav-dropdown-trigger
-                aria-expanded="false"
-                aria-controls="rooms-dropdown-menu"
-              >
-                <span>Accommodation</span>
-                <span class="nav-dropdown__chevron" aria-hidden="true">▾</span>
-              </button>
-
-              <div id="rooms-dropdown-menu" class="nav-dropdown__menu" role="menu">
-                <a class="nav-dropdown__item" href="./rooms.html#room-1" role="menuitem">
-                  <span>Guest Room One</span>
-                  <span class="nav-dropdown__status nav-dropdown__status--open">Available</span>
-                </a>
-                <a class="nav-dropdown__item" href="./rooms.html#room-2" role="menuitem">
-                  <span>Guest Room Two</span>
-                  <span class="nav-dropdown__status">Opening Soon</span>
-                </a>
-                <a class="nav-dropdown__item" href="./rooms.html#room-3" role="menuitem">
-                  <span>Guest Room Three</span>
-                  <span class="nav-dropdown__status">Opening Soon</span>
-                </a>
-                <a class="nav-dropdown__item" href="./rooms.html" role="menuitem">
-                  <span>All Rooms Overview</span>
-                  <span class="nav-dropdown__status">→</span>
-                </a>
-              </div>
-            </div>
-
+            <a class="site-nav__link" href="./rooms.html">Accommodation</a>
             <a class="site-nav__link" href="./weligama.html" aria-current="page">Getting Here</a>
             <a class="site-nav__link" href="./weligama.html#contact">Contact</a>
           </nav>
@@ -600,30 +568,12 @@
               </a>
             </li>
             <li>
-              <details>
-                <summary class="mobile-nav__summary">
-                  <span><span class="mobile-nav__num">03</span>Accommodation</span>
-                  <span aria-hidden="true">▾</span>
-                </summary>
-                <div class="mobile-nav__sublist">
-                  <a href="./rooms.html#room-1">
-                    <span>Guest Room One</span>
-                    <span class="status-tag status-tag--available">Available</span>
-                  </a>
-                  <a href="./rooms.html#room-2">
-                    <span>Guest Room Two</span>
-                    <span>Opening Soon</span>
-                  </a>
-                  <a href="./rooms.html#room-3">
-                    <span>Guest Room Three</span>
-                    <span>Opening Soon</span>
-                  </a>
-                  <a href="./rooms.html">All Rooms Overview →</a>
-                </div>
-              </details>
+              <a class="mobile-nav__link" href="./rooms.html">
+                <span><span class="mobile-nav__num">03</span>Accommodation</span>
+              </a>
             </li>
             <li>
-              <a class="mobile-nav__link" href="./weligama.html">
+              <a class="mobile-nav__link" href="./weligama.html" aria-current="page">
                 <span><span class="mobile-nav__num">04</span>Getting Here</span>
               </a>
             </li>
