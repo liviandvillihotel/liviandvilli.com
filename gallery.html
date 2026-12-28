@@ -129,52 +129,15 @@
         <div class="container">
           <div class="gallery-page-head">
             <h1 id="gallery-heading">Explore Livi &amp; Villi</h1>
-            <button
-              type="button"
-              class="text-link"
-              data-open-concierge="Guest Room One"
-            >
-              Check Availability
-            </button>
-
-            <div class="gallery-view-switch" role="group" aria-label="Gallery layout">
-              <button
-                type="button"
-                class="gallery-view-btn"
-                data-gallery-view="grid"
-                aria-pressed="true"
-              >
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
-                  <rect x="1.5" y="1.5" width="5" height="5" />
-                  <rect x="9.5" y="1.5" width="5" height="5" />
-                  <rect x="1.5" y="9.5" width="5" height="5" />
-                  <rect x="9.5" y="9.5" width="5" height="5" />
-                </svg>
-                <span>Grid</span>
-              </button>
-              <button
-                type="button"
-                class="gallery-view-btn"
-                data-gallery-view="single"
-                aria-pressed="false"
-              >
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
-                  <rect x="1.5" y="1.5" width="13" height="13" />
-                </svg>
-                <span>Single</span>
-              </button>
-            </div>
           </div>
 
-          <div id="gallery-grid" class="gallery-grid" data-view="grid">
+          <div id="gallery-grid" class="gallery-grid">
             <button
               type="button"
-              class="gallery-tile gallery-tile--landscape"
+              class="gallery-tile gallery-tile--square"
               data-gallery-index="0"
               data-full-src="./images/hotel/daytime-balcony-facade.webp"
-              data-title="Timber Balcony &amp; Amber Pendants"
-              data-caption="Clean modern Sri Lankan concrete softened by warm teak woodwork, glass railings, and bamboo."
-              aria-label="Open photograph 1 of 8: Timber Balcony and Amber Pendants"
+              aria-label="Open photograph 1 of 11"
             >
               <img
                 src="./images/hotel/daytime-balcony-facade.webp"
@@ -190,9 +153,7 @@
               class="gallery-tile gallery-tile--portrait"
               data-gallery-index="1"
               data-full-src="./images/hotel/interior-staircase-landing.webp"
-              data-title="Terrazzo Staircase &amp; Reading Landing"
-              data-caption="Exposed stone stairs, a timber bookcase nook, and tall teak French doors opening to the upper balcony."
-              aria-label="Open photograph 2 of 8: Terrazzo Staircase and Reading Landing"
+              aria-label="Open photograph 2 of 11"
             >
               <img
                 src="./images/hotel/interior-staircase-landing.webp"
@@ -207,16 +168,31 @@
               type="button"
               class="gallery-tile gallery-tile--landscape"
               data-gallery-index="2"
+              data-full-src="./images/hotel/evening-veranda-hero.webp"
+              aria-label="Open photograph 3 of 11"
+            >
+              <img
+                src="./images/hotel/evening-veranda-hero.webp"
+                alt="Evening lantern glow across the veranda and upper teak balcony of Livi &amp; Villi Hotel"
+                width="1280"
+                height="820"
+                decoding="async"
+              />
+            </button>
+
+            <button
+              type="button"
+              class="gallery-tile gallery-tile--landscape"
+              data-gallery-index="3"
               data-full-src="./images/hotel/bamboo-courtyard-pathway.webp"
-              data-title="Bamboo Courtyard &amp; Veranda Seating"
-              data-caption="Gravel walkways, bamboo privacy screening, and shaded tables on the ground-floor terrace."
-              aria-label="Open photograph 3 of 8: Bamboo Courtyard and Veranda Seating"
+              aria-label="Open photograph 4 of 11"
             >
               <img
                 src="./images/hotel/bamboo-courtyard-pathway.webp"
                 alt="Gravel garden pathway, bamboo privacy screen, and shaded ground-floor veranda seating"
                 width="1200"
                 height="900"
+                loading="lazy"
                 decoding="async"
               />
             </button>
@@ -224,11 +200,9 @@
             <button
               type="button"
               class="gallery-tile gallery-tile--square"
-              data-gallery-index="3"
+              data-gallery-index="4"
               data-full-src="./images/hotel/morning-garden-balcony.webp"
-              data-title="Shaded Tropical Foliage"
-              data-caption="Broad coastal leaves beside the garden wall keep the lower veranda naturally cool."
-              aria-label="Open photograph 4 of 8: Shaded Tropical Foliage"
+              aria-label="Open photograph 5 of 11"
             >
               <img
                 src="./images/hotel/morning-garden-balcony.webp"
@@ -243,11 +217,9 @@
             <button
               type="button"
               class="gallery-tile gallery-tile--portrait"
-              data-gallery-index="4"
+              data-gallery-index="5"
               data-full-src="./images/hotel/evening-bamboo-terrace.webp"
-              data-title="Lantern-Lit Veranda After Dusk"
-              data-caption="Warm woven pendant lanterns and sheer veranda curtains glowing quietly behind bamboo."
-              aria-label="Open photograph 5 of 8: Lantern-Lit Veranda After Dusk"
+              aria-label="Open photograph 6 of 11"
             >
               <img
                 src="./images/hotel/evening-bamboo-terrace.webp"
@@ -261,31 +233,11 @@
 
             <button
               type="button"
-              class="gallery-tile gallery-tile--landscape"
-              data-gallery-index="5"
-              data-full-src="./images/hotel/evening-veranda-hero.webp"
-              data-title="Evening Veranda &amp; Upper Balcony"
-              data-caption="Warm amber glow across the veranda and teak balcony doors after sunset in Weligama."
-              aria-label="Open photograph 6 of 8: Evening Veranda and Upper Balcony"
-            >
-              <img
-                src="./images/hotel/evening-veranda-hero.webp"
-                alt="Evening lantern glow across the veranda and upper teak balcony of Livi &amp; Villi Hotel"
-                width="1280"
-                height="820"
-                loading="lazy"
-                decoding="async"
-              />
-            </button>
-
-            <button
-              type="button"
               class="gallery-tile gallery-tile--portrait"
               data-gallery-index="6"
               data-full-src="./images/hotel/upper-teak-corridor.webp"
-              data-title="Solid Teak Doors &amp; Sunlit Passage"
-              data-caption="Quiet upstairs corridor leading directly from the reading landing to the three private guest rooms."
-              aria-label="Open photograph 7 of 8: Solid Teak Doors and Sunlit Passage"
+              aria-label="Open photograph 7 of 11"
+              hidden
             >
               <img
                 src="./images/hotel/upper-teak-corridor.webp"
@@ -302,9 +254,8 @@
               class="gallery-tile gallery-tile--landscape"
               data-gallery-index="7"
               data-full-src="./images/hotel/street-entrance-facade.webp"
-              data-title="Garden Wall &amp; Street Arrival"
-              data-caption="Concrete privacy wall, dark slatted gate, and upper teak balcony at No. 155, New Galle Road."
-              aria-label="Open photograph 8 of 8: Garden Wall and Street Arrival"
+              aria-label="Open photograph 8 of 11"
+              hidden
             >
               <img
                 src="./images/hotel/street-entrance-facade.webp"
@@ -314,6 +265,66 @@
                 loading="lazy"
                 decoding="async"
               />
+            </button>
+
+            <button
+              type="button"
+              class="gallery-tile gallery-tile--square"
+              data-gallery-index="8"
+              data-full-src="./images/hotel/tropical-balcony-fronds.webp"
+              aria-label="Open photograph 9 of 11"
+              hidden
+            >
+              <img
+                src="./images/hotel/tropical-balcony-fronds.webp"
+                alt="Teak upper balcony and ground veranda framed behind bright green banana leaves"
+                width="960"
+                height="1200"
+                loading="lazy"
+                decoding="async"
+              />
+            </button>
+
+            <button
+              type="button"
+              class="gallery-tile gallery-tile--portrait"
+              data-gallery-index="9"
+              data-full-src="./images/hotel/evening-garden-approach.webp"
+              aria-label="Open photograph 10 of 11"
+              hidden
+            >
+              <img
+                src="./images/hotel/evening-garden-approach.webp"
+                alt="Evening garden walkway framed by tropical foliage looking toward the softly lit house"
+                width="960"
+                height="1200"
+                loading="lazy"
+                decoding="async"
+              />
+            </button>
+
+            <button
+              type="button"
+              class="gallery-tile gallery-tile--landscape"
+              data-gallery-index="10"
+              data-full-src="./images/hotel/house-number-entrance.webp"
+              aria-label="Open photograph 11 of 11"
+              hidden
+            >
+              <img
+                src="./images/hotel/house-number-entrance.webp"
+                alt="No. 155 Livi &amp; Villi House entrance plaque, red letterbox, slatted gate, and upper balcony"
+                width="1200"
+                height="900"
+                loading="lazy"
+                decoding="async"
+              />
+            </button>
+          </div>
+
+          <div class="gallery-load-more">
+            <button type="button" id="gallery-load-more" class="text-link" data-batch-size="10">
+              Load 5 more
             </button>
           </div>
         </div>
@@ -559,22 +570,19 @@
       </form>
     </dialog>
 
-    <!-- native <dialog> full-size photo viewer with left/right navigation (gallery page only) -->
-    <dialog id="photo-lightbox" class="lightbox-dialog" aria-labelledby="lightbox-title">
-      <div class="lightbox__header">
-        <div>
-          <p id="lightbox-counter" class="lightbox__counter">01 / 08</p>
-          <h2 id="lightbox-title" class="lightbox__title">Livi &amp; Villi House</h2>
-        </div>
-        <button
-          type="button"
-          id="lightbox-close"
-          class="mobile-nav__close"
-          aria-label="Close photograph viewer"
-        >
-          ✕
-        </button>
-      </div>
+    <!-- pure full-screen photo viewer (zero captions, counters, or tags — matching amangalla) -->
+    <dialog id="photo-lightbox" class="lightbox-dialog" aria-label="Photograph viewer">
+      <button type="button" id="lightbox-close" class="lightbox__close" aria-label="Close photograph">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+
+      <button type="button" id="lightbox-prev" class="lightbox__arrow lightbox__arrow--prev" aria-label="Previous photograph">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7" />
+        </svg>
+      </button>
 
       <div class="lightbox__stage">
         <img
@@ -585,17 +593,11 @@
         />
       </div>
 
-      <div class="lightbox__footer">
-        <p id="lightbox-caption" class="lightbox__caption"></p>
-        <div class="lightbox__nav">
-          <button type="button" id="lightbox-prev" class="lightbox__btn" aria-label="Previous photograph">
-            ← Prev
-          </button>
-          <button type="button" id="lightbox-next" class="lightbox__btn" aria-label="Next photograph">
-            Next →
-          </button>
-        </div>
-      </div>
+      <button type="button" id="lightbox-next" class="lightbox__arrow lightbox__arrow--next" aria-label="Next photograph">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
     </dialog>
 
     <script type="module" src="./js/app.js"></script>

@@ -119,7 +119,7 @@ function initActiveNavState() {
   });
 }
 
-/** manages the full-screen native <dialog> mobile navigation overlay */
+/** manages the full-screen native <dialog> mobile navigation overlay with smooth open/close */
 function initMobileNavDialog() {
   const dialog = document.getElementById('mobile-nav-dialog');
   const openBtn = document.getElementById('mobile-menu-open');
@@ -133,35 +133,57 @@ function initMobileNavDialog() {
     return;
   }
 
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let closingTimer = 0;
+
+  const closeWithTransition = () => {
+    if (!dialog.open || dialog.dataset.closing === 'true') return;
+    if (reducedMotion) {
+      dialog.close();
+      return;
+    }
+    dialog.dataset.closing = 'true';
+    window.clearTimeout(closingTimer);
+    closingTimer = window.setTimeout(() => {
+      delete dialog.dataset.closing;
+      if (dialog.open) dialog.close();
+    }, 240);
+  };
+
   openBtn.addEventListener('click', () => {
+    window.clearTimeout(closingTimer);
+    delete dialog.dataset.closing;
     dialog.showModal();
     openBtn.setAttribute('aria-expanded', 'true');
   });
 
-  closeBtn.addEventListener('click', () => {
-    dialog.close();
+  closeBtn.addEventListener('click', closeWithTransition);
+
+  // close mobile menu smoothly when user selects an in-page hash link
+  dialog.querySelectorAll('a[href*="#"]').forEach((link) => {
+    link.addEventListener('click', closeWithTransition);
   });
 
-  // close mobile menu automatically when user selects an in-page hash link like #house
-  dialog.querySelectorAll('a[href*="#"]').forEach((link) => {
-    link.addEventListener('click', () => {
-      dialog.close();
-    });
+  dialog.addEventListener('cancel', (event) => {
+    event.preventDefault();
+    closeWithTransition();
   });
 
   dialog.addEventListener('close', () => {
+    window.clearTimeout(closingTimer);
+    delete dialog.dataset.closing;
     openBtn.setAttribute('aria-expanded', 'false');
     openBtn.focus();
   });
 
   dialog.addEventListener('click', (event) => {
     if (event.target === dialog) {
-      dialog.close();
+      closeWithTransition();
     }
   });
 }
 
-/** manages the amangalla-inspired calm mixed-aspect slideshow (zero arrows, zero popup modal) */
+/** manages the amangalla-inspired calm mixed-aspect slideshow with seamless circular looping */
 function initHouseGallery() {
   const root = document.getElementById('house-slideshow');
   const viewport = root?.querySelector('.aman-gallery__viewport');
@@ -186,8 +208,8 @@ function initHouseGallery() {
   const count = originalSlides.length;
   if (count === 0) return;
 
-  // clone edge slides before and after so left/right peeking slides always appear smoothly
-  const cloneCount = Math.min(3, count);
+  // clone a full viewport + peek buffer on both edges so end-to-start wraps never rewind or gap
+  const cloneCount = Math.min(5, count);
   for (let i = count - cloneCount; i < count; i++) {
     const clone = /** @type {HTMLElement} */ (originalSlides[i].cloneNode(true));
     clone.dataset.clone = 'before';
@@ -204,7 +226,9 @@ function initHouseGallery() {
     (el) => el instanceof HTMLElement
   );
 
-  let activeIndex = 0;
+  let domIndex = cloneCount;
+  let snapTimer = 0;
+  let pendingWrap = false;
 
   /** how many centered active photos sit fully opaque at the current viewport width */
   const getVisibleCount = () => {
@@ -213,38 +237,29 @@ function initHouseGallery() {
     return 1;
   };
 
-  /**
-   * scrolls the viewport so the active slice sits centered with left & right peeking slides
-   * uses viewport.scrollTo instead of inline transform so strict style-src 'self' csp holds
-   * @param {boolean} [instant]
-   */
-  const renderSlideshow = (instant = false) => {
+  /** @param {number} idx */
+  const realIndexOf = (idx) => (((idx - cloneCount) % count) + count) % count;
+
+  /** @param {number} idx */
+  const getTargetLeft = (idx) => {
     const visibleCount = getVisibleCount();
-    const firstActiveDomIdx = cloneCount + activeIndex;
-    const lastActiveDomIdx = firstActiveDomIdx + visibleCount - 1;
+    const firstEl = allSlides[idx];
+    const lastEl = allSlides[idx + visibleCount - 1] || firstEl;
+    if (!firstEl || !lastEl) return 0;
+    const groupCenter = (firstEl.offsetLeft + lastEl.offsetLeft + lastEl.offsetWidth) / 2;
+    return Math.round(Math.max(0, groupCenter - viewport.clientWidth / 2));
+  };
 
-    const firstEl = allSlides[firstActiveDomIdx];
-    const lastEl = allSlides[lastActiveDomIdx] || firstEl;
-    if (!firstEl || !lastEl) return;
-
-    const groupLeft = firstEl.offsetLeft;
-    const groupRight = lastEl.offsetLeft + lastEl.offsetWidth;
-    const groupCenter = (groupLeft + groupRight) / 2;
-    const targetLeft = Math.max(0, groupCenter - viewport.clientWidth / 2);
-
-    viewport.scrollTo({
-      left: Math.round(targetLeft),
-      behavior: instant ? 'instant' : 'smooth',
-    });
-
-    // only faded outer peeks act as slide controls; active center photos stay calm and non-interactive
-    allSlides.forEach((slide, idx) => {
-      if (idx < firstActiveDomIdx) {
+  /** @param {number} idx */
+  const updateRoles = (idx) => {
+    const lastActive = idx + getVisibleCount() - 1;
+    allSlides.forEach((slide, i) => {
+      if (i < idx) {
         slide.dataset.role = 'peek-prev';
         slide.setAttribute('role', 'button');
         slide.setAttribute('tabindex', '0');
         slide.setAttribute('aria-label', 'Previous slide');
-      } else if (idx > lastActiveDomIdx) {
+      } else if (i > lastActive) {
         slide.dataset.role = 'peek-next';
         slide.setAttribute('role', 'button');
         slide.setAttribute('tabindex', '0');
@@ -257,24 +272,59 @@ function initHouseGallery() {
       }
     });
 
-    segments.forEach((seg, idx) => {
-      seg.setAttribute('aria-current', idx === activeIndex ? 'true' : 'false');
+    const activeReal = realIndexOf(idx);
+    segments.forEach((seg, i) => {
+      seg.setAttribute('aria-current', i === activeReal ? 'true' : 'false');
     });
   };
 
-  /** @param {number} nextIndex */
-  const goTo = (nextIndex) => {
-    activeIndex = (nextIndex + count) % count;
-    renderSlideshow(false);
+  const clearSnap = () => {
+    window.clearTimeout(snapTimer);
+    pendingWrap = false;
   };
 
-  // clicking a faded outer peek glides left/right like amangalla; clicking an active photo does nothing
+  /** silently jumps from a cloned edge slide onto its pixel-identical real slide */
+  const commitWrap = () => {
+    if (!pendingWrap) return;
+    clearSnap();
+    const wrapped = cloneCount + realIndexOf(domIndex);
+    if (wrapped !== domIndex) {
+      domIndex = wrapped;
+      updateRoles(domIndex);
+      viewport.scrollTo({ left: getTargetLeft(domIndex), behavior: 'instant' });
+    }
+  };
+
+  /** @param {number} delta */
+  const step = (delta) => {
+    // if user clicks rapidly while a wrap snap is pending, normalize first so clones never run out
+    commitWrap();
+    domIndex += delta;
+    updateRoles(domIndex);
+    viewport.scrollTo({ left: getTargetLeft(domIndex), behavior: 'smooth' });
+
+    if (domIndex >= cloneCount + count || domIndex < cloneCount) {
+      pendingWrap = true;
+      viewport.addEventListener('scrollend', commitWrap, { once: true });
+      snapTimer = window.setTimeout(commitWrap, 480);
+    }
+  };
+
+  /** @param {number} targetReal */
+  const goToSegment = (targetReal) => {
+    clearSnap();
+    domIndex = cloneCount + (((targetReal % count) + count) % count);
+    updateRoles(domIndex);
+    viewport.scrollTo({ left: getTargetLeft(domIndex), behavior: 'smooth' });
+  };
+
+  // clicking a faded outer peek glides left/right seamlessly; clicking an active photo does nothing
   allSlides.forEach((slide) => {
     slide.addEventListener('click', () => {
       if (slide.dataset.role === 'peek-prev') {
-        goTo(activeIndex - 1);
+        step(-1);
       } else if (slide.dataset.role === 'peek-next') {
-        goTo(activeIndex + 1);
+        step(1);
       }
     });
 
@@ -282,17 +332,17 @@ function initHouseGallery() {
       if (event.key !== 'Enter' && event.key !== ' ') return;
       if (slide.dataset.role === 'peek-prev') {
         event.preventDefault();
-        goTo(activeIndex - 1);
+        step(-1);
       } else if (slide.dataset.role === 'peek-next') {
         event.preventDefault();
-        goTo(activeIndex + 1);
+        step(1);
       }
     });
   });
 
   segments.forEach((seg) => {
     seg.addEventListener('click', () => {
-      goTo(Number(seg.dataset.slideGoto || '0'));
+      goToSegment(Number(seg.dataset.slideGoto || '0'));
     });
   });
 
@@ -311,36 +361,30 @@ function initHouseGallery() {
       const endX = event.changedTouches[0]?.clientX ?? touchStartX;
       const delta = endX - touchStartX;
       if (Math.abs(delta) > 40) {
-        goTo(delta < 0 ? activeIndex + 1 : activeIndex - 1);
+        step(delta < 0 ? 1 : -1);
       }
     },
     { passive: true }
   );
 
-  window.addEventListener('resize', () => renderSlideshow(true));
+  window.addEventListener('resize', () => {
+    clearSnap();
+    domIndex = cloneCount + realIndexOf(domIndex);
+    updateRoles(domIndex);
+    viewport.scrollTo({ left: getTargetLeft(domIndex), behavior: 'instant' });
+  });
+
   // wait one frame so layout dimensions settle before centering
-  requestAnimationFrame(() => renderSlideshow(true));
+  requestAnimationFrame(() => {
+    updateRoles(domIndex);
+    viewport.scrollTo({ left: getTargetLeft(domIndex), behavior: 'instant' });
+  });
 }
 
-/** manages the dedicated gallery page grid/single toggle and calm full-view lightbox */
+/** manages the grid-only gallery page load-more pagination and pure amangalla-style photo viewer */
 function initGalleryPage() {
   const grid = document.getElementById('gallery-grid');
   if (!(grid instanceof HTMLElement)) return;
-
-  const viewButtons = Array.from(document.querySelectorAll('[data-gallery-view]')).filter(
-    /** @returns {el is HTMLButtonElement} */
-    (el) => el instanceof HTMLButtonElement
-  );
-
-  viewButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const nextView = btn.dataset.galleryView === 'single' ? 'single' : 'grid';
-      grid.dataset.view = nextView;
-      viewButtons.forEach((other) => {
-        other.setAttribute('aria-pressed', String(other === btn));
-      });
-    });
-  });
 
   const tiles = Array.from(grid.querySelectorAll('.gallery-tile')).filter(
     /** @returns {el is HTMLButtonElement} */
@@ -349,14 +393,39 @@ function initGalleryPage() {
   const count = tiles.length;
   if (count === 0) return;
 
+  const loadMoreBtn = document.getElementById('gallery-load-more');
+  const loadMoreWrap = loadMoreBtn?.parentElement;
+
+  const syncLoadMore = () => {
+    if (!(loadMoreBtn instanceof HTMLButtonElement)) return;
+    const remaining = tiles.filter((tile) => tile.hidden).length;
+    if (remaining <= 0) {
+      if (loadMoreWrap) loadMoreWrap.hidden = true;
+      return;
+    }
+    const batchSize = Math.max(1, Number(loadMoreBtn.dataset.batchSize || '10'));
+    loadMoreBtn.textContent = `Load ${Math.min(batchSize, remaining)} more`;
+  };
+
+  if (loadMoreBtn instanceof HTMLButtonElement) {
+    loadMoreBtn.addEventListener('click', () => {
+      const batchSize = Math.max(1, Number(loadMoreBtn.dataset.batchSize || '10'));
+      const hiddenTiles = tiles.filter((tile) => tile.hidden).slice(0, batchSize);
+      hiddenTiles.forEach((tile) => {
+        tile.hidden = false;
+        tile.classList.add('gallery-tile--revealed');
+      });
+      syncLoadMore();
+    });
+    syncLoadMore();
+  }
+
   const dialog = document.getElementById('photo-lightbox');
   const closeBtn = document.getElementById('lightbox-close');
   const lbPrev = document.getElementById('lightbox-prev');
   const lbNext = document.getElementById('lightbox-next');
   const imgEl = document.getElementById('lightbox-img');
-  const titleEl = document.getElementById('lightbox-title');
-  const captionEl = document.getElementById('lightbox-caption');
-  const counterEl = document.getElementById('lightbox-counter');
+  const stageEl = dialog?.querySelector('.lightbox__stage');
 
   if (
     !(dialog instanceof HTMLDialogElement) ||
@@ -367,7 +436,9 @@ function initGalleryPage() {
     return;
   }
 
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let currentIndex = 0;
+  let closingTimer = 0;
   /** @type {HTMLElement | null} */
   let lastTrigger = null;
 
@@ -379,16 +450,27 @@ function initGalleryPage() {
     const tileImg = tile.querySelector('img');
     imgEl.src = tile.dataset.fullSrc || tileImg?.getAttribute('src') || '';
     imgEl.alt = tileImg?.getAttribute('alt') || '';
-    if (titleEl) titleEl.textContent = tile.dataset.title || '';
-    if (captionEl) captionEl.textContent = tile.dataset.caption || '';
-    if (counterEl) {
-      counterEl.textContent = `${String(currentIndex + 1).padStart(2, '0')} / ${String(count).padStart(2, '0')}`;
+  };
+
+  const closeWithTransition = () => {
+    if (!dialog.open || dialog.dataset.closing === 'true') return;
+    if (reducedMotion) {
+      dialog.close();
+      return;
     }
+    dialog.dataset.closing = 'true';
+    window.clearTimeout(closingTimer);
+    closingTimer = window.setTimeout(() => {
+      delete dialog.dataset.closing;
+      if (dialog.open) dialog.close();
+    }, 220);
   };
 
   tiles.forEach((tile) => {
     tile.addEventListener('click', () => {
       lastTrigger = tile;
+      window.clearTimeout(closingTimer);
+      delete dialog.dataset.closing;
       showSlide(Number(tile.dataset.galleryIndex || '0'));
       dialog.showModal();
     });
@@ -396,15 +478,46 @@ function initGalleryPage() {
 
   lbPrev.addEventListener('click', () => showSlide(currentIndex - 1));
   lbNext.addEventListener('click', () => showSlide(currentIndex + 1));
-  closeBtn.addEventListener('click', () => dialog.close());
+  closeBtn.addEventListener('click', closeWithTransition);
+
+  dialog.addEventListener('cancel', (event) => {
+    event.preventDefault();
+    closeWithTransition();
+  });
 
   dialog.addEventListener('close', () => {
+    window.clearTimeout(closingTimer);
+    delete dialog.dataset.closing;
     lastTrigger?.focus();
   });
 
+  // close when tapping dark backdrop outside the photo
   dialog.addEventListener('click', (event) => {
-    if (event.target === dialog) dialog.close();
+    if (event.target === dialog || event.target === stageEl) {
+      closeWithTransition();
+    }
   });
+
+  // swipe left/right inside the full-screen viewer on mobile
+  let lbTouchStartX = 0;
+  dialog.addEventListener(
+    'touchstart',
+    (event) => {
+      lbTouchStartX = event.touches[0]?.clientX ?? 0;
+    },
+    { passive: true }
+  );
+  dialog.addEventListener(
+    'touchend',
+    (event) => {
+      const endX = event.changedTouches[0]?.clientX ?? lbTouchStartX;
+      const delta = endX - lbTouchStartX;
+      if (Math.abs(delta) > 40) {
+        showSlide(delta < 0 ? currentIndex + 1 : currentIndex - 1);
+      }
+    },
+    { passive: true }
+  );
 
   document.addEventListener('keydown', (event) => {
     if (!dialog.open) return;
