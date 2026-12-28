@@ -53,38 +53,49 @@
   }
 
   .text-link {
+    position: relative;
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
-    padding-bottom: 0.25rem;
-    border-bottom: 1px solid var(--line-strong);
+    padding: 0 0 0.3rem;
+    border: 0;
     font-size: var(--text-micro);
     font-weight: 600;
     letter-spacing: 0.2em;
     text-transform: uppercase;
     color: var(--color-plum);
     background: none;
-    border-top: 0;
-    border-inline: 0;
     cursor: pointer;
-    transition: color var(--duration-fast) ease, border-color var(--duration-fast) ease;
+    transition: color var(--duration-fast) ease;
   }
 
-  .text-link:hover {
-    color: var(--color-crimson);
-    border-bottom-color: var(--color-crimson);
+  .text-link::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 1px;
+    background-color: var(--line-strong);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition:
+      transform var(--duration-fast) var(--ease-calm),
+      background-color var(--duration-fast) ease;
+  }
+
+  .text-link:hover::after,
+  .text-link:focus-visible::after {
+    transform: scaleX(1);
   }
 
   .band--plum .text-link,
   .hero .text-link {
     color: var(--color-ivory);
-    border-bottom-color: var(--line-light-strong);
   }
 
-  .band--plum .text-link:hover,
-  .hero .text-link:hover {
-    color: var(--color-ivory);
-    border-bottom-color: var(--color-crimson);
+  .band--plum .text-link::after,
+  .hero .text-link::after {
+    background-color: var(--line-light-strong);
   }
 
   /* ---- amangalla-inspired two-tier fixed warm ivory header ---- */
@@ -263,25 +274,23 @@
       background-color var(--duration-fast) ease;
   }
 
-  .site-nav__link:hover,
-  .site-nav__link:focus-visible {
-    color: var(--color-plum);
+  .site-nav__link:not([aria-current="page"]):hover,
+  .site-nav__link:not([aria-current="page"]):focus-visible {
+    color: var(--color-taupe);
   }
 
-  .site-nav__link:hover::after,
-  .site-nav__link:focus-visible::after {
+  .site-nav__link:not([aria-current="page"]):hover::after,
+  .site-nav__link:not([aria-current="page"]):focus-visible::after {
     transform: scaleX(1);
   }
 
   .site-nav__link[aria-current="page"] {
     font-weight: 600;
-    color: var(--color-plum);
+    color: var(--color-taupe);
   }
 
   .site-nav__link[aria-current="page"]::after {
-    height: 1.5px;
-    background-color: var(--color-crimson);
-    transform: scaleX(1);
+    transform: scaleX(0);
   }
 
   .header-reserve-btn {
@@ -676,12 +685,8 @@
   }
 
   .mobile-nav__link[aria-current="page"] {
-    font-weight: 500;
-    color: var(--color-paper);
-  }
-
-  .mobile-nav__link[aria-current="page"] .mobile-nav__num {
-    color: var(--color-crimson);
+    font-weight: 600;
+    color: var(--color-ivory);
   }
 
   .mobile-nav__num {
