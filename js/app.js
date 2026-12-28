@@ -55,14 +55,15 @@ function initActiveNavState() {
   );
   if (containers.length === 0) return;
 
+  /** normalizes pathnames so /gallery, /gallery/, and /gallery/index.html match identically */
   /** @param {string} rawPath */
-  const pageName = (rawPath) => {
-    const last = rawPath.split('/').pop() || '';
-    return last === '' ? 'index.html' : last;
+  const normalizePath = (rawPath) => {
+    const clean = rawPath.replace(/\/index\.html$/i, '/');
+    return clean.endsWith('/') ? clean : `${clean}/`;
   };
 
   const syncActiveNav = () => {
-    const currentPage = pageName(window.location.pathname);
+    const currentPage = normalizePath(window.location.pathname);
     const currentHash = window.location.hash;
 
     containers.forEach((container) => {
@@ -83,7 +84,7 @@ function initActiveNavState() {
         } catch {
           continue;
         }
-        const linkPage = pageName(resolved.pathname);
+        const linkPage = normalizePath(resolved.pathname);
         if (linkPage !== currentPage) continue;
 
         if (currentHash && resolved.hash === currentHash) {

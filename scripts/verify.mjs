@@ -1,14 +1,27 @@
 // lightweight static site verifier (zero external dependencies)
-// checks relative links, image paths, json-ld validity, and basic security hygiene
+// checks relative links, folder-based clean urls, image paths, json-ld validity, and basic security hygiene
 
 import fs from 'node:fs';
 import path from 'node:path';
 
 const root = process.cwd();
-const htmlFiles = fs
-  .readdirSync(root)
-  .filter((name) => name.endsWith('.html'))
-  .sort();
+const skipDirs = new Set(['node_modules', '.git', '.github', '_site']);
+
+/** recursively gathers all html files inside the repository */
+function collectHtmlFiles(dir, out = []) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (entry.isDirectory()) {
+      if (!skipDirs.has(entry.name)) {
+        collectHtmlFiles(path.join(dir, entry.name), out);
+      }
+    } else if (entry.name.endsWith('.html')) {
+      out.push(path.join(dir, entry.name));
+    }
+  }
+  return out;
+}
+
+const htmlFiles = collectHtmlFiles(root).sort();
 
 const errors = [];
 let checkedRefs = 0;
@@ -29,8 +42,10 @@ if (fs.existsSync(cnamePath)) {
   }
 }
 
-for (const file of htmlFiles) {
-  const html = fs.readFileSync(path.join(root, file), 'utf8');
+for (const filePath of htmlFiles) {
+  const relFile = path.relative(root, filePath).replace(/\\/g, '/');
+  const isNotFoundPage = relFile === '404.html';
+  const html = fs.readFileSync(filePath, 'utf8');
 
   // validate every json-ld block parses cleanly and defines @context + @type
   const schemaMatches = [...html.matchAll(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
@@ -38,17 +53,18 @@ for (const file of htmlFiles) {
     try {
       const parsed = JSON.parse(match[1]);
       if (!parsed['@context'] || !parsed['@type']) {
-        errors.push(`${file}: json-ld missing @context or @type`);
+        errors.push(`${relFile}: json-ld missing @context or @type`);
       }
       checkedSchemas++;
     } catch (err) {
-      errors.push(`${file}: invalid json-ld (${err instanceof Error ? err.message : String(err)})`);
+      errors.push(`${relFile}: invalid json-ld (${err instanceof Error ? err.message : String(err)})`);
     }
   }
 
-  // enforce relative paths on local assets and links so both subpath and custom domain work
-  const refMatches = [...html.matchAll(/(?:src|href)="([^"]+)"/g)];
+  // enforce relative paths on local assets and links (allow root-relative "/" only in root 404.html)
+  const refMatches = [...html.matchAll(/(?:src|href|data-full-src)="([^"]+)"/g)];
   for (const match of refMatches) {
+    const attrTag = match[0];
     const val = match[1];
     if (
       val.startsWith('http://') ||
@@ -61,25 +77,40 @@ for (const file of htmlFiles) {
       continue;
     }
 
-    if (val.startsWith('/')) {
-      errors.push(`${file}: avoid leading-slash path "${val}" (use relative "./..." for subpath safety)`);
+    // prevent .html page links from creeping back in
+    if (attrTag.startsWith('href=') && /\.html(?:[?#]|$)/i.test(val)) {
+      errors.push(`${relFile}: local href must use clean folder url without .html -> ${val}`);
       continue;
     }
 
     const clean = val.split('#')[0].split('?')[0];
-    const resolved = path.resolve(root, clean);
+    let resolved;
+    if (val.startsWith('/')) {
+      if (!isNotFoundPage) {
+        errors.push(`${relFile}: avoid leading-slash path "${val}" (use relative "./" or "../")`);
+        continue;
+      }
+      resolved = path.resolve(root, clean.replace(/^\/+/, ''));
+    } else {
+      resolved = path.resolve(path.dirname(filePath), clean);
+    }
+
     checkedRefs++;
     if (!fs.existsSync(resolved)) {
-      errors.push(`${file}: broken local reference -> ${val}`);
+      errors.push(`${relFile}: broken local reference -> ${val}`);
+      continue;
+    }
+    if (fs.statSync(resolved).isDirectory() && !fs.existsSync(path.join(resolved, 'index.html'))) {
+      errors.push(`${relFile}: directory reference missing index.html -> ${val}`);
     }
   }
 
   // enforce zero inline styles or inline js handlers so strict csp (style-src 'self'; script-src 'self') holds
   if (/\sstyle="/i.test(html)) {
-    errors.push(`${file}: inline style attribute violates strict csp (use css classes instead)`);
+    errors.push(`${relFile}: inline style attribute violates strict csp (use css classes instead)`);
   }
   if (/\son[a-z]+="/i.test(html)) {
-    errors.push(`${file}: inline event handler violates strict csp (bind listeners in js/app.js)`);
+    errors.push(`${relFile}: inline event handler violates strict csp (bind listeners in js/app.js)`);
   }
 
   // ensure target="_blank" links always include noopener noreferrer
@@ -87,7 +118,7 @@ for (const file of htmlFiles) {
   for (const match of blankLinks) {
     const tag = match[0];
     if (!tag.includes('noopener') || !tag.includes('noreferrer')) {
-      errors.push(`${file}: external link missing rel="noopener noreferrer" -> ${tag}`);
+      errors.push(`${relFile}: external link missing rel="noopener noreferrer" -> ${tag}`);
     }
   }
 }
