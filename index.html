@@ -14,9 +14,10 @@
     <title>Livi &amp; Villi Hotel Weligama</title>
     <meta
       name="description"
-      content="Livi &amp; Villi Hotel is a calm, family-run three-room boutique stay at No. 155, New Galle Road, Paranakade, Weligama, Sri Lanka. Complimentary Wi-Fi and direct WhatsApp reservations."
+      content="Livi &amp; Villi Hotel is a small, family-run hotel across the road from the beach on New Galle Road in Paranakade, Weligama. Two private rooms, breakfast included, fiber Wi-Fi, and surfboard/scooter space."
     />
     <link rel="canonical" href="https://liviandvilli.com/" />
+    <link rel="alternate" type="text/plain" title="LLM Summary" href="./llms.txt" />
 
     <!-- favicons (relative paths work locally, on github.io subpath, and on liviandvilli.com) -->
     <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=2" />
@@ -30,7 +31,7 @@
     <meta property="og:title" content="Livi &amp; Villi Hotel Weligama" />
     <meta
       property="og:description"
-      content="A quiet, family-run three-room boutique stay on New Galle Road in Weligama, Sri Lanka. Direct WhatsApp &amp; email reservations."
+      content="A small family-run hotel across the road from the beach in Paranakade, Weligama — two private guest rooms, breakfast included, and fiber Wi-Fi."
     />
     <meta property="og:url" content="https://liviandvilli.com/" />
     <meta property="og:image" content="https://liviandvilli.com/images/brand/og-image.png" />
@@ -51,14 +52,25 @@
         "@type": ["Hotel", "LodgingBusiness"],
         "@id": "https://liviandvilli.com/#hotel",
         "name": "Livi & Villi Hotel",
-        "description": "A calm, family-run three-room boutique stay along New Galle Road in Paranakade, Weligama, Sri Lanka.",
+        "description": "A small family-run hotel across the road from the beach on New Galle Road in Paranakade, Weligama, with two private guest rooms, breakfast included, fiber Wi-Fi, and space for surfboards and scooters.",
         "url": "https://liviandvilli.com/",
         "logo": "https://liviandvilli.com/images/brand/logo-dark.webp",
-        "image": "https://liviandvilli.com/images/brand/og-image.png",
+        "image": [
+          "https://liviandvilli.com/images/hotel/daytime-balcony-facade.webp",
+          "https://liviandvilli.com/images/hotel/evening-veranda-hero.webp",
+          "https://liviandvilli.com/images/hotel/street-entrance-facade.webp"
+        ],
         "telephone": "+94 77 146 6445",
         "email": "hello@liviandvilli.com",
-        "numberOfRooms": 3,
+        "numberOfRooms": 2,
         "hasMap": "https://share.google/J7ELqzGr9UfQJQBAV",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+94 77 146 6445",
+          "email": "hello@liviandvilli.com",
+          "contactType": "reservations",
+          "availableLanguage": "English"
+        },
         "geo": {
           "@type": "GeoCoordinates",
           "latitude": 5.9715793,
@@ -75,7 +87,17 @@
         "amenityFeature": [
           {
             "@type": "LocationFeatureSpecification",
-            "name": "Complimentary Wi-Fi",
+            "name": "Fiber Wi-Fi",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Breakfast Included",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Surfboard & Scooter Storage",
             "value": true
           }
         ]
@@ -149,62 +171,36 @@
     </header>
 
     <main id="main-content">
-      <!-- band 1: open warm ivory hero, coastal stillness title, full-width rising waves & photo slideshow -->
+      <!-- band 1: open warm ivory hero, plain quick facts & photo slideshow -->
       <section id="house" class="band hero-sanctuary anchor-section" aria-labelledby="house-heading">
         <div class="container">
           <div class="house-intro stack-md">
             <p class="eyebrow eyebrow--crimson">Paranakade · Weligama</p>
-            <h1 id="house-heading">Coastal Stillness.</h1>
+            <h1 id="house-heading">A small family hotel across from the beach.</h1>
             <p class="lead">
-              Livi &amp; Villi is a family-run three-room house along New Galle Road in Paranakade,
-              Weligama, framed by a shaded bamboo garden and warm teak balconies.
+              Two private guest rooms on New Galle Road in Weligama — breakfast included, fiber
+              Wi-Fi, and space inside the gate for surfboards and scooters.
             </p>
           </div>
-        </div>
 
-        <!-- full-screen-width rising & falling coastal waves calibrated for warm ivory -->
-        <div class="hero-waves-band" aria-hidden="true">
-          <svg class="hero__wave hero__wave--back" viewBox="0 0 1440 280" preserveAspectRatio="none">
-            <path
-              fill="none"
-              stroke="#7FA8D6"
-              stroke-opacity="0.88"
-              stroke-width="1.6"
-              d="M0,92 C210,32 420,148 720,84 C1020,20 1230,138 1440,78"
-            />
-            <path
-              fill="rgba(127, 168, 214, 0.22)"
-              d="M0,104 C210,44 420,160 720,96 C1020,32 1230,150 1440,90 L1440,280 L0,280 Z"
-            />
-          </svg>
-
-          <svg class="hero__wave hero__wave--mid" viewBox="0 0 1440 280" preserveAspectRatio="none">
-            <path
-              fill="none"
-              stroke="#5E4B4F"
-              stroke-opacity="0.48"
-              stroke-width="1.35"
-              d="M0,134 C260,192 520,70 790,136 C1040,198 1250,82 1440,128"
-            />
-            <path
-              fill="rgba(94, 75, 79, 0.11)"
-              d="M0,146 C260,204 520,82 790,148 C1040,210 1250,94 1440,140 L1440,280 L0,280 Z"
-            />
-          </svg>
-
-          <svg class="hero__wave hero__wave--front" viewBox="0 0 1440 280" preserveAspectRatio="none">
-            <path
-              fill="none"
-              stroke="#D84F57"
-              stroke-opacity="0.58"
-              stroke-width="1.25"
-              d="M0,182 C240,136 490,224 760,168 C1030,114 1240,212 1440,164"
-            />
-            <path
-              fill="rgba(62, 42, 54, 0.08)"
-              d="M0,194 C240,148 490,236 760,180 C1030,126 1240,224 1440,176 L1440,280 L0,280 Z"
-            />
-          </svg>
+          <dl class="hero-facts" aria-label="Key stay details">
+            <div>
+              <dt>Beach</dt>
+              <dd>Across the road</dd>
+            </div>
+            <div>
+              <dt>Rooms</dt>
+              <dd>2 private rooms</dd>
+            </div>
+            <div>
+              <dt>Included</dt>
+              <dd>Breakfast &amp; fiber Wi-Fi</dd>
+            </div>
+            <div>
+              <dt>Storage</dt>
+              <dd>Surfboards &amp; scooters</dd>
+            </div>
+          </dl>
         </div>
 
         <!-- amangalla-inspired full-bleed mixed-proportion gallery slideshow (calm, zero popup) -->
@@ -318,11 +314,11 @@
             </div>
             <div class="aman-feature__body stack-sm">
               <p class="eyebrow">Accommodation</p>
-              <h2 id="accommodation-heading">Three Private Rooms</h2>
+              <h2 id="accommodation-heading">Two Private Guest Rooms</h2>
               <p>
-                Livi &amp; Villi holds three private guest rooms along our sunlit upper floor,
-                opening onto warm teak balconies and a shaded bamboo garden. Every stay includes
-                complimentary Wi-Fi and direct family hosting in Weligama.
+                A quiet, family-run hotel with two private rooms — a balcony option, air
+                conditioning, breakfast included in the nightly rate, and fiber Wi-Fi across the
+                house.
               </p>
               <div class="aman-feature__links">
                 <a class="text-link" href="./accommodation/">View all accommodation</a>
@@ -343,12 +339,17 @@
               <p class="eyebrow">Paranakade · Weligama</p>
               <h2 id="location-heading">Getting Here</h2>
               <p>
-                No. 155, New Galle Road, Paranakade, Weligama 81700. About 2.5 hours from Colombo
-                Airport via the Southern Expressway, with Weligama Bay, Ahangama, Mirissa, and Galle
-                Fort nearby.
+                No. 155, New Galle Road, Paranakade, Weligama 81700 — directly across the road from
+                the beach, about 2.5 hours from Colombo Airport via the Southern Expressway.
               </p>
 
               <ul class="hairline-list location-bearings">
+                <li>
+                  <div class="place-row__head">
+                    <h3>Beach</h3>
+                    <span class="place-row__tag">Across the road</span>
+                  </div>
+                </li>
                 <li>
                   <div class="place-row__head">
                     <h3>Weligama Bay &amp; Station</h3>
@@ -370,7 +371,7 @@
                 <li>
                   <div class="place-row__head">
                     <h3>Galle Dutch Fort</h3>
-                    <span class="place-row__tag">Scenic Coastal Drive</span>
+                    <span class="place-row__tag">Scenic Drive</span>
                   </div>
                 </li>
               </ul>
@@ -453,8 +454,8 @@
               />
             </a>
             <p>
-              An intimate family-run three-room coastal house in Paranakade, Weligama — built
-              around calm architecture and personal hosting.
+              A small family-run hotel across the road from the beach in Paranakade, Weligama —
+              two private guest rooms with breakfast included and fiber Wi-Fi.
             </p>
           </div>
 
@@ -629,9 +630,8 @@
             <label class="field-label" for="concierge-room">Room</label>
             <select id="concierge-room" class="field-input">
               <option value="Any Available Room" selected>Any Available Room</option>
-              <option value="Private Room (1 Room)">Private Room (1 Room)</option>
-              <option value="Two Rooms Together">Two Rooms Together</option>
-              <option value="Full House (All 3 Rooms)">Full House (All 3 Rooms)</option>
+              <option value="1 Private Room">1 Private Room</option>
+              <option value="2 Private Rooms">2 Private Rooms</option>
             </select>
           </div>
         </div>

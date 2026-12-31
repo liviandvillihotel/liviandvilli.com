@@ -17,6 +17,7 @@
       content="Photographs of Livi &amp; Villi Hotel in Paranakade, Weligama — teak balconies, terrazzo staircase landing, shaded bamboo courtyard, and evening veranda."
     />
     <link rel="canonical" href="https://liviandvilli.com/gallery/" />
+    <link rel="alternate" type="text/plain" title="LLM Summary" href="../llms.txt" />
 
     <!-- favicons (relative paths work locally, on github.io subpath, and on liviandvilli.com) -->
     <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png?v=2" />
@@ -44,6 +45,16 @@
     <link rel="stylesheet" href="../css/layout.css" />
     <link rel="stylesheet" href="../css/components.css" />
 
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://liviandvilli.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Gallery", "item": "https://liviandvilli.com/gallery/" }
+        ]
+      }
+    </script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -348,8 +359,8 @@
               />
             </a>
             <p>
-              An intimate family-run three-room coastal house in Paranakade, Weligama — built
-              around calm architecture and personal hosting.
+              A small family-run hotel across the road from the beach in Paranakade, Weligama —
+              two private guest rooms with breakfast included and fiber Wi-Fi.
             </p>
           </div>
 
@@ -524,9 +535,8 @@
             <label class="field-label" for="concierge-room">Room</label>
             <select id="concierge-room" class="field-input">
               <option value="Any Available Room" selected>Any Available Room</option>
-              <option value="Private Room (1 Room)">Private Room (1 Room)</option>
-              <option value="Two Rooms Together">Two Rooms Together</option>
-              <option value="Full House (All 3 Rooms)">Full House (All 3 Rooms)</option>
+              <option value="1 Private Room">1 Private Room</option>
+              <option value="2 Private Rooms">2 Private Rooms</option>
             </select>
           </div>
         </div>

@@ -390,90 +390,41 @@
     }
   }
 
-  /* ---- open warm ivory hero with rising & falling vertical coastal waves ---- */
-  @keyframes waveRiseBack {
-    0%,
-    100% {
-      transform: translate3d(0%, 8px, 0) scaleY(0.94);
-    }
-    50% {
-      transform: translate3d(-4%, -12px, 0) scaleY(1.08);
-    }
-  }
-
-  @keyframes waveRiseMid {
-    0%,
-    100% {
-      transform: translate3d(-3%, -10px, 0) scaleY(1.06);
-    }
-    50% {
-      transform: translate3d(2%, 12px, 0) scaleY(0.94);
-    }
-  }
-
-  @keyframes waveRiseFront {
-    0%,
-    100% {
-      transform: translate3d(0%, 10px, 0) scaleY(0.95);
-    }
-    50% {
-      transform: translate3d(-3%, -12px, 0) scaleY(1.08);
-    }
-  }
-
+  /* ---- open warm ivory hero & quick-facts hairline bar ---- */
   .hero-sanctuary {
     padding-top: clamp(2.5rem, 4.5vw, 4rem);
     padding-bottom: clamp(4.25rem, 7vw, 6.5rem);
   }
 
-  /* full-viewport wave ribbon fading seamlessly back into warm ivory */
-  .hero-waves-band {
-    position: relative;
-    width: 100%;
-    height: clamp(7.5rem, 15svh, 11rem);
-    margin-top: clamp(1.75rem, 3.2vw, 2.75rem);
-    overflow: hidden;
-    pointer-events: none;
+  .hero-facts {
+    margin: clamp(1.75rem, 3vw, 2.5rem) auto 0;
+    padding-block: 1.1rem;
+    border-block: 1px solid var(--line-subtle);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 1.5rem;
+    text-align: left;
   }
 
-  .hero-waves-band::after {
-    content: "";
-    position: absolute;
-    inset-inline: 0;
-    bottom: 0;
-    height: 36%;
-    background: linear-gradient(180deg, rgba(242, 233, 228, 0) 0%, var(--color-ivory) 100%);
-    pointer-events: none;
+  @media (min-width: 52rem) {
+    .hero-facts {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
   }
 
-  /* oversized width prevents side gaps while waves bob vertically and sway gently */
-  .hero__wave {
-    position: absolute;
-    bottom: 0;
-    left: -8%;
-    width: 118%;
-    max-width: none;
-    height: 100%;
-    transform-origin: center bottom;
-    will-change: transform;
+  .hero-facts dt {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-taupe);
   }
 
-  .hero__wave--back {
-    bottom: 10%;
-    opacity: 0.78;
-    animation: waveRiseBack 7.5s ease-in-out infinite;
-  }
-
-  .hero__wave--mid {
-    bottom: 4%;
-    opacity: 0.82;
-    animation: waveRiseMid 5.8s ease-in-out infinite;
-  }
-
-  .hero__wave--front {
-    bottom: -2%;
-    opacity: 0.88;
-    animation: waveRiseFront 6.6s ease-in-out infinite;
+  .hero-facts dd {
+    margin: 0.25rem 0 0;
+    font-family: var(--font-serif);
+    font-size: clamp(1rem, 0.94rem + 0.3vw, 1.15rem);
+    color: var(--color-plum);
   }
 
   /* ---- editorial figure framing ---- */
@@ -945,23 +896,6 @@
     object-fit: contain;
   }
 
-  .closing-crest__quote {
-    margin: 1.75rem auto 0;
-    max-width: 38rem;
-    font-family: var(--font-serif);
-    font-size: clamp(1.45rem, 1.2rem + 1vw, 2.1rem);
-    font-style: italic;
-    line-height: 1.45;
-    color: var(--color-plum);
-  }
-
-  .closing-crest__divider {
-    width: 6rem;
-    height: 1px;
-    margin: 2rem auto;
-    background-color: var(--line-strong);
-  }
-
   .closing-crest__actions {
     margin-top: 2rem;
     display: flex;
@@ -1080,7 +1014,7 @@
   }
 
   .aman-gallery {
-    margin-top: clamp(1.25rem, 2.5vw, 2rem);
+    margin-top: clamp(2rem, 3.5vw, 3rem);
     width: 100%;
   }
 

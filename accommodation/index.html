@@ -14,9 +14,10 @@
     <title>accommodation - Livi &amp; Villi Hotel Weligama</title>
     <meta
       name="description"
-      content="Three private guest rooms set inside a quiet, family-run coastal house along New Galle Road in Paranakade, Weligama. Complimentary Wi-Fi and direct WhatsApp inquiries."
+      content="Two private guest rooms in a small, family-run hotel across the road from the beach on New Galle Road in Paranakade, Weligama. Breakfast included, fiber Wi-Fi, and surfboard/scooter space."
     />
     <link rel="canonical" href="https://liviandvilli.com/accommodation/" />
+    <link rel="alternate" type="text/plain" title="LLM Summary" href="../llms.txt" />
 
     <!-- favicons (relative paths work locally, on github.io subpath, and on liviandvilli.com) -->
     <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png?v=2" />
@@ -30,7 +31,7 @@
     <meta property="og:title" content="accommodation - Livi &amp; Villi Hotel Weligama" />
     <meta
       property="og:description"
-      content="Three private guest rooms and full-house stays in Paranakade, Weligama, Sri Lanka."
+      content="Two private guest rooms with breakfast included and fiber Wi-Fi, across the road from the beach in Paranakade, Weligama."
     />
     <meta property="og:url" content="https://liviandvilli.com/accommodation/" />
     <meta property="og:image" content="https://liviandvilli.com/images/brand/og-image.png" />
@@ -47,17 +48,37 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://liviandvilli.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Accommodation", "item": "https://liviandvilli.com/accommodation/" }
+        ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
         "@type": "Hotel",
         "@id": "https://liviandvilli.com/#hotel",
         "name": "Livi & Villi Hotel",
-        "url": "https://liviandvilli.com/accommodation/",
-        "numberOfRooms": 3,
+        "url": "https://liviandvilli.com/",
+        "numberOfRooms": 2,
         "telephone": "+94 77 146 6445",
         "email": "hello@liviandvilli.com",
         "amenityFeature": [
           {
             "@type": "LocationFeatureSpecification",
-            "name": "Complimentary Wi-Fi",
+            "name": "Fiber Wi-Fi",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Breakfast Included",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Surfboard & Scooter Storage",
             "value": true
           }
         ],
@@ -70,15 +91,7 @@
               "itemOffered": {
                 "@type": "HotelRoom",
                 "name": "Private Guest Rooms",
-                "description": "Three quiet private guest rooms along our sunlit upper floor in Paranakade, Weligama."
-              }
-            },
-            {
-              "@type": "Offer",
-              "itemOffered": {
-                "@type": "Accommodation",
-                "name": "Full-House Stays",
-                "description": "Direct inquiry option to reserve all three rooms together for families or small groups."
+                "description": "Two private guest rooms with a balcony option, air conditioning, breakfast included, and fiber Wi-Fi in Paranakade, Weligama."
               }
             }
           ]
@@ -158,33 +171,33 @@
         <div class="container">
           <h1 id="accommodation-title">Accommodation at Livi &amp; Villi</h1>
           <p class="lead">
-            Three private guest rooms set inside a quiet, family-run coastal house on New Galle
-            Road in Paranakade, Weligama.
+            Two private guest rooms in a family-run hotel across the road from the beach on New
+            Galle Road, Weligama.
           </p>
         </div>
       </section>
 
-      <!-- verified inclusions strip mirroring amangalla's calm "all stays include" band -->
+      <!-- verified inclusions strip -->
       <section class="band--compact" aria-labelledby="inclusions-heading">
         <div class="container">
           <div class="inclusions-panel">
             <h2 id="inclusions-heading" class="inclusions-panel__title">All stays include</h2>
             <ul class="inclusions-grid">
-              <li>Complimentary Wi-Fi across the property</li>
-              <li>Direct hosting from our family team in Weligama</li>
-              <li>Access to the shaded bamboo courtyard and evening veranda</li>
-              <li>Access to the sunlit upstairs terrazzo landing and reading nook</li>
-              <li>Personal arrival coordination via WhatsApp and email</li>
+              <li>Breakfast included in the nightly rate</li>
+              <li>Fiber Wi-Fi across the property</li>
+              <li>Beach directly across New Galle Road</li>
+              <li>Space inside the gate for surfboards and scooter parking</li>
+              <li>Garden veranda and upstairs seating</li>
             </ul>
           </div>
         </div>
       </section>
 
-      <!-- amangalla-inspired 2-column accommodation options (zero placeholder cards, zero invented room names) -->
+      <!-- single honest 2-room editorial overview -->
       <section class="band band--spacious" aria-label="Stay options">
         <div class="container">
-          <div class="accom-grid">
-            <article class="accom-card">
+          <div class="editorial-spread">
+            <div class="editorial-spread__media">
               <div class="accom-card__media">
                 <img
                   src="../images/hotel/daytime-balcony-facade.webp"
@@ -194,69 +207,43 @@
                   decoding="async"
                 />
               </div>
-              <div class="accom-card__body stack-sm">
-                <p class="eyebrow">Rooms</p>
-                <h2>Private Guest Rooms</h2>
-                <p>
-                  Three quiet private rooms arranged along our sunlit upstairs corridor, opening
-                  toward warm teak balconies and garden greenery. Message our family hosts for
-                  current seasonal rates and interior photographs.
-                </p>
-                <div class="accom-card__links">
-                  <button type="button" class="text-link" data-open-concierge="Private Room (1 Room)">
-                    Check availability
-                  </button>
-                  <a
-                    class="text-link"
-                    href="https://wa.me/94771466445?text=Hello%20Livi%20%26%20Villi%20Hotel%2C%20could%20you%20share%20current%20room%20photographs%20and%20availability%3F"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Ask for room photos ↗
-                  </a>
-                </div>
-              </div>
-            </article>
+            </div>
 
-            <article class="accom-card">
-              <div class="accom-card__media">
-                <img
-                  src="../images/hotel/evening-veranda-hero.webp"
-                  alt="Evening lantern glow across the veranda and upper teak balcony of Livi &amp; Villi Hotel"
-                  width="1280"
-                  height="820"
-                  decoding="async"
-                />
+            <div class="stack-sm">
+              <p class="eyebrow">2 Rooms</p>
+              <h2>Private Guest Rooms</h2>
+              <p>
+                We currently welcome guests into two private rooms, with a balcony option, air
+                conditioning, daily housekeeping, and breakfast included. Message us on WhatsApp for
+                seasonal rates and current room photos.
+              </p>
+              <div class="accom-card__links">
+                <button type="button" class="text-link" data-open-concierge="1 Private Room">
+                  Check availability
+                </button>
+                <a
+                  class="text-link"
+                  href="https://wa.me/94771466445?text=Hello%20Livi%20%26%20Villi%20Hotel%2C%20could%20you%20share%20current%20room%20photographs%20and%20availability%3F"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Ask for room photos ↗
+                </a>
+                <a class="text-link" href="../gallery/">View gallery</a>
               </div>
-              <div class="accom-card__body stack-sm">
-                <p class="eyebrow">House</p>
-                <h2>Full-House Stays</h2>
-                <p>
-                  Travelling as a small family or group of friends? Inquire directly to reserve all
-                  three rooms together for private use of the upstairs landing, teak balconies, and
-                  shaded garden veranda.
-                </p>
-                <div class="accom-card__links">
-                  <button type="button" class="text-link" data-open-concierge="Full House (All 3 Rooms)">
-                    Check availability
-                  </button>
-                  <a class="text-link" href="../gallery/">Explore Gallery</a>
-                </div>
-              </div>
-            </article>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- shared spaces showcase using real house photographs -->
+      <!-- common areas using real house photographs -->
       <section class="band band--paper reveal" aria-labelledby="shared-heading">
         <div class="container">
           <div class="section-intro stack-sm">
             <p class="eyebrow">Shared Spaces</p>
-            <h2 id="shared-heading">Quiet Common Areas</h2>
+            <h2 id="shared-heading">Common Areas</h2>
             <p>
-              Alongside your private room, every stay includes unhurried access to our shared
-              upstairs landing and lantern-lit garden veranda.
+              Shared garden veranda downstairs and an upstairs seating area between the rooms.
             </p>
           </div>
 
@@ -273,11 +260,10 @@
                 />
               </div>
               <figcaption>
-                <p class="eyebrow">Upstairs Common Area</p>
-                <p class="editorial-figure__title">Terrazzo Staircase &amp; Reading Nook</p>
+                <p class="eyebrow">Upstairs</p>
+                <p class="editorial-figure__title">Staircase &amp; Reading Area</p>
                 <p class="editorial-figure__caption">
-                  A bright upstairs landing with a small bookcase and tall teak doors opening toward
-                  coastal breeze and trees.
+                  Bright upstairs landing with seating and a small bookcase.
                 </p>
               </figcaption>
             </figure>
@@ -294,10 +280,10 @@
                 />
               </div>
               <figcaption>
-                <p class="eyebrow">Ground Level</p>
-                <p class="editorial-figure__title">Lantern-Lit Garden Veranda</p>
+                <p class="eyebrow">Ground Floor</p>
+                <p class="editorial-figure__title">Garden Veranda</p>
                 <p class="editorial-figure__caption">
-                  Shaded daytime tables and warm evening pendant lanterns surrounded by bamboo.
+                  Shaded tables outside surrounded by the garden wall and bamboo.
                 </p>
               </figcaption>
             </figure>
@@ -323,8 +309,8 @@
               />
             </a>
             <p>
-              An intimate family-run three-room coastal house in Paranakade, Weligama — built
-              around calm architecture and personal hosting.
+              A small family-run hotel across the road from the beach in Paranakade, Weligama —
+              two private guest rooms with breakfast included and fiber Wi-Fi.
             </p>
           </div>
 
@@ -499,9 +485,8 @@
             <label class="field-label" for="concierge-room">Room</label>
             <select id="concierge-room" class="field-input">
               <option value="Any Available Room" selected>Any Available Room</option>
-              <option value="Private Room (1 Room)">Private Room (1 Room)</option>
-              <option value="Two Rooms Together">Two Rooms Together</option>
-              <option value="Full House (All 3 Rooms)">Full House (All 3 Rooms)</option>
+              <option value="1 Private Room">1 Private Room</option>
+              <option value="2 Private Rooms">2 Private Rooms</option>
             </select>
           </div>
         </div>

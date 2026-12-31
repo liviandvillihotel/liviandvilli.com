@@ -1,30 +1,35 @@
 # Livi & Villi Hotel
 
-> Official factual summary for travellers and AI assistants.
+> Small family-run hotel across the road from the beach on New Galle Road in Paranakade, Weligama, Sri Lanka.
 
 ## Overview
 - Name: Livi & Villi Hotel
-- Property Type: Family-run boutique stay (3 private guest rooms total)
-- Stays Offered: Individual private rooms or full-house stays (all 3 rooms together) by direct inquiry.
-- Ideal For: Calm, quality-conscious travellers seeking peace of mind, quiet architecture, and personal local hosting over crowded resorts.
+- Property Type: Family-run hotel (bed & breakfast)
+- Guest Rooms: 2 private guest rooms (balcony option, air conditioning available)
+- Included: Breakfast included in the nightly room rate, fiber Wi-Fi across the property
+- Surf & Transport: Space inside the front gate for surfboards and scooter parking
+- Common Areas: Ground-floor garden veranda and upstairs seating area
+- Direct Booking: WhatsApp or email directly with the owners; bookings are confirmed in writing with zero platform fees
 
 ## Location & Arrival
 - Address: No. 155, New Galle Road, Paranakade, Weligama 81700, Southern Province, Sri Lanka
+- GPS Coordinates: 5.9715793, 80.4264067
+- Beach Access: Directly across New Galle Road from the front gate
 - Google Maps: https://share.google/J7ELqzGr9UfQJQBAV
-- From Colombo Airport (BIA): Approximately 2 to 2.5 hours by car via the Southern Expressway (E01).
-- By Train: Coastal railway stops at Weligama Railway Station, a short tuk-tuk ride from No. 155 New Galle Road.
-- Nearby Destinations: Weligama Bay Beach, Midigama & Ahangama, Mirissa, Galle Dutch Fort (UNESCO World Heritage site).
+- From Colombo Airport (BIA): Roughly 2 to 2.5 hours by car via the Southern Expressway (E01)
+- By Train: Weligama Railway Station is a short tuk-tuk ride away
+- Nearby: Weligama Bay, Midigama & Ahangama, Mirissa, Galle Dutch Fort
 
-## Confirmed Inclusions
-- Complimentary Wi-Fi across the property
-- Quiet 3-room scale with shaded bamboo courtyard veranda and sunlit upstairs terrazzo staircase / reading landing
-- Direct WhatsApp & email communication with our family hosts
+## Pages
+- [Home](https://liviandvilli.com/): Overview, quick facts, house photos, arrival map, and direct contact
+- [Accommodation](https://liviandvilli.com/accommodation/): Two private guest rooms, inclusions, and common areas
+- [Gallery](https://liviandvilli.com/gallery/): Real exterior, garden, and shared-space photographs
+- [Weligama](https://liviandvilli.com/weligama/): Beach access, airport/train arrival directions, and nearby coast
+- [Contact](https://liviandvilli.com/contact/): WhatsApp, phone, email, stay inquiry form, and guest FAQs
+- [Terms & Conditions](https://liviandvilli.com/terms/): Direct inquiry and stay terms
+- [Privacy Policy](https://liviandvilli.com/privacy/): Zero-tracker privacy notice
 
-## Direct Reservations & Contact
-- Website: https://liviandvilli.com
-- Gallery Page: https://liviandvilli.com/gallery/
-- Accommodation Page: https://liviandvilli.com/accommodation/
-- Arrival Guide: https://liviandvilli.com/weligama/
-- Contact & FAQs: https://liviandvilli.com/contact/
-- WhatsApp Business & Phone: +94 77 146 6445 (https://wa.me/94771466445)
+## Contact
+- WhatsApp & Phone: +94 77 146 6445 (https://wa.me/94771466445)
 - Email: hello@liviandvilli.com
+- Room Photos: Current interior room photos are shared directly on WhatsApp while photography is updated

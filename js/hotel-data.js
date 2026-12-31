@@ -59,25 +59,14 @@ export const HOTEL = Object.freeze({
   rooms: Object.freeze([
     Object.freeze({
       id: 'private-rooms',
-      numberLabel: 'Rooms',
+      numberLabel: '2 Rooms',
       name: 'Private Guest Rooms',
       status: 'available',
       statusLabel: 'Direct Inquiry',
       summary:
-        'Three quiet private rooms arranged along our sunlit upstairs corridor, opening toward warm teak balconies and garden greenery.',
+        'Two private guest rooms with a balcony option, air conditioning, breakfast included in the nightly rate, and fiber Wi-Fi across the house.',
       image: './images/hotel/daytime-balcony-facade.webp',
-      alt: 'Daytime facade of Livi & Villi Hotel showing warm teak balcony railing',
-    }),
-    Object.freeze({
-      id: 'full-house',
-      numberLabel: 'House',
-      name: 'Full-House Stays',
-      status: 'available',
-      statusLabel: 'Direct Inquiry',
-      summary:
-        'Reserve all three rooms together for private family or small-group use of the upstairs landing, teak balconies, and garden veranda.',
-      image: './images/hotel/evening-veranda-hero.webp',
-      alt: 'Evening lantern glow across the veranda and upper teak balcony of Livi & Villi Hotel',
+      alt: 'Daytime facade of Livi & Villi Hotel showing teak balcony railing',
     }),
   ]),
 });
