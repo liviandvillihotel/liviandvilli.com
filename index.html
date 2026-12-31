@@ -171,16 +171,80 @@
     </header>
 
     <main id="main-content">
-      <!-- band 1: open warm ivory hero, plain quick facts & photo slideshow -->
+      <!-- band 1: open warm ivory hero, contained 4-photo crossfade & quick facts -->
       <section id="house" class="band hero-sanctuary anchor-section" aria-labelledby="house-heading">
         <div class="container">
           <div class="house-intro stack-md">
             <p class="eyebrow eyebrow--crimson">Paranakade · Weligama</p>
-            <h1 id="house-heading">A small family hotel across from the beach.</h1>
+            <h1 id="house-heading">a small hotel across from the beach</h1>
             <p class="lead">
-              Two private guest rooms on New Galle Road in Weligama — breakfast included, fiber
+              two private guest rooms on New Galle Road in Weligama — breakfast included, fiber
               Wi-Fi, and space inside the gate for surfboards and scooters.
             </p>
+          </div>
+
+          <div
+            id="hero-slideshow"
+            class="hero-stage"
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="Livi &amp; Villi Hotel photographs"
+          >
+            <div class="hero-stage__frame">
+              <figure class="hero-stage__slide is-active" data-hero-slide="0">
+                <img
+                  src="./images/hotel/morning-garden-balcony.webp"
+                  alt="Morning tropical greenery and upper teak balcony at Livi &amp; Villi Hotel"
+                  width="1200"
+                  height="900"
+                  fetchpriority="high"
+                  decoding="async"
+                />
+              </figure>
+
+              <figure class="hero-stage__slide" data-hero-slide="1">
+                <img
+                  src="./images/hotel/daytime-balcony-facade.webp"
+                  alt="Daytime facade showing warm teak balcony railing and three amber glass pendant lights"
+                  width="1200"
+                  height="900"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+
+              <figure class="hero-stage__slide" data-hero-slide="2">
+                <img
+                  src="./images/hotel/bamboo-courtyard-pathway.webp"
+                  alt="Gravel garden pathway, bamboo privacy screen, and shaded ground-floor veranda seating"
+                  width="1200"
+                  height="900"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+
+              <figure class="hero-stage__slide" data-hero-slide="3">
+                <img
+                  src="./images/hotel/evening-veranda-hero.webp"
+                  alt="Evening lantern glow across the veranda and upper teak balcony of Livi &amp; Villi Hotel"
+                  width="1280"
+                  height="820"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+            </div>
+
+            <div class="hero-stage__bar">
+              <div class="hero-stage__ticks" role="tablist" aria-label="Choose photograph">
+                <button type="button" class="hero-stage__tick" data-hero-goto="0" aria-current="true" aria-label="Photograph 1"></button>
+                <button type="button" class="hero-stage__tick" data-hero-goto="1" aria-current="false" aria-label="Photograph 2"></button>
+                <button type="button" class="hero-stage__tick" data-hero-goto="2" aria-current="false" aria-label="Photograph 3"></button>
+                <button type="button" class="hero-stage__tick" data-hero-goto="3" aria-current="false" aria-label="Photograph 4"></button>
+              </div>
+              <a class="text-link" href="./gallery/">View more</a>
+            </div>
           </div>
 
           <dl class="hero-facts" aria-label="Key stay details">
@@ -201,100 +265,6 @@
               <dd>Surfboards &amp; scooters</dd>
             </div>
           </dl>
-        </div>
-
-        <!-- amangalla-inspired full-bleed mixed-proportion gallery slideshow (calm, zero popup) -->
-        <div id="house-slideshow" class="aman-gallery" role="region" aria-roledescription="carousel" aria-label="Livi &amp; Villi House photographs">
-          <div class="aman-gallery__viewport">
-            <div id="house-slideshow-track" class="aman-gallery__track">
-              <div class="aman-slide aman-slide--landscape" data-slide-index="0">
-                <img
-                  src="./images/hotel/daytime-balcony-facade.webp"
-                  alt="Daytime facade showing warm teak balcony railing and three amber glass pendant lights"
-                  width="1200"
-                  height="900"
-                  decoding="async"
-                />
-              </div>
-
-              <div class="aman-slide aman-slide--square" data-slide-index="1">
-                <img
-                  src="./images/hotel/bamboo-courtyard-pathway.webp"
-                  alt="Gravel garden pathway, bamboo privacy screen, and shaded ground-floor veranda seating"
-                  width="1200"
-                  height="900"
-                  decoding="async"
-                />
-              </div>
-
-              <div class="aman-slide aman-slide--portrait" data-slide-index="2">
-                <img
-                  src="./images/hotel/interior-staircase-landing.webp"
-                  alt="Shared upstairs landing at Livi &amp; Villi Hotel with terrazzo staircase, teak bookcase, and tall balcony doors"
-                  width="960"
-                  height="1200"
-                  decoding="async"
-                />
-              </div>
-
-              <div class="aman-slide aman-slide--landscape" data-slide-index="3">
-                <img
-                  src="./images/hotel/morning-garden-balcony.webp"
-                  alt="Lush tropical foliage beside dark slate garden wall looking toward the upper balcony"
-                  width="1200"
-                  height="900"
-                  decoding="async"
-                />
-              </div>
-
-              <div class="aman-slide aman-slide--portrait" data-slide-index="4">
-                <img
-                  src="./images/hotel/evening-bamboo-terrace.webp"
-                  alt="Lantern-lit ground-floor veranda framed by tropical bamboo after dusk"
-                  width="960"
-                  height="1200"
-                  decoding="async"
-                />
-              </div>
-
-              <div class="aman-slide aman-slide--landscape" data-slide-index="5">
-                <img
-                  src="./images/hotel/evening-veranda-hero.webp"
-                  alt="Evening lantern glow across the veranda and upper teak balcony of Livi &amp; Villi Hotel"
-                  width="1280"
-                  height="820"
-                  decoding="async"
-                />
-              </div>
-
-              <div class="aman-slide aman-slide--square" data-slide-index="6">
-                <img
-                  src="./images/hotel/upper-teak-corridor.webp"
-                  alt="Solid teak guest room doors along the bright upper landing leading to tall balcony doors"
-                  width="960"
-                  height="1200"
-                  decoding="async"
-                />
-              </div>
-            </div>
-          </div>
-
-          <!-- centered thin segmented horizontal progress bar (no arrows, matching amangalla) -->
-          <div class="aman-gallery__controls">
-            <div class="aman-gallery__segments" role="tablist" aria-label="Choose gallery photograph">
-              <button type="button" class="aman-gallery__seg" data-slide-goto="0" aria-current="true" aria-label="Slide 1"></button>
-              <button type="button" class="aman-gallery__seg" data-slide-goto="1" aria-label="Slide 2"></button>
-              <button type="button" class="aman-gallery__seg" data-slide-goto="2" aria-label="Slide 3"></button>
-              <button type="button" class="aman-gallery__seg" data-slide-goto="3" aria-label="Slide 4"></button>
-              <button type="button" class="aman-gallery__seg" data-slide-goto="4" aria-label="Slide 5"></button>
-              <button type="button" class="aman-gallery__seg" data-slide-goto="5" aria-label="Slide 6"></button>
-              <button type="button" class="aman-gallery__seg" data-slide-goto="6" aria-label="Slide 7"></button>
-            </div>
-          </div>
-
-          <div class="aman-gallery__cta">
-            <a class="text-link" href="./gallery/">View more</a>
-          </div>
         </div>
       </section>
 

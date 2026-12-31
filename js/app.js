@@ -254,206 +254,74 @@ function initMobileNavDialog() {
   });
 }
 
-/** manages the amangalla-inspired calm mixed-aspect slideshow with seamless circular looping */
-function initHouseGallery() {
-  const root = document.getElementById('house-slideshow');
-  const viewport = root?.querySelector('.aman-gallery__viewport');
-  const track = document.getElementById('house-slideshow-track');
-  const segments = Array.from(document.querySelectorAll('[data-slide-goto]')).filter(
+/** manages the calm automatic 4-photo crossfade slideshow inside the hero frame */
+function initHeroSlideshow() {
+  const root = document.getElementById('hero-slideshow');
+  if (!(root instanceof HTMLElement)) return;
+
+  const slides = Array.from(root.querySelectorAll('[data-hero-slide]')).filter(
+    /** @returns {el is HTMLElement} */
+    (el) => el instanceof HTMLElement
+  );
+  const ticks = Array.from(root.querySelectorAll('[data-hero-goto]')).filter(
     /** @returns {el is HTMLButtonElement} */
     (el) => el instanceof HTMLButtonElement
   );
 
-  if (
-    !(root instanceof HTMLElement) ||
-    !(viewport instanceof HTMLElement) ||
-    !(track instanceof HTMLElement)
-  ) {
-    return;
-  }
+  if (slides.length < 2) return;
 
-  const originalSlides = Array.from(track.querySelectorAll('.aman-slide')).filter(
-    /** @returns {el is HTMLElement} */
-    (el) => el instanceof HTMLElement
-  );
-  const count = originalSlides.length;
-  if (count === 0) return;
+  const intervalMs = 5800;
+  let activeIndex = 0;
+  let timerId = 0;
 
-  // clone a full viewport + peek buffer on both edges so end-to-start wraps never rewind or gap
-  const cloneCount = Math.min(5, count);
-  for (let i = count - cloneCount; i < count; i++) {
-    const clone = /** @type {HTMLElement} */ (originalSlides[i].cloneNode(true));
-    clone.dataset.clone = 'before';
-    track.insertBefore(clone, track.firstChild);
-  }
-  for (let i = 0; i < cloneCount; i++) {
-    const clone = /** @type {HTMLElement} */ (originalSlides[i].cloneNode(true));
-    clone.dataset.clone = 'after';
-    track.appendChild(clone);
-  }
-
-  const allSlides = Array.from(track.querySelectorAll('.aman-slide')).filter(
-    /** @returns {el is HTMLElement} */
-    (el) => el instanceof HTMLElement
-  );
-
-  let domIndex = cloneCount;
-  let snapTimer = 0;
-  let pendingWrap = false;
-
-  /** how many centered active photos sit fully opaque at the current viewport width */
-  const getVisibleCount = () => {
-    if (window.innerWidth >= 1024) return 4;
-    if (window.innerWidth >= 672) return 2;
-    return 1;
-  };
-
-  /** @param {number} idx */
-  const realIndexOf = (idx) => (((idx - cloneCount) % count) + count) % count;
-
-  /** @param {number} idx */
-  const getTargetLeft = (idx) => {
-    const visibleCount = getVisibleCount();
-    const firstEl = allSlides[idx];
-    const lastEl = allSlides[idx + visibleCount - 1] || firstEl;
-    if (!firstEl || !lastEl) return 0;
-    const groupCenter = (firstEl.offsetLeft + lastEl.offsetLeft + lastEl.offsetWidth) / 2;
-    return Math.round(Math.max(0, groupCenter - viewport.clientWidth / 2));
-  };
-
-  /** @param {number} idx */
-  const updateRoles = (idx) => {
-    const lastActive = idx + getVisibleCount() - 1;
-    allSlides.forEach((slide, i) => {
-      if (i < idx) {
-        slide.dataset.role = 'peek-prev';
-        slide.setAttribute('role', 'button');
-        slide.setAttribute('tabindex', '0');
-        slide.setAttribute('aria-label', 'Previous slide');
-      } else if (i > lastActive) {
-        slide.dataset.role = 'peek-next';
-        slide.setAttribute('role', 'button');
-        slide.setAttribute('tabindex', '0');
-        slide.setAttribute('aria-label', 'Next slide');
-      } else {
-        slide.dataset.role = 'active';
-        slide.removeAttribute('role');
-        slide.removeAttribute('tabindex');
-        slide.removeAttribute('aria-label');
-      }
+  /** @param {number} next */
+  const showSlide = (next) => {
+    activeIndex = ((next % slides.length) + slides.length) % slides.length;
+    slides.forEach((slide, i) => {
+      slide.classList.toggle('is-active', i === activeIndex);
     });
-
-    const activeReal = realIndexOf(idx);
-    segments.forEach((seg, i) => {
-      seg.setAttribute('aria-current', i === activeReal ? 'true' : 'false');
+    ticks.forEach((tick, i) => {
+      tick.setAttribute('aria-current', i === activeIndex ? 'true' : 'false');
     });
   };
 
-  const clearSnap = () => {
-    window.clearTimeout(snapTimer);
-    pendingWrap = false;
-  };
-
-  /** silently jumps from a cloned edge slide onto its pixel-identical real slide with zero opacity blink */
-  const commitWrap = () => {
-    if (!pendingWrap) return;
-    clearSnap();
-    const wrapped = cloneCount + realIndexOf(domIndex);
-    if (wrapped !== domIndex) {
-      track.dataset.snapping = 'true';
-      domIndex = wrapped;
-      updateRoles(domIndex);
-      viewport.scrollTo({ left: getTargetLeft(domIndex), behavior: 'instant' });
-      // flush style/layout synchronously while transitions are disabled so opacity never fades 0.34 -> 1
-      void track.offsetWidth;
-      delete track.dataset.snapping;
+  const stopAuto = () => {
+    if (timerId) {
+      window.clearInterval(timerId);
+      timerId = 0;
     }
   };
 
-  /** @param {number} delta */
-  const step = (delta) => {
-    // if user clicks rapidly while a wrap snap is pending, normalize first so clones never run out
-    commitWrap();
-    domIndex += delta;
-    updateRoles(domIndex);
-    viewport.scrollTo({ left: getTargetLeft(domIndex), behavior: 'smooth' });
-
-    if (domIndex >= cloneCount + count || domIndex < cloneCount) {
-      pendingWrap = true;
-      viewport.addEventListener('scrollend', commitWrap, { once: true });
-      snapTimer = window.setTimeout(commitWrap, 480);
+  const startAuto = () => {
+    stopAuto();
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.hidden) {
+      return;
     }
+    timerId = window.setInterval(() => showSlide(activeIndex + 1), intervalMs);
   };
 
-  /** @param {number} targetReal */
-  const goToSegment = (targetReal) => {
-    clearSnap();
-    domIndex = cloneCount + (((targetReal % count) + count) % count);
-    updateRoles(domIndex);
-    viewport.scrollTo({ left: getTargetLeft(domIndex), behavior: 'smooth' });
-  };
-
-  // clicking a faded outer peek glides left/right seamlessly; clicking an active photo does nothing
-  allSlides.forEach((slide) => {
-    slide.addEventListener('click', () => {
-      if (slide.dataset.role === 'peek-prev') {
-        step(-1);
-      } else if (slide.dataset.role === 'peek-next') {
-        step(1);
-      }
-    });
-
-    slide.addEventListener('keydown', (event) => {
-      if (event.key !== 'Enter' && event.key !== ' ') return;
-      if (slide.dataset.role === 'peek-prev') {
-        event.preventDefault();
-        step(-1);
-      } else if (slide.dataset.role === 'peek-next') {
-        event.preventDefault();
-        step(1);
-      }
+  ticks.forEach((tick) => {
+    tick.addEventListener('click', () => {
+      showSlide(Number(tick.dataset.heroGoto || '0'));
+      startAuto();
     });
   });
 
-  segments.forEach((seg) => {
-    seg.addEventListener('click', () => {
-      goToSegment(Number(seg.dataset.slideGoto || '0'));
-    });
+  root.addEventListener('mouseenter', stopAuto);
+  root.addEventListener('mouseleave', startAuto);
+  root.addEventListener('focusin', stopAuto);
+  root.addEventListener('focusout', startAuto);
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      stopAuto();
+    } else {
+      startAuto();
+    }
   });
 
-  // touch swipe support on mobile/tablet
-  let touchStartX = 0;
-  viewport.addEventListener(
-    'touchstart',
-    (event) => {
-      touchStartX = event.touches[0]?.clientX ?? 0;
-    },
-    { passive: true }
-  );
-  viewport.addEventListener(
-    'touchend',
-    (event) => {
-      const endX = event.changedTouches[0]?.clientX ?? touchStartX;
-      const delta = endX - touchStartX;
-      if (Math.abs(delta) > 40) {
-        step(delta < 0 ? 1 : -1);
-      }
-    },
-    { passive: true }
-  );
-
-  window.addEventListener('resize', () => {
-    clearSnap();
-    domIndex = cloneCount + realIndexOf(domIndex);
-    updateRoles(domIndex);
-    viewport.scrollTo({ left: getTargetLeft(domIndex), behavior: 'instant' });
-  });
-
-  // wait one frame so layout dimensions settle before centering
-  requestAnimationFrame(() => {
-    updateRoles(domIndex);
-    viewport.scrollTo({ left: getTargetLeft(domIndex), behavior: 'instant' });
-  });
+  showSlide(0);
+  startAuto();
 }
 
 /** manages the grid-only gallery page load-more pagination and pure amangalla-style photo viewer */
@@ -965,7 +833,7 @@ function initCurrentYear() {
 initAdaptiveHeader();
 initActiveNavState();
 initMobileNavDialog();
-initHouseGallery();
+initHeroSlideshow();
 initGalleryPage();
 initConciergeDialog();
 initInlineInquiryForms();
