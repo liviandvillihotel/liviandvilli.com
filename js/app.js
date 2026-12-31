@@ -48,19 +48,19 @@ function initAdaptiveHeader() {
   window.addEventListener('resize', onScroll, { passive: true });
 }
 
+/** normalizes pathnames so /gallery, /gallery/, and /gallery/index.html match identically */
+/** @param {string} rawPath */
+function normalizePath(rawPath) {
+  const clean = rawPath.replace(/\/index\.html$/i, '/');
+  return clean.endsWith('/') ? clean : `${clean}/`;
+}
+
 /** keeps desktop and mobile active nav links bolded cleanly across pages and in-page hashes */
 function initActiveNavState() {
   const containers = Array.from(
     document.querySelectorAll('.site-nav, .mobile-nav__list')
   );
   if (containers.length === 0) return;
-
-  /** normalizes pathnames so /gallery, /gallery/, and /gallery/index.html match identically */
-  /** @param {string} rawPath */
-  const normalizePath = (rawPath) => {
-    const clean = rawPath.replace(/\/index\.html$/i, '/');
-    return clean.endsWith('/') ? clean : `${clean}/`;
-  };
 
   const syncActiveNav = () => {
     const currentPage = normalizePath(window.location.pathname);
@@ -119,7 +119,7 @@ function initActiveNavState() {
   });
 }
 
-/** manages the full-screen native <dialog> mobile navigation overlay with smooth open/close */
+/** manages the full-screen native <dialog> mobile navigation drawer with smooth slide open/close */
 function initMobileNavDialog() {
   const dialog = document.getElementById('mobile-nav-dialog');
   const openBtn = document.getElementById('mobile-menu-open');
@@ -133,35 +133,106 @@ function initMobileNavDialog() {
     return;
   }
 
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const prefersReducedMotion = () =>
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let closingTimer = 0;
+  let openFrame = 0;
 
-  const closeWithTransition = () => {
-    if (!dialog.open || dialog.dataset.closing === 'true') return;
-    if (reducedMotion) {
-      dialog.close();
-      return;
+  const cancelOpenFrames = () => {
+    if (openFrame) {
+      window.cancelAnimationFrame(openFrame);
+      openFrame = 0;
     }
-    dialog.dataset.closing = 'true';
-    window.clearTimeout(closingTimer);
-    closingTimer = window.setTimeout(() => {
-      delete dialog.dataset.closing;
-      if (dialog.open) dialog.close();
-    }, 240);
   };
 
-  openBtn.addEventListener('click', () => {
+  /** @param {() => void} [onClosed] */
+  const closeWithTransition = (onClosed) => {
+    cancelOpenFrames();
+    if (!dialog.open) {
+      onClosed?.();
+      return;
+    }
     window.clearTimeout(closingTimer);
-    delete dialog.dataset.closing;
-    dialog.showModal();
+    delete dialog.dataset.open;
+    openBtn.setAttribute('aria-expanded', 'false');
+
+    if (prefersReducedMotion()) {
+      if (dialog.open) dialog.close();
+      onClosed?.();
+      return;
+    }
+
+    closingTimer = window.setTimeout(() => {
+      if (dialog.open) dialog.close();
+      onClosed?.();
+    }, 320);
+  };
+
+  const openMenu = () => {
+    cancelOpenFrames();
+    window.clearTimeout(closingTimer);
+    delete dialog.dataset.open;
+    if (!dialog.open) dialog.showModal();
     openBtn.setAttribute('aria-expanded', 'true');
-  });
 
-  closeBtn.addEventListener('click', closeWithTransition);
+    if (prefersReducedMotion()) {
+      dialog.dataset.open = 'true';
+      return;
+    }
 
-  // close mobile menu smoothly when user selects an in-page hash link
-  dialog.querySelectorAll('a[href*="#"]').forEach((link) => {
-    link.addEventListener('click', closeWithTransition);
+    openFrame = window.requestAnimationFrame(() => {
+      openFrame = window.requestAnimationFrame(() => {
+        openFrame = 0;
+        if (dialog.open) dialog.dataset.open = 'true';
+      });
+    });
+  };
+
+  openBtn.addEventListener('click', openMenu);
+  closeBtn.addEventListener('click', () => closeWithTransition());
+
+  // handle every link inside the mobile drawer so it slides shut smoothly before redirecting
+  dialog.querySelectorAll('a[href]').forEach((el) => {
+    if (!(el instanceof HTMLAnchorElement)) return;
+    el.addEventListener('click', (event) => {
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey ||
+        el.target === '_blank'
+      ) {
+        return;
+      }
+
+      let resolved;
+      try {
+        resolved = new URL(el.href, window.location.href);
+      } catch {
+        return;
+      }
+
+      if (resolved.origin !== window.location.origin) return;
+
+      const samePage = normalizePath(resolved.pathname) === normalizePath(window.location.pathname);
+      if (samePage) {
+        if (!resolved.hash || resolved.hash === window.location.hash) {
+          event.preventDefault();
+          closeWithTransition();
+        } else {
+          closeWithTransition();
+        }
+        return;
+      }
+
+      event.preventDefault();
+      document.documentElement.classList.add('is-navigating');
+      closeWithTransition(() => {
+        window.location.href = resolved.href;
+      });
+    });
   });
 
   dialog.addEventListener('cancel', (event) => {
@@ -171,7 +242,7 @@ function initMobileNavDialog() {
 
   dialog.addEventListener('close', () => {
     window.clearTimeout(closingTimer);
-    delete dialog.dataset.closing;
+    delete dialog.dataset.open;
     openBtn.setAttribute('aria-expanded', 'false');
     openBtn.focus();
   });
@@ -695,8 +766,36 @@ function initConciergeDialog() {
   const formController = bindInquiryForm(form);
   if (!formController) return;
 
+  const prefersReducedMotion = () =>
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let closingTimer = 0;
+  let openFrame = 0;
+
+  const cancelOpenFrames = () => {
+    if (openFrame) {
+      window.cancelAnimationFrame(openFrame);
+      openFrame = 0;
+    }
+  };
+
   /** @type {HTMLElement | null} */
   let lastTrigger = null;
+
+  const closeConcierge = () => {
+    cancelOpenFrames();
+    if (!dialog.open) return;
+    window.clearTimeout(closingTimer);
+    delete dialog.dataset.open;
+
+    if (prefersReducedMotion()) {
+      dialog.close();
+      return;
+    }
+
+    closingTimer = window.setTimeout(() => {
+      if (dialog.open) dialog.close();
+    }, 300);
+  };
 
   /**
    * opens the concierge overlay with an optional preselected room
@@ -704,9 +803,24 @@ function initConciergeDialog() {
    * @param {HTMLElement | null} [trigger]
    */
   const openConcierge = (preselectedRoom, trigger = null) => {
+    cancelOpenFrames();
+    window.clearTimeout(closingTimer);
+    delete dialog.dataset.open;
     lastTrigger = trigger;
     formController.selectRoom(preselectedRoom);
-    dialog.showModal();
+    if (!dialog.open) dialog.showModal();
+
+    if (prefersReducedMotion()) {
+      dialog.dataset.open = 'true';
+      return;
+    }
+
+    openFrame = window.requestAnimationFrame(() => {
+      openFrame = window.requestAnimationFrame(() => {
+        openFrame = 0;
+        if (dialog.open) dialog.dataset.open = 'true';
+      });
+    });
   };
 
   document.querySelectorAll('[data-open-concierge]').forEach((node) => {
@@ -716,17 +830,84 @@ function initConciergeDialog() {
     });
   });
 
-  closeBtn.addEventListener('click', () => {
-    dialog.close();
+  closeBtn.addEventListener('click', closeConcierge);
+
+  dialog.addEventListener('cancel', (event) => {
+    event.preventDefault();
+    closeConcierge();
   });
 
   dialog.addEventListener('close', () => {
+    window.clearTimeout(closingTimer);
+    delete dialog.dataset.open;
     lastTrigger?.focus();
   });
 
   dialog.addEventListener('click', (event) => {
     if (event.target === dialog) {
-      dialog.close();
+      closeConcierge();
+    }
+  });
+}
+
+/** adds a top loading indicator and smooth exit fade for internal page redirects */
+function initPageTransitions() {
+  const clearTransitionState = () => {
+    document.documentElement.classList.remove('is-navigating', 'is-leaving');
+    document.querySelectorAll('dialog').forEach((node) => {
+      if (node instanceof HTMLDialogElement && !node.open) {
+        delete node.dataset.open;
+      }
+    });
+  };
+
+  // reset transition classes when restored from browser back/forward cache
+  window.addEventListener('pageshow', clearTransitionState);
+  clearTransitionState();
+
+  const prefersReducedMotion = () =>
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.addEventListener('click', (event) => {
+    if (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    ) {
+      return;
+    }
+
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const link = target.closest('a[href]');
+    if (!(link instanceof HTMLAnchorElement)) return;
+    if (link.closest('#mobile-nav-dialog')) return;
+    if (link.target === '_blank' || link.hasAttribute('download')) return;
+
+    let resolved;
+    try {
+      resolved = new URL(link.href, window.location.href);
+    } catch {
+      return;
+    }
+
+    if (resolved.origin !== window.location.origin) return;
+    if (resolved.protocol !== 'http:' && resolved.protocol !== 'https:') return;
+
+    const samePage = normalizePath(resolved.pathname) === normalizePath(window.location.pathname);
+    if (samePage) return;
+
+    document.documentElement.classList.add('is-navigating');
+
+    if (!prefersReducedMotion()) {
+      event.preventDefault();
+      document.documentElement.classList.add('is-leaving');
+      window.setTimeout(() => {
+        window.location.href = resolved.href;
+      }, 140);
     }
   });
 }
@@ -789,4 +970,5 @@ initGalleryPage();
 initConciergeDialog();
 initInlineInquiryForms();
 initScrollReveal();
+initPageTransitions();
 initCurrentYear();
