@@ -52,66 +52,67 @@
 
 @layer tokens {
   :root {
-    /* architectural 70 / 20 / 10 color foundation */
-    --color-ivory: #F2E9E4;
-    --color-ivory-deep: #E8DCD5;
+    /* restrained surface contract: 65% white, 25% warm ivory, 10% deep plum */
     --color-paper: #FFFFFF;
+    --color-ivory: #F2E9E4;
+    --color-ivory-hover: #E8DCD5;
     --color-plum: #3E2A36;
     --color-plum-deep: #2B1C25;
-    --color-plum-soft: #4F3846;
     --color-taupe: #5E4B4F;
 
-    /* disciplined natural punctuation (used sparingly) */
+    /* functional-only accents: cerulean = :focus-visible ring only, crimson = .field-error text only */
     --color-cerulean: #7FA8D6;
     --color-crimson: #D84F57;
-    --color-crimson-hover: #BD3E46;
 
-    /* semantic hairline tokens */
-    --line-subtle: rgba(94, 75, 79, 0.2);
-    --line-strong: rgba(62, 42, 54, 0.42);
-    --line-light: rgba(242, 233, 228, 0.2);
-    --line-light-strong: rgba(242, 233, 228, 0.55);
+    /* hairline divider tokens */
+    --line-subtle: rgba(62, 42, 54, 0.12);
+    --line-strong: rgba(62, 42, 54, 0.24);
 
-    /* typography families with calm human fallbacks */
-    --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+    /* self-hosted typography pairing (sans-led ui/headings, serif reserved for brand wordmark) */
     --font-sans: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
 
-    /* fluid editorial type scale */
-    --text-micro: 0.72rem;
-    --text-sm: 0.9rem;
-    --text-body: clamp(0.98rem, 0.94rem + 0.18vw, 1.06rem);
-    --text-lead: clamp(1.06rem, 1rem + 0.3vw, 1.2rem);
-    --text-h3: clamp(1.35rem, 1.2rem + 0.5vw, 1.65rem);
-    --text-h2: clamp(1.9rem, 1.55rem + 1.35vw, 2.75rem);
-    --text-h1: clamp(2.35rem, 1.8rem + 2.4vw, 3.9rem);
+    /* calm fluid type scale */
+    --text-xs: 0.8125rem;
+    --text-sm: 0.9375rem;
+    --text-body: 1rem;
+    --text-lead: clamp(1.02rem, 0.98rem + 0.22vw, 1.125rem);
+    --text-h3: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);
+    --text-h2: clamp(1.75rem, 1.45rem + 1.2vw, 2.35rem);
+    --text-h1: clamp(2.15rem, 1.7rem + 2vw, 3.1rem);
 
-    /* architectural spacing rhythm */
+    /* spacing rhythm */
     --space-xs: 0.5rem;
     --space-sm: 1rem;
     --space-md: 1.5rem;
-    --space-lg: 2.5rem;
-    --space-xl: clamp(3.5rem, 6vw, 6.25rem);
-    --space-2xl: clamp(4.5rem, 8vw, 8rem);
+    --space-lg: 2.25rem;
+    --space-xl: clamp(3.25rem, 5.5vw, 5.25rem);
 
-    /* layout widths and radii */
+    /* container widths and soft architectural radii */
     --container-max: 76rem;
-    --container-narrow: 48rem;
-    --measure-prose: 58ch;
-    --radius-xs: 2px;
-    --header-height: 4.75rem;
-    --mobile-dock-height: 4.1rem;
+    --container-narrow: 52rem;
+    --measure-prose: 60ch;
 
-    /* calm architectural easing */
+    --radius-sm: 12px;
+    --radius-md: 16px;
+    --radius-lg: 20px;
+    --radius-xl: 24px;
+    --radius-pill: 9999px;
+
+    /* single-tier header clearance and mobile bottom bar height */
+    --header-height: 3.5rem;
+    --mobile-dock-height: 4.25rem;
+
+    /* calm motion curves */
     --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
     --duration-fast: 180ms;
-    --duration-base: 320ms;
-    --duration-slow: 750ms;
+    --duration-base: 280ms;
+    --duration-slow: 600ms;
   }
 
-  /* desktop two-tier header clearance for sticky sidebars and anchor links */
-  @media (min-width: 64rem) {
+  @media (min-width: 60rem) {
     :root {
-      --header-height: 7.95rem;
+      --header-height: 4rem;
     }
   }
 }

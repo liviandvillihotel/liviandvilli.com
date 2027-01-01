@@ -1,5 +1,5 @@
 // @ts-check
-// core interactive behaviors: adaptive header, rooms dropdown, vertical photo rail/lightbox, native dialogs
+// core interactive behaviors: header shadow, nav state, availability bar, gallery lightbox, native dialogs
 
 import {
   addDays,
@@ -10,22 +10,18 @@ import {
   validateStayDates,
 } from './hotel-data.js';
 
-/** compacts the fixed header smoothly using hysteresis and raf throttling */
+/** toggles a subtle bottom shadow on the sticky white header once scrolled */
 function initAdaptiveHeader() {
   const header = document.getElementById('site-header');
   if (!header) return;
 
-  const enterY = 56;
-  const exitY = 16;
-  let isScrolled = header.dataset.scrolled === 'true';
+  let isScrolled = false;
   let ticking = false;
 
   const apply = () => {
     ticking = false;
-    // avoid toggling header state while a modal dialog locks scroll
     if (document.querySelector('dialog[open]')) return;
-    const y = window.scrollY;
-    const next = isScrolled ? y > exitY : y >= enterY;
+    const next = window.scrollY > 12;
     if (next !== isScrolled) {
       isScrolled = next;
       header.dataset.scrolled = String(isScrolled);
@@ -39,13 +35,9 @@ function initAdaptiveHeader() {
     }
   };
 
-  // initialize cleanly even on hash navigation or browser back/forward restore
-  isScrolled = window.scrollY >= enterY;
-  header.dataset.scrolled = String(isScrolled);
-
+  apply();
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('pageshow', apply);
-  window.addEventListener('resize', onScroll, { passive: true });
 }
 
 /** normalizes pathnames so /gallery, /gallery/, and /gallery/index.html match identically */
@@ -55,7 +47,7 @@ function normalizePath(rawPath) {
   return clean.endsWith('/') ? clean : `${clean}/`;
 }
 
-/** keeps desktop and mobile active nav links bolded cleanly across pages and in-page hashes */
+/** keeps desktop and mobile active nav pills synced cleanly across pages */
 function initActiveNavState() {
   const containers = Array.from(
     document.querySelectorAll('.site-nav, .mobile-nav__list')
@@ -64,18 +56,12 @@ function initActiveNavState() {
 
   const syncActiveNav = () => {
     const currentPage = normalizePath(window.location.pathname);
-    const currentHash = window.location.hash;
 
     containers.forEach((container) => {
       const links = Array.from(container.querySelectorAll('a[href]')).filter(
         /** @returns {el is HTMLAnchorElement} */
         (el) => el instanceof HTMLAnchorElement
       );
-
-      /** @type {HTMLAnchorElement | null} */
-      let hashMatch = null;
-      /** @type {HTMLAnchorElement | null} */
-      let pageMatch = null;
 
       for (const link of links) {
         let resolved;
@@ -84,42 +70,20 @@ function initActiveNavState() {
         } catch {
           continue;
         }
-        const linkPage = normalizePath(resolved.pathname);
-        if (linkPage !== currentPage) continue;
-
-        if (currentHash && resolved.hash === currentHash) {
-          hashMatch = link;
-        } else if (!resolved.hash) {
-          pageMatch = link;
-        }
-      }
-
-      const active = hashMatch || pageMatch;
-      links.forEach((link) => {
-        if (link === active) {
+        const match = normalizePath(resolved.pathname) === currentPage && !resolved.hash;
+        if (match) {
           link.setAttribute('aria-current', 'page');
         } else {
           link.removeAttribute('aria-current');
         }
-      });
+      }
     });
   };
 
   syncActiveNav();
-  window.addEventListener('hashchange', syncActiveNav);
-
-  // handle clicks on same-page links (e.g. clicking Gallery or Contact again or Home with a hash)
-  containers.forEach((container) => {
-    container.querySelectorAll('a[href]').forEach((el) => {
-      if (!(el instanceof HTMLAnchorElement)) return;
-      el.addEventListener('click', () => {
-        window.requestAnimationFrame(syncActiveNav);
-      });
-    });
-  });
 }
 
-/** manages the full-screen native <dialog> mobile navigation drawer with smooth slide open/close */
+/** manages the clean white mobile navigation drawer with smooth slide transitions */
 function initMobileNavDialog() {
   const dialog = document.getElementById('mobile-nav-dialog');
   const openBtn = document.getElementById('mobile-menu-open');
@@ -165,7 +129,7 @@ function initMobileNavDialog() {
     closingTimer = window.setTimeout(() => {
       if (dialog.open) dialog.close();
       onClosed?.();
-    }, 320);
+    }, 280);
   };
 
   const openMenu = () => {
@@ -191,7 +155,6 @@ function initMobileNavDialog() {
   openBtn.addEventListener('click', openMenu);
   closeBtn.addEventListener('click', () => closeWithTransition());
 
-  // handle every link inside the mobile drawer so it slides shut smoothly before redirecting
   dialog.querySelectorAll('a[href]').forEach((el) => {
     if (!(el instanceof HTMLAnchorElement)) return;
     el.addEventListener('click', (event) => {
@@ -220,10 +183,8 @@ function initMobileNavDialog() {
       if (samePage) {
         if (!resolved.hash || resolved.hash === window.location.hash) {
           event.preventDefault();
-          closeWithTransition();
-        } else {
-          closeWithTransition();
         }
+        closeWithTransition();
         return;
       }
 
@@ -254,77 +215,74 @@ function initMobileNavDialog() {
   });
 }
 
-/** manages the calm automatic 4-photo crossfade slideshow inside the hero frame */
-function initHeroSlideshow() {
-  const root = document.getElementById('hero-slideshow');
-  if (!(root instanceof HTMLElement)) return;
+/** wires the compact homepage direct availability bar straight into whatsapp */
+function initAvailabilityBar() {
+  const form = document.querySelector('[data-avail-bar]');
+  if (!(form instanceof HTMLFormElement)) return;
 
-  const slides = Array.from(root.querySelectorAll('[data-hero-slide]')).filter(
-    /** @returns {el is HTMLElement} */
-    (el) => el instanceof HTMLElement
-  );
-  const ticks = Array.from(root.querySelectorAll('[data-hero-goto]')).filter(
-    /** @returns {el is HTMLButtonElement} */
-    (el) => el instanceof HTMLButtonElement
-  );
+  const checkInEl = form.querySelector('[data-avail-checkin]');
+  const checkOutEl = form.querySelector('[data-avail-checkout]');
+  const comboEl = form.querySelector('[data-avail-combo]');
+  const errorEl = document.querySelector('[data-avail-error]');
 
-  if (slides.length < 2) return;
+  if (
+    !(checkInEl instanceof HTMLInputElement) ||
+    !(checkOutEl instanceof HTMLInputElement) ||
+    !(comboEl instanceof HTMLSelectElement)
+  ) {
+    return;
+  }
 
-  const intervalMs = 5800;
-  let activeIndex = 0;
-  let timerId = 0;
+  const today = toIsoDate(new Date());
+  checkInEl.min = today;
+  checkInEl.value = addDays(today, 2);
+  checkOutEl.min = addDays(checkInEl.value, 1);
+  checkOutEl.value = addDays(today, 4);
 
-  /** @param {number} next */
-  const showSlide = (next) => {
-    activeIndex = ((next % slides.length) + slides.length) % slides.length;
-    slides.forEach((slide, i) => {
-      slide.classList.toggle('is-active', i === activeIndex);
-    });
-    ticks.forEach((tick, i) => {
-      tick.setAttribute('aria-current', i === activeIndex ? 'true' : 'false');
-    });
-  };
-
-  const stopAuto = () => {
-    if (timerId) {
-      window.clearInterval(timerId);
-      timerId = 0;
+  const clearError = () => {
+    if (errorEl instanceof HTMLElement) {
+      errorEl.hidden = true;
+      errorEl.textContent = '';
     }
   };
 
-  const startAuto = () => {
-    stopAuto();
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.hidden) {
+  checkInEl.addEventListener('change', () => {
+    if (checkInEl.value) {
+      const minOut = addDays(checkInEl.value, 1);
+      checkOutEl.min = minOut;
+      if (!checkOutEl.value || checkOutEl.value <= checkInEl.value) {
+        checkOutEl.value = minOut;
+      }
+    }
+    clearError();
+  });
+
+  checkOutEl.addEventListener('change', clearError);
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const validation = validateStayDates(checkInEl.value, checkOutEl.value);
+    if (!validation.ok) {
+      if (errorEl instanceof HTMLElement) {
+        errorEl.textContent = validation.error || 'Please verify your dates.';
+        errorEl.hidden = false;
+      }
+      checkOutEl.focus();
       return;
     }
-    timerId = window.setInterval(() => showSlide(activeIndex + 1), intervalMs);
-  };
 
-  ticks.forEach((tick) => {
-    tick.addEventListener('click', () => {
-      showSlide(Number(tick.dataset.heroGoto || '0'));
-      startAuto();
+    const [room = '1 private room', guests = '2 guests'] = comboEl.value.split('|');
+    const url = buildWhatsAppInquiryUrl({
+      checkIn: checkInEl.value,
+      checkOut: checkOutEl.value,
+      room,
+      guests,
     });
+    window.open(url, '_blank', 'noopener,noreferrer');
   });
-
-  root.addEventListener('mouseenter', stopAuto);
-  root.addEventListener('mouseleave', startAuto);
-  root.addEventListener('focusin', stopAuto);
-  root.addEventListener('focusout', startAuto);
-
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) {
-      stopAuto();
-    } else {
-      startAuto();
-    }
-  });
-
-  showSlide(0);
-  startAuto();
 }
 
-/** manages the grid-only gallery page load-more pagination and pure amangalla-style photo viewer */
+/** manages the gallery page full-screen zero-caption photo viewer */
 function initGalleryPage() {
   const grid = document.getElementById('gallery-grid');
   if (!(grid instanceof HTMLElement)) return;
@@ -335,33 +293,6 @@ function initGalleryPage() {
   );
   const count = tiles.length;
   if (count === 0) return;
-
-  const loadMoreBtn = document.getElementById('gallery-load-more');
-  const loadMoreWrap = loadMoreBtn?.parentElement;
-
-  const syncLoadMore = () => {
-    if (!(loadMoreBtn instanceof HTMLButtonElement)) return;
-    const remaining = tiles.filter((tile) => tile.hidden).length;
-    if (remaining <= 0) {
-      if (loadMoreWrap) loadMoreWrap.hidden = true;
-      return;
-    }
-    const batchSize = Math.max(1, Number(loadMoreBtn.dataset.batchSize || '10'));
-    loadMoreBtn.textContent = `Load ${Math.min(batchSize, remaining)} more`;
-  };
-
-  if (loadMoreBtn instanceof HTMLButtonElement) {
-    loadMoreBtn.addEventListener('click', () => {
-      const batchSize = Math.max(1, Number(loadMoreBtn.dataset.batchSize || '10'));
-      const hiddenTiles = tiles.filter((tile) => tile.hidden).slice(0, batchSize);
-      hiddenTiles.forEach((tile) => {
-        tile.hidden = false;
-        tile.classList.add('gallery-tile--revealed');
-      });
-      syncLoadMore();
-    });
-    syncLoadMore();
-  }
 
   const dialog = document.getElementById('photo-lightbox');
   const closeBtn = document.getElementById('lightbox-close');
@@ -406,7 +337,7 @@ function initGalleryPage() {
     closingTimer = window.setTimeout(() => {
       delete dialog.dataset.closing;
       if (dialog.open) dialog.close();
-    }, 220);
+    }, 200);
   };
 
   tiles.forEach((tile) => {
@@ -434,14 +365,12 @@ function initGalleryPage() {
     lastTrigger?.focus();
   });
 
-  // close when tapping dark backdrop outside the photo
   dialog.addEventListener('click', (event) => {
     if (event.target === dialog || event.target === stageEl) {
       closeWithTransition();
     }
   });
 
-  // swipe left/right inside the full-screen viewer on mobile
   let lbTouchStartX = 0;
   dialog.addEventListener(
     'touchstart',
@@ -475,37 +404,19 @@ function initGalleryPage() {
 }
 
 /**
- * wires shared stay-date validation and live preview onto any inquiry form
+ * wires shared stay-date validation, 2-guests-per-room guard, and live preview onto an inquiry form
  * @param {HTMLFormElement} form
  */
 function bindInquiryForm(form) {
-  const checkInEl =
-    form.querySelector('[data-inquiry-checkin]') ||
-    form.querySelector('#concierge-checkin');
-  const checkOutEl =
-    form.querySelector('[data-inquiry-checkout]') ||
-    form.querySelector('#concierge-checkout');
-  const guestsEl =
-    form.querySelector('[data-inquiry-guests]') ||
-    form.querySelector('#concierge-guests');
-  const roomEl =
-    form.querySelector('[data-inquiry-room]') ||
-    form.querySelector('#concierge-room');
-  const noteEl =
-    form.querySelector('[data-inquiry-note]') ||
-    form.querySelector('#concierge-note');
-  const nightsEl =
-    form.querySelector('[data-inquiry-nights]') ||
-    form.querySelector('#concierge-nights');
-  const previewEl =
-    form.querySelector('[data-inquiry-preview]') ||
-    form.querySelector('#concierge-preview');
-  const errorEl =
-    form.querySelector('[data-inquiry-error]') ||
-    form.querySelector('#concierge-error');
-  const emailBtn =
-    form.querySelector('[data-inquiry-email]') ||
-    form.querySelector('#concierge-email-btn');
+  const checkInEl = form.querySelector('[data-inquiry-checkin]');
+  const checkOutEl = form.querySelector('[data-inquiry-checkout]');
+  const guestsEl = form.querySelector('[data-inquiry-guests]');
+  const roomEl = form.querySelector('[data-inquiry-room]');
+  const noteEl = form.querySelector('[data-inquiry-note]');
+  const nightsEl = form.querySelector('[data-inquiry-nights]');
+  const previewEl = form.querySelector('[data-inquiry-preview]');
+  const errorEl = form.querySelector('[data-inquiry-error]');
+  const emailBtn = form.querySelector('[data-inquiry-email]');
 
   if (
     !(checkInEl instanceof HTMLInputElement) ||
@@ -551,6 +462,23 @@ function bindInquiryForm(form) {
     }
   };
 
+  // keep guest count aligned with the actual 2-guests-per-room house capacity
+  guestsEl.addEventListener('change', () => {
+    const guestCount = Number.parseInt(guestsEl.value, 10) || 1;
+    if (guestCount > 2 && roomEl.value === '1 private room') {
+      roomEl.value = '2 private rooms';
+    }
+    syncPreview();
+  });
+
+  roomEl.addEventListener('change', () => {
+    const guestCount = Number.parseInt(guestsEl.value, 10) || 1;
+    if (roomEl.value === '1 private room' && guestCount > 2) {
+      guestsEl.value = '2 guests';
+    }
+    syncPreview();
+  });
+
   checkInEl.addEventListener('change', () => {
     if (checkInEl.value) {
       const minOut = addDays(checkInEl.value, 1);
@@ -562,7 +490,7 @@ function bindInquiryForm(form) {
     syncPreview();
   });
 
-  [checkOutEl, guestsEl, roomEl, noteEl].forEach((el) => {
+  [checkOutEl, noteEl].forEach((el) => {
     el.addEventListener('input', syncPreview);
     el.addEventListener('change', syncPreview);
   });
@@ -582,8 +510,7 @@ function bindInquiryForm(form) {
     }
 
     if (channel === 'whatsapp') {
-      const url = buildWhatsAppInquiryUrl(input);
-      window.open(url, '_blank', 'noopener,noreferrer');
+      window.open(buildWhatsAppInquiryUrl(input), '_blank', 'noopener,noreferrer');
     } else {
       window.location.href = buildMailtoInquiryUrl(input);
     }
@@ -595,9 +522,7 @@ function bindInquiryForm(form) {
   });
 
   if (emailBtn instanceof HTMLButtonElement) {
-    emailBtn.addEventListener('click', () => {
-      submitInquiry('email');
-    });
+    emailBtn.addEventListener('click', () => submitInquiry('email'));
   }
 
   syncPreview();
@@ -617,11 +542,11 @@ function bindInquiryForm(form) {
   };
 }
 
-/** manages the native <dialog> cross-platform concierge (right drawer on desktop, bottom sheet on mobile) */
-function initConciergeDialog() {
-  const dialog = document.getElementById('concierge-dialog');
-  const closeBtn = document.getElementById('concierge-close');
-  const form = document.getElementById('concierge-form');
+/** manages the native <dialog> direct inquiry sheet (bottom sheet mobile / right drawer desktop) */
+function initInquiryDialog() {
+  const dialog = document.getElementById('inquiry-dialog');
+  const closeBtn = document.getElementById('inquiry-close');
+  const form = document.getElementById('inquiry-dialog-form');
 
   if (
     !(dialog instanceof HTMLDialogElement) ||
@@ -649,7 +574,7 @@ function initConciergeDialog() {
   /** @type {HTMLElement | null} */
   let lastTrigger = null;
 
-  const closeConcierge = () => {
+  const closeDialog = () => {
     cancelOpenFrames();
     if (!dialog.open) return;
     window.clearTimeout(closingTimer);
@@ -662,15 +587,15 @@ function initConciergeDialog() {
 
     closingTimer = window.setTimeout(() => {
       if (dialog.open) dialog.close();
-    }, 300);
+    }, 260);
   };
 
   /**
-   * opens the concierge overlay with an optional preselected room
+   * opens the inquiry overlay with an optional preselected room
    * @param {string} [preselectedRoom]
    * @param {HTMLElement | null} [trigger]
    */
-  const openConcierge = (preselectedRoom, trigger = null) => {
+  const openDialog = (preselectedRoom, trigger = null) => {
     cancelOpenFrames();
     window.clearTimeout(closingTimer);
     delete dialog.dataset.open;
@@ -691,18 +616,18 @@ function initConciergeDialog() {
     });
   };
 
-  document.querySelectorAll('[data-open-concierge]').forEach((node) => {
+  document.querySelectorAll('[data-open-inquiry]').forEach((node) => {
     if (!(node instanceof HTMLElement)) return;
     node.addEventListener('click', () => {
-      openConcierge(node.dataset.openConcierge || undefined, node);
+      openDialog(node.dataset.openInquiry || undefined, node);
     });
   });
 
-  closeBtn.addEventListener('click', closeConcierge);
+  closeBtn.addEventListener('click', closeDialog);
 
   dialog.addEventListener('cancel', (event) => {
     event.preventDefault();
-    closeConcierge();
+    closeDialog();
   });
 
   dialog.addEventListener('close', () => {
@@ -713,12 +638,21 @@ function initConciergeDialog() {
 
   dialog.addEventListener('click', (event) => {
     if (event.target === dialog) {
-      closeConcierge();
+      closeDialog();
     }
   });
 }
 
-/** adds a top loading indicator and smooth exit fade for internal page redirects */
+/** binds inline stay inquiry forms outside the modal dialog */
+function initInlineInquiryForms() {
+  document.querySelectorAll('[data-inquiry-form]').forEach((node) => {
+    if (!(node instanceof HTMLFormElement)) return;
+    if (node.closest('#inquiry-dialog')) return;
+    bindInquiryForm(node);
+  });
+}
+
+/** adds a calm top loading bar and smooth exit fade for internal page links */
 function initPageTransitions() {
   const clearTransitionState = () => {
     document.documentElement.classList.remove('is-navigating', 'is-leaving');
@@ -729,7 +663,6 @@ function initPageTransitions() {
     });
   };
 
-  // reset transition classes when restored from browser back/forward cache
   window.addEventListener('pageshow', clearTransitionState);
   clearTransitionState();
 
@@ -775,17 +708,8 @@ function initPageTransitions() {
       document.documentElement.classList.add('is-leaving');
       window.setTimeout(() => {
         window.location.href = resolved.href;
-      }, 140);
+      }, 130);
     }
-  });
-}
-
-/** binds inline stay inquiry forms outside the concierge dialog */
-function initInlineInquiryForms() {
-  document.querySelectorAll('[data-inquiry-form]').forEach((node) => {
-    if (!(node instanceof HTMLFormElement)) return;
-    if (node.closest('#concierge-dialog')) return;
-    bindInquiryForm(node);
   });
 }
 
@@ -833,9 +757,9 @@ function initCurrentYear() {
 initAdaptiveHeader();
 initActiveNavState();
 initMobileNavDialog();
-initHeroSlideshow();
+initAvailabilityBar();
 initGalleryPage();
-initConciergeDialog();
+initInquiryDialog();
 initInlineInquiryForms();
 initScrollReveal();
 initPageTransitions();

@@ -1,56 +1,52 @@
-# livi & villi hotel — architecture & engineering record
+# livi & villi hotel — architecture & design ground rules
 
-this document records why each technical, visual, and hospitality choice was made for `liviandvilli.com`, including both strengths and weaknesses.
-
----
-
-## 1. core hospitality positioning
-- **property:** livi & villi hotel — a family-run 3-room boutique stay at no. 155, new galle road, paranakade, weligama 81700, sri lanka.
-- **guest promise:** quiet architectural calm, honest expectations, and clear value over quantity or marketing tricks.
-- **strict honesty rule:** never invent amenities, awards, reviews, or room specs. hold back unfinished spaces (e.g. rooftop terrace) and blank social profiles (`@liviandvilli` until populated) so every claim matches reality.
+this document records why each technical, visual, and hospitality choice was made for `liviandvilli.com`.
 
 ---
 
-## 2. tech stack & trade-offs
+## 1. core hospitality positioning (season 1)
+- **property:** livi & villi hotel — a small, family-run hotel directly across new galle road from the beach at no. 155, new galle road, paranakade, weligama 81700, sri lanka (gps `5.9715793, 80.4264067`).
+- **offering:** 2 private guest rooms (owners and on-site housekeeper live at the property — never advertise 3 rooms or full-house buyouts), balcony option and a/c available, breakfast included in the nightly rate, fiber wi-fi across the house, space inside gate `#155` for surfboards and scooter parking, shared ground-floor garden veranda and upstairs seating area.
+- **direct booking only:** whatsapp business & phone (`+94 77 146 6445`) and email (`hello@liviandvilli.com`). plain pre-filled messages with zero inquiry reference number generator.
+- **strict honesty rule:** never invent amenities, room names, rates, reviews, or unfinished offerings. current interior bedroom photos are shared directly via whatsapp until photography is updated.
+
+---
+
+## 2. design ground rules (zero decorative pops)
+inspired by the calm restraint of `bayfront.lk` and `planbsrilanka.com`:
+
+| token | role | strict rule |
+| --- | --- | --- |
+| `--color-paper` (`#FFFFFF`) | ~65% primary canvas | page background, sticky `64px` header, availability bar, room card, circular icon badges, gallery pill, mobile drawer, mobile bottom bar, inquiry dialog |
+| `--color-ivory` (`#F2E9E4`) | ~25% soft surface | alternating inclusions band, active nav pill, `.btn--soft` pills, message preview box, contained `24px`-radius footer card |
+| `--color-plum` (`#3E2A36`) | ~10% brand ink | headings, brand wordmark, primary `.btn` solid pills (`#FFFFFF` text), monochrome `1.5px` svg icons, navigation progress bar |
+| `--color-taupe` (`#5E4B4F`) | neutral body & lines | body copy, muted sentence-case `.section-kicker` labels, captions, `1px` hairlines (`rgba(62,42,54,0.12)`) |
+| `--color-cerulean` (`#7FA8D6`) | 0% decorative | `:focus-visible` keyboard outline only |
+| `--color-crimson` (`#D84F57`) | 0% decorative | `.field-error` form validation text only |
+
+- **sentence case everywhere:** zero `text-transform: uppercase` labels, tracked eyebrows, or shouty caps buttons.
+- **typography:** self-hosted `source sans 3` for all headings, body, nav, and pill ui; self-hosted `source serif 4` reserved strictly for the `Livi & Villi` brand wordmark and subtle footer watermark.
+- **phone-photo discipline:** real `1200×900` and `960×1200` phone photos stay matted inside rounded (`16px`) containers at modest widths (no full-bleed stretching).
+
+---
+
+## 3. tech stack & trade-offs
 
 | layer | choice | strengths | weaknesses & mitigation |
 | --- | --- | --- | --- |
-| **markup** | plain html5 | zero build step; relative paths (`./css/...`, `./images/...`) work locally, on `github.io/liviandvilli.com/`, and on `liviandvilli.com` identically | shared header/footer live in 3 html files -> mitigated by keeping only 3 pages and running `scripts/verify.mjs` before every commit |
-| **styling** | 4-file semantic css (`tokens`, `base`, `layout`, `components`) | zero framework lock-in; readable cascade; `@layer` + custom properties + fluid `clamp()` sizing | requires consistent naming discipline -> mitigated by documenting clear class prefixes in each css file |
-| **behavior** | vanilla es modules + `// @ts-check` jsdoc | zero runtime dependencies; fast on sri lanka 4g; native `<dialog>` and `<details>` | raw `.js` lacks compile-time checking by default -> mitigated via `jsconfig.json` (`strict: true`, `checkJs: true`) and `npm run typecheck` |
-| **fonts** | self-hosted `source serif 4` + `source sans 3` (`.woff2`) | calm, human-familiar editorial pairing without ai-template clichés; zero google fonts tracking; consistent across all os/devices | adds ~80 kb of static font files -> mitigated by shipping only needed latin weights with `font-display: swap` |
-| **hosting** | github pages (now) -> cloudflare pages (future) | free, simple, zero extra accounts while building | github pages cannot set custom http response headers -> mitigated via strict meta csp/referrer hygiene now and a portable root layout ready for cloudflare `_headers` later |
+| **markup** | plain html5, folder-based clean urls (`/`, `/accommodation/`, `/gallery/`, `/weligama/`, `/contact/`, `/terms/`, `/privacy/`, `404.html`) | zero build step; relative paths work locally and on github pages | shared chrome lives in html files -> mitigated by running `npm run verify` before committing |
+| **styling** | 4-file `@layer` semantic css (`tokens`, `base`, `layout`, `components`) | zero framework lock-in; readable cascade; fluid `clamp()` sizing | requires naming discipline -> enforced by documented ground rules |
+| **behavior** | vanilla es modules + `// @ts-check` jsdoc | zero runtime dependencies; native `<dialog>` and `<details>`; fast on sri lanka 4g | mitigated via `jsconfig.json` (`strict: true`, `checkJs: true`) and `npm run typecheck` |
+| **privacy** | zero third-party embeds, fonts, or trackers | no cookie banner; zero google maps iframe payload on load | location links open google maps cleanly in a new tab |
+| **hosting** | github pages (`CNAME` + `.github/workflows/deploy.yml`) | simple, free, zero extra infrastructure | strict `<meta http-equiv="Content-Security-Policy">` enforces self-hosted assets only |
 
 ---
 
-## 3. architectural color system (70 / 20 / 10 + punctuation)
-colors represent physical materials and coastal light rather than decorative blocks:
-
-- **warm ivory (`#F2E9E4`, ~70%):** lime-plaster daylight canvas (`#FFFFFF` used sparingly for subtle paper elevation).
-- **deep plum (`#3E2A36`, ~20%):** evening veranda shadow, arrival hero scrim, one deep destination band, primary display ink, and footer.
-- **plum-taupe (`#5E4B4F`, ~10%):** body copy and thin `1px` architectural hairlines that divide spaces without boxy cards.
-- **dusty cerulean (`#7FA8D6`, ~2%):** coastal horizon micro-labels and accessible keyboard focus outlines.
-- **coral-crimson (`#D84F57`, ~2%):** understated active page markers, primary reservation accents, and validation feedback.
-
----
-
-## 4. site structure (3 focused pages)
-1. `index.html` — sanctuary overview using strictly real hotel photography: full-viewport evening arrival hero, family-run story + shared upstairs staircase/bookcase landing, room summary, real architecture & garden spaces, weligama summary, direct concierge invitation.
-2. `rooms.html` — single dedicated page presenting all three rooms (`#room-1` currently available; `#room-2` and `#room-3` honestly marked opening soon), linked directly from the navbar `guest rooms` dropdown, plus factual "every stay includes" checklist.
-3. `weligama.html` — curated licensed down south destination guide (free-to-use coastal photos live exclusively here), concrete arrival logistics (colombo bia airport via southern expressway, weligama train station, gate `#155`, google maps), honest guest faqs (`FAQPage` schema), and direct contact (`#contact`).
-4. supporting root files: `404.html`, `terms.html` (terms & conditions), `privacy.html` (plain-english zero-tracking privacy policy), `CNAME`, `robots.txt`, `sitemap.xml`, `llms.txt` (concise plain-text factual reference for ai travel assistants).
-
-## 5. standardized booking inquiry reference
-every whatsapp or email inquiry generated by the site includes a standardized reference id:
-
-`LV-I-YYYY-MM-DD-XXX`
-- `LV`: livi & villi hotel
-- `I`: inquiry
-- `YYYY-MM-DD`: date of inquiry
-- `XXX`: random 3-digit numeric identifier (`100`–`999`) generated via `crypto.getRandomValues`
-
-## 6. security-by-default rules
-- **public repo hygiene:** never commit secrets, api tokens, `.env` files, or private guest data.
-- **privacy-by-default:** zero third-party analytics, zero ad trackers, zero external font cdns, zero third-party chat widgets — which also eliminates intrusive cookie banners.
-- **safe dom & links:** never inject unescaped user input via `innerHTML`; validate dates and text client-side before building `https://wa.me/` or `mailto:` links; all external links use `rel="noopener noreferrer"`; apply strict `<meta http-equiv="Content-Security-Policy">` and `referrer` meta policies.
-- **photo privacy:** avoid exposing identifiable vehicle license plates or private guest faces in published property photography.
+## 4. site structure
+- `/` — split hero + direct whatsapp availability bar, alternating `#F2E9E4` inclusions list, rounded 2-room card with plain-prose room-photo note, 5-photo rounded bento gallery, `getting here` + `good to know` faq, contained rounded footer card.
+- `/accommodation/` — honest 2-room overview, inclusions list, and shared spaces pair.
+- `/gallery/` — all 10 sharp exterior/garden/shared-space photos rendered immediately with a full-screen `<dialog>` lightbox.
+- `/weligama/` — gate `#155` arrival guide and licensed south-coast triptych (`images/destination/`).
+- `/contact/` — direct phone/whatsapp/email links, simple message builder (with 2-guests-per-room guard), and `FAQPage` schema.
+- `/terms/`, `/privacy/`, `404.html` — plain-english legal notices and branded fallback.
+- modular single-tier `64px` header naturally keeps room to add a future page link later without layout rework.

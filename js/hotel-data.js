@@ -3,22 +3,6 @@
 // never store passwords, private api keys, or personal guest data in this public file
 
 /**
- * @typedef {'available' | 'opening-soon'} RoomStatus
- */
-
-/**
- * @typedef {Object} RoomSpec
- * @property {string} id
- * @property {string} numberLabel
- * @property {string} name
- * @property {RoomStatus} status
- * @property {string} statusLabel
- * @property {string} summary
- * @property {string} image
- * @property {string} alt
- */
-
-/**
  * @typedef {Object} InquiryInput
  * @property {string} checkIn - iso yyyy-mm-dd
  * @property {string} checkOut - iso yyyy-mm-dd
@@ -51,24 +35,7 @@ export const HOTEL = Object.freeze({
     phoneHref: 'tel:+94771466445',
     whatsappDigits: '94771466445',
     email: 'hello@liviandvilli.com',
-    // keep empty until at least 4-6 real posts are live on @liviandvilli
-    instagramUrl: '',
-    facebookUrl: '',
   }),
-  /** @type {readonly RoomSpec[]} */
-  rooms: Object.freeze([
-    Object.freeze({
-      id: 'private-rooms',
-      numberLabel: '2 Rooms',
-      name: 'Private Guest Rooms',
-      status: 'available',
-      statusLabel: 'Direct Inquiry',
-      summary:
-        'Two private guest rooms with a balcony option, air conditioning, breakfast included in the nightly rate, and fiber Wi-Fi across the house.',
-      image: './images/hotel/daytime-balcony-facade.webp',
-      alt: 'Daytime facade of Livi & Villi Hotel showing teak balcony railing',
-    }),
-  ]),
 });
 
 /**
@@ -112,7 +79,7 @@ export function addDays(isoDate, days) {
 }
 
 /**
- * parses yyyy-mm-dd into human-readable hospitality date (e.g. 29 Dec 2026)
+ * parses yyyy-mm-dd into human-readable date (e.g. 29 Dec 2026)
  * @param {string} isoDate
  * @returns {string}
  */
@@ -156,13 +123,13 @@ export function validateStayDates(checkIn, checkOut) {
 }
 
 /**
- * composes the direct hospitality inquiry text shared across whatsapp and email
+ * composes the plain direct inquiry text shared across whatsapp and email
  * @param {InquiryInput} input
  * @returns {{ body: string, subject: string }}
  */
 export function buildInquiryMessage(input) {
-  const room = sanitizeText(input.room, 80) || 'Any Available Room';
-  const guests = sanitizeText(input.guests, 40) || '2 Guests';
+  const room = sanitizeText(input.room, 80) || '1 private room';
+  const guests = sanitizeText(input.guests, 40) || '2 guests';
   const note = sanitizeText(input.note, 280);
   const check = validateStayDates(input.checkIn, input.checkOut);
   const nightsLabel = check.ok ? ` (${check.nights} ${check.nights === 1 ? 'night' : 'nights'})` : '';
@@ -170,20 +137,20 @@ export function buildInquiryMessage(input) {
   const lines = [
     `Hello ${HOTEL.name},`,
     '',
-    `• Room: ${room}`,
-    `• Check-in: ${formatDisplayDate(input.checkIn)}`,
-    `• Check-out: ${formatDisplayDate(input.checkOut)}${nightsLabel}`,
-    `• Guests: ${guests}`,
+    `Room: ${room}`,
+    `Check-in: ${formatDisplayDate(input.checkIn)}`,
+    `Check-out: ${formatDisplayDate(input.checkOut)}${nightsLabel}`,
+    `Guests: ${guests}`,
   ];
 
   if (note) {
-    lines.push(`• Note: ${note}`);
+    lines.push(`Note: ${note}`);
   }
 
-  lines.push('', 'Could you please confirm availability and rates? Thank you.');
+  lines.push('', 'Could you please confirm availability, seasonal rates, and current room photos? Thank you.');
 
   return {
-    subject: `Stay Inquiry — ${HOTEL.name}`,
+    subject: `Stay inquiry — ${HOTEL.name}`,
     body: lines.join('\n'),
   };
 }

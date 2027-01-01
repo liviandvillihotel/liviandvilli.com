@@ -1,4 +1,4 @@
-/* clean html5 reset, accessible defaults, and core typographic rules */
+/* clean html5 reset, accessible defaults, and sentence-case typographic rules */
 @layer base {
   *,
   *::before,
@@ -7,11 +7,11 @@
   }
 
   html {
-    background-color: var(--color-ivory);
+    background-color: var(--color-paper);
     color: var(--color-taupe);
     font-family: var(--font-sans);
     font-size: 16px;
-    line-height: 1.65;
+    line-height: 1.6;
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -22,20 +22,20 @@
     min-height: 100svh;
     display: flex;
     flex-direction: column;
-    background-color: var(--color-ivory);
+    background-color: var(--color-paper);
     color: var(--color-taupe);
     font-size: var(--text-body);
     overflow-x: clip;
   }
 
-  /* reserve top clearance for the fixed header so compacting it never shifts document height */
+  /* reserve top clearance for the sticky single-tier header so scrolling never shifts layout */
   body:has(> .site-header) {
     padding-top: var(--header-height);
   }
 
-  /* reserve bottom clearance on mobile/tablet so the sticky concierge dock never covers footer text */
-  @media (max-width: 63.99rem) {
-    body {
+  /* reserve bottom clearance on narrow screens only on pages that render the sticky action bar */
+  @media (max-width: 59.99rem) {
+    body:has(> .mobile-dock) {
       padding-bottom: calc(var(--mobile-dock-height) + env(safe-area-inset-bottom, 0px));
     }
   }
@@ -43,7 +43,7 @@
   @keyframes pageMainEnter {
     from {
       opacity: 0;
-      transform: translateY(8px);
+      transform: translateY(6px);
     }
     to {
       opacity: 1;
@@ -65,7 +65,7 @@
 
   main {
     flex: 1 0 auto;
-    animation: pageMainEnter 360ms var(--ease-calm);
+    animation: pageMainEnter 320ms var(--ease-calm);
     transition: opacity 150ms ease, transform 150ms ease;
   }
 
@@ -74,6 +74,7 @@
     transform: translateY(-4px);
   }
 
+  /* use deep plum for the subtle loading bar so navigation avoids stray accent pops */
   html.is-navigating::before {
     content: "";
     position: fixed;
@@ -81,7 +82,7 @@
     inset-inline: 0;
     z-index: 90;
     height: 2px;
-    background-color: var(--color-crimson);
+    background-color: var(--color-plum);
     transform-origin: left center;
     animation: navProgressSlide 1.4s var(--ease-calm) forwards;
     pointer-events: none;
@@ -103,11 +104,11 @@
   h3,
   h4 {
     margin: 0;
-    font-family: var(--font-serif);
+    font-family: var(--font-sans);
     font-weight: 400;
     color: var(--color-plum);
-    line-height: 1.16;
-    letter-spacing: -0.015em;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
   }
 
   h1 {
@@ -120,6 +121,9 @@
 
   h3 {
     font-size: var(--text-h3);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
   }
 
   p {
@@ -128,7 +132,7 @@
   }
 
   p + p {
-    margin-top: 1rem;
+    margin-top: 0.9rem;
   }
 
   ul,
@@ -157,13 +161,13 @@
 
   ::selection {
     background-color: var(--color-plum);
-    color: var(--color-ivory);
+    color: var(--color-paper);
   }
 
-  /* high-visibility cerulean focus outline for keyboard accessibility */
+  /* dusty cerulean is reserved strictly for accessible keyboard focus visibility */
   :focus-visible {
     outline: 2px solid var(--color-cerulean);
-    outline-offset: 3px;
+    outline-offset: 2px;
   }
 
   .sr-only {
@@ -180,15 +184,15 @@
 
   .skip-link {
     position: fixed;
-    top: 1rem;
-    left: 1rem;
+    top: 0.75rem;
+    left: 0.75rem;
     z-index: 100;
-    padding: 0.65rem 1.1rem;
+    padding: 0.6rem 1.1rem;
+    border-radius: var(--radius-pill);
     background-color: var(--color-plum);
-    color: var(--color-ivory);
-    font-size: var(--text-micro);
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
+    color: var(--color-paper);
+    font-size: var(--text-sm);
+    font-weight: 600;
     transform: translateY(-220%);
     transition: transform var(--duration-fast) ease;
   }
@@ -197,33 +201,18 @@
     transform: translateY(0);
   }
 
-  .eyebrow {
-    font-family: var(--font-sans);
-    font-size: var(--text-micro);
-    font-weight: 600;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--color-cerulean);
-  }
-
-  .eyebrow--crimson {
-    color: var(--color-crimson);
+  /* muted sentence-case section label (replaces decorative uppercase eyebrows) */
+  .section-kicker {
+    margin-bottom: 0.45rem;
+    font-size: var(--text-sm);
+    font-weight: 400;
+    color: var(--color-taupe);
   }
 
   .lead {
     font-size: var(--text-lead);
-    line-height: 1.7;
-  }
-
-  .pull-quote {
-    margin: 1.75rem 0;
-    padding-left: 1.25rem;
-    border-left: 2px solid var(--color-crimson);
-    font-family: var(--font-serif);
-    font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.5rem);
-    font-style: italic;
-    line-height: 1.5;
-    color: var(--color-plum);
+    line-height: 1.6;
+    color: var(--color-taupe);
   }
 
   @media (prefers-reduced-motion: reduce) {
