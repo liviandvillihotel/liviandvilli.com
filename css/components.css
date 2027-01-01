@@ -1037,10 +1037,16 @@
     background-color: var(--color-paper);
   }
 
+  /* defensive gap so an ivory final band never fuses directly onto the ivory footer card */
+  main:has(> .band--ivory:last-child) + .site-footer {
+    padding-top: clamp(2rem, 4vw, 3rem);
+  }
+
   .site-footer__card {
-    max-width: 78rem;
+    --footer-pad-x: clamp(1.5rem, 3.5vw, 2.75rem);
+    max-width: calc(var(--container-max) + (2 * var(--footer-pad-x)));
     margin-inline: auto;
-    padding: clamp(2rem, 4.5vw, 3.25rem);
+    padding: clamp(2rem, 4vw, 3rem) var(--footer-pad-x);
     border-radius: var(--radius-xl);
     background-color: var(--color-ivory);
     color: var(--color-taupe);
