@@ -177,6 +177,7 @@ function initMobileNavDialog() {
         return;
       }
 
+      if (resolved.protocol !== 'http:' && resolved.protocol !== 'https:') return;
       if (resolved.origin !== window.location.origin) return;
 
       const samePage = normalizePath(resolved.pathname) === normalizePath(window.location.pathname);
@@ -224,6 +225,7 @@ function initAvailabilityBar() {
   const checkOutEl = form.querySelector('[data-avail-checkout]');
   const comboEl = form.querySelector('[data-avail-combo]');
   const errorEl = document.querySelector('[data-avail-error]');
+  const emailLink = document.querySelector('[data-avail-email]');
 
   if (
     !(checkInEl instanceof HTMLInputElement) ||
@@ -238,6 +240,19 @@ function initAvailabilityBar() {
   checkInEl.value = addDays(today, 2);
   checkOutEl.min = addDays(checkInEl.value, 1);
   checkOutEl.value = addDays(today, 4);
+
+  const syncEmailHref = () => {
+    if (!(emailLink instanceof HTMLAnchorElement)) return;
+    const validation = validateStayDates(checkInEl.value, checkOutEl.value);
+    if (!validation.ok) return;
+    const [room = '1 private room', guests = '2 guests'] = comboEl.value.split('|');
+    emailLink.href = buildMailtoInquiryUrl({
+      checkIn: checkInEl.value,
+      checkOut: checkOutEl.value,
+      room,
+      guests,
+    });
+  };
 
   const clearError = () => {
     if (errorEl instanceof HTMLElement) {
@@ -255,9 +270,17 @@ function initAvailabilityBar() {
       }
     }
     clearError();
+    syncEmailHref();
   });
 
-  checkOutEl.addEventListener('change', clearError);
+  checkOutEl.addEventListener('change', () => {
+    clearError();
+    syncEmailHref();
+  });
+
+  comboEl.addEventListener('change', syncEmailHref);
+
+  syncEmailHref();
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -643,12 +666,26 @@ function initInquiryDialog() {
   });
 }
 
-/** binds inline stay inquiry forms outside the modal dialog */
+/** binds inline stay inquiry forms outside the modal dialog and smooth-focuses inline anchor links */
 function initInlineInquiryForms() {
   document.querySelectorAll('[data-inquiry-form]').forEach((node) => {
     if (!(node instanceof HTMLFormElement)) return;
     if (node.closest('#inquiry-dialog')) return;
     bindInquiryForm(node);
+  });
+
+  document.querySelectorAll('a[href="#contact-inquiry-form"]').forEach((link) => {
+    if (!(link instanceof HTMLAnchorElement)) return;
+    link.addEventListener('click', (event) => {
+      const target = document.getElementById('contact-inquiry-form');
+      if (!target) return;
+      event.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const firstInput = document.getElementById('contact-checkin');
+      if (firstInput instanceof HTMLInputElement) {
+        window.setTimeout(() => firstInput.focus({ preventScroll: true }), 260);
+      }
+    });
   });
 }
 

@@ -7,6 +7,7 @@
   }
 
   html {
+    color-scheme: light;
     background-color: var(--color-paper);
     color: var(--color-taupe);
     font-family: var(--font-sans);
@@ -15,6 +16,11 @@
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* lock background page scrolling while any modal dialog is open */
+  html:has(dialog[open]) {
+    overflow: hidden;
   }
 
   body {
@@ -153,6 +159,11 @@
   textarea {
     font: inherit;
     color: inherit;
+  }
+
+  option {
+    background-color: var(--color-paper);
+    color: var(--color-plum);
   }
 
   address {

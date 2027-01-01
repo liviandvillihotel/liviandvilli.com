@@ -119,12 +119,8 @@
         </nav>
 
         <div class="site-header__actions">
-          <button type="button" class="btn btn--sm header-cta--desktop" data-open-inquiry="1 private room">
-            Book direct
-          </button>
-          <button type="button" class="btn btn--sm header-cta--mobile" data-open-inquiry="1 private room">
-            Book
-          </button>
+          <a class="btn btn--sm header-cta--desktop" href="#contact-inquiry-form">Book direct</a>
+          <a class="btn btn--sm header-cta--mobile" href="#contact-inquiry-form">Book</a>
           <button
             type="button"
             id="mobile-menu-open"
@@ -204,7 +200,7 @@
             </div>
 
             <div class="form-panel">
-              <form id="contact-inquiry-form" class="inquiry-form" data-inquiry-form novalidate>
+              <form id="contact-inquiry-form" class="inquiry-form anchor-section" data-inquiry-form novalidate>
                 <div class="stack-xs">
                   <h2>Prepare your message</h2>
                   <p class="inclusion-desc">
@@ -355,10 +351,12 @@
           <div>
             <p class="site-footer__col-title">Explore</p>
             <ul class="site-footer__links">
+              <li><a href="../">Home</a></li>
               <li><a href="../accommodation/">Accommodation</a></li>
               <li><a href="../gallery/">Gallery</a></li>
               <li><a href="../weligama/">Weligama</a></li>
               <li><a href="../contact/">Contact</a></li>
+              <li><a href="../contact/#faq">Guest FAQs</a></li>
             </ul>
           </div>
 
@@ -366,6 +364,13 @@
             <p class="site-footer__col-title">Contact</p>
             <address class="site-footer__links">
               <span>No. 155, New Galle Road, Paranakade,<br />Weligama 81700, Sri Lanka</span>
+              <a
+                href="https://share.google/J7ELqzGr9UfQJQBAV"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Open in Google Maps ↗
+              </a>
               <a href="tel:+94771466445">+94 77 146 6445</a>
               <a href="mailto:hello@liviandvilli.com">hello@liviandvilli.com</a>
             </address>
@@ -394,7 +399,7 @@
         >
           WhatsApp ↗
         </a>
-        <button type="button" class="btn" data-open-inquiry="1 private room">Check dates</button>
+        <a class="btn" href="#contact-inquiry-form">Check dates</a>
       </div>
     </div>
 
@@ -420,80 +425,11 @@
 
         <div class="mobile-nav__foot">
           <p>No. 155, New Galle Road, Paranakade, Weligama 81700</p>
-          <p class="mobile-nav__contact">+94 77 146 6445 · hello@liviandvilli.com</p>
+          <p class="mobile-nav__contact">
+            <a href="tel:+94771466445">+94 77 146 6445</a> · <a href="mailto:hello@liviandvilli.com">hello@liviandvilli.com</a>
+          </p>
         </div>
       </div>
-    </dialog>
-
-    <dialog id="inquiry-dialog" class="inquiry-dialog" aria-labelledby="inquiry-dialog-title">
-      <div class="inquiry-dialog__handle" aria-hidden="true"><span></span></div>
-
-      <div class="inquiry-dialog__header">
-        <div>
-          <h2 id="inquiry-dialog-title" class="inquiry-dialog__title">Check availability</h2>
-          <p class="inquiry-dialog__sub">Direct to our family hosts in Weligama — zero platform fees.</p>
-        </div>
-        <button type="button" id="inquiry-close" class="inquiry-dialog__close" aria-label="Close inquiry dialog">✕</button>
-      </div>
-
-      <form id="inquiry-dialog-form" class="inquiry-form inquiry-dialog__body" novalidate>
-        <div class="inquiry-row">
-          <div>
-            <label class="field-label" for="dialog-checkin">Check-in</label>
-            <input id="dialog-checkin" class="field-input" type="date" data-inquiry-checkin required />
-          </div>
-          <div>
-            <label class="field-label" for="dialog-checkout">Check-out</label>
-            <input id="dialog-checkout" class="field-input" type="date" data-inquiry-checkout required />
-          </div>
-        </div>
-
-        <div class="inquiry-row">
-          <div>
-            <label class="field-label" for="dialog-guests">Guests</label>
-            <select id="dialog-guests" class="field-input" data-inquiry-guests>
-              <option value="1 guest">1 guest</option>
-              <option value="2 guests" selected>2 guests</option>
-              <option value="3 guests">3 guests</option>
-              <option value="4 guests">4 guests</option>
-            </select>
-          </div>
-          <div>
-            <label class="field-label" for="dialog-room">Rooms</label>
-            <select id="dialog-room" class="field-input" data-inquiry-room>
-              <option value="1 private room" selected>1 private room</option>
-              <option value="2 private rooms">2 private rooms</option>
-            </select>
-          </div>
-        </div>
-
-        <div>
-          <label class="field-label" for="dialog-note">
-            Arrival note (optional · <span data-inquiry-nights>2 nights</span>)
-          </label>
-          <textarea
-            id="dialog-note"
-            class="field-input"
-            rows="2"
-            maxlength="280"
-            data-inquiry-note
-            placeholder="E.g., arriving from Colombo Airport, surfboard storage, or room photo request"
-          ></textarea>
-        </div>
-
-        <p class="field-error" role="alert" data-inquiry-error hidden></p>
-        <div class="inquiry-preview" data-inquiry-preview aria-live="polite"></div>
-
-        <div class="inquiry-actions">
-          <button type="submit" class="btn">Send via WhatsApp</button>
-          <button type="button" class="btn btn--soft" data-inquiry-email>Send via email</button>
-        </div>
-
-        <div class="inquiry-direct">
-          <a href="tel:+94771466445">Call +94 77 146 6445</a>
-          <a href="mailto:hello@liviandvilli.com">hello@liviandvilli.com</a>
-        </div>
-      </form>
     </dialog>
 
     <script type="module" src="../js/app.js"></script>
