@@ -34,7 +34,7 @@ export const HOTEL = Object.freeze({
     phoneDisplay: '+94 77 146 6445',
     phoneHref: 'tel:+94771466445',
     whatsappDigits: '94771466445',
-    email: 'hello@liviandvilli.com',
+    email: 'liviandvillihotel@gmail.com',
   }),
 });
 

@@ -7,7 +7,7 @@ this document records why each technical, visual, and hospitality choice was mad
 ## 1. core hospitality positioning (season 1)
 - **property:** livi & villi hotel — a small, family-run hotel directly across new galle road from the beach at no. 155, new galle road, paranakade, weligama 81700, sri lanka (gps `5.9715793, 80.4264067`).
 - **offering:** 2 private guest rooms (owners and on-site housekeeper live at the property — never advertise 3 rooms or full-house buyouts), balcony option and a/c available, breakfast included in the nightly rate, fiber wi-fi across the house, space inside gate `#155` for surfboards and scooter parking, shared ground-floor garden veranda and upstairs seating area.
-- **direct booking only:** whatsapp business & phone (`+94 77 146 6445`) and email (`hello@liviandvilli.com`). plain pre-filled messages with zero inquiry reference number generator.
+- **direct booking only:** whatsapp business & phone (`+94 77 146 6445`) and email (`liviandvillihotel@gmail.com`). plain pre-filled messages with zero inquiry reference number generator.
 - **strict honesty rule:** never invent amenities, room names, rates, reviews, or unfinished offerings. current interior bedroom photos are shared directly via whatsapp until photography is updated.
 
 ---
