@@ -1138,6 +1138,47 @@
     color: var(--color-plum);
   }
 
+  /* monochrome circular social icon buttons matching the calm icon language */
+  .social-links {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin-top: 0.45rem;
+  }
+
+  .social-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background-color: var(--color-paper);
+    color: var(--color-plum);
+    border: 1px solid rgba(62, 42, 54, 0.08);
+    transition:
+      background-color var(--duration-fast) ease,
+      color var(--duration-fast) ease,
+      border-color var(--duration-fast) ease;
+  }
+
+  .social-btn:hover {
+    background-color: var(--color-plum);
+    border-color: var(--color-plum);
+    color: var(--color-paper);
+  }
+
+  .social-btn--ivory {
+    background-color: var(--color-ivory);
+    border-color: transparent;
+  }
+
+  .social-link-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
   /* ---- clean white mobile drawer (< 960px) ---- */
   .mobile-nav-dialog {
     width: 100%;
