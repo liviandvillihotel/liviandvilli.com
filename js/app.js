@@ -225,7 +225,6 @@ function initAvailabilityBar() {
   const checkOutEl = form.querySelector('[data-avail-checkout]');
   const comboEl = form.querySelector('[data-avail-combo]');
   const errorEl = document.querySelector('[data-avail-error]');
-  const emailLink = document.querySelector('[data-avail-email]');
 
   if (
     !(checkInEl instanceof HTMLInputElement) ||
@@ -240,19 +239,6 @@ function initAvailabilityBar() {
   checkInEl.value = addDays(today, 2);
   checkOutEl.min = addDays(checkInEl.value, 1);
   checkOutEl.value = addDays(today, 4);
-
-  const syncEmailHref = () => {
-    if (!(emailLink instanceof HTMLAnchorElement)) return;
-    const validation = validateStayDates(checkInEl.value, checkOutEl.value);
-    if (!validation.ok) return;
-    const [room = '1 private room', guests = '2 guests'] = comboEl.value.split('|');
-    emailLink.href = buildMailtoInquiryUrl({
-      checkIn: checkInEl.value,
-      checkOut: checkOutEl.value,
-      room,
-      guests,
-    });
-  };
 
   const clearError = () => {
     if (errorEl instanceof HTMLElement) {
@@ -270,17 +256,9 @@ function initAvailabilityBar() {
       }
     }
     clearError();
-    syncEmailHref();
   });
 
-  checkOutEl.addEventListener('change', () => {
-    clearError();
-    syncEmailHref();
-  });
-
-  comboEl.addEventListener('change', syncEmailHref);
-
-  syncEmailHref();
+  checkOutEl.addEventListener('change', clearError);
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
